@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Notas - 4to Parcial</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-hover: #0a2b4a;
+      --accent: #1e6091;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 1.75rem 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(30, 96, 145, 0.15);
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 1.5rem;
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      background-color: #f9fafb;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .result-row:first-child {
+      padding-top: 0;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .result-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: right;
+      color: var(--text);
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .grade-numeric {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .grade-special {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      font-size: 0.95rem;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid #fecaca;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem 1.5rem;
+      background-color: #f9fafb;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Consulta de Calificaciones</h1>
+      <p>Evaluación: 4to Parcial</p>
+    </div>
+
+    <div class="content">
+      <form id="searchForm" onsubmit="buscarNota(event)">
+        <div class="form-group">
+          <label for="ruInput">Número de Matrícula / R.U.</label>
+          <div class="input-row">
+            <input 
+              type="text" 
+              id="ruInput" 
+              placeholder="Ej. 200075472" 
+              inputmode="numeric"
+              autocomplete="off"
+              required
+            >
+            <button type="submit">Consultar</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="errorBox" class="error-msg">
+        No se encontró ningún registro con la matrícula ingresada. Verifique el número e intente nuevamente.
+      </div>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-row">
+          <span class="result-label">N° Lista</span>
+          <span class="result-value" id="resLista">-</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">R.U. / Matrícula</span>
+          <span class="result-value" id="resRu">-</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Estudiante</span>
+          <span class="result-value" id="resNombre">-</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Nota 4to Parcial</span>
+          <span class="result-value">
+            <span id="resNota" class="grade-badge">-</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Ingrese su Registro Universitario (R.U.) sin espacios ni guiones.
+    </div>
+  </div>
+
+  <script>
+    const baseDatosNotas = {"200075472": {"n": 1, "nombre": "FLORES, AMILCAR JHONATAN", "nota": 3}, "200064965": {"n": 2, "nombre": "ABENDAÑO CALLISAYA, ERIKA BRISA", "nota": 11}, "200089610": {"n": 3, "nombre": "ACHU QUISPE, JOSE ARMANDO", "nota": 9}, "200079567": {"n": 4, "nombre": "AGUILAR ESTAÑA, YELKA ESMERALDA", "nota": 8}, "200077333": {"n": 5, "nombre": "AJPE VASQUEZ, WILLIAM SIMON", "nota": 5}, "200052685": {"n": 6, "nombre": "ALA PAHE, KAREN EVELYN", "nota": 11}, "200088634": {"n": 7, "nombre": "ALANOCA CHOQUETARQUI, ARIADNE", "nota": 15}, "200088277": {"n": 8, "nombre": "ALANOCA HUALLPARA, RODRIGO", "nota": 16}, "200075510": {"n": 9, "nombre": "ALANOCA CALLA, MARLENE", "nota": 13}, "200075319": {"n": 10, "nombre": "ALANOCA COCHE, TATIANA AOREA", "nota": 7}, "200077047": {"n": 11, "nombre": "ALANOCA QUISPE, JHONATAN ISRAEL", "nota": 8}, "200089546": {"n": 12, "nombre": "ALANOCA QUISPE, LEYZA IBETH", "nota": 7}, "200088233": {"n": 13, "nombre": "ALARCON CADENA, ROSALIA", "nota": 11}, "200088473": {"n": 14, "nombre": "ALBERTO QUISPE, JOSE DAVID", "nota": 11}, "200088372": {"n": 15, "nombre": "ALCON QUISPE, YACSON CRISTOBAL", "nota": 9}, "200088664": {"n": 16, "nombre": "ALEJO GUTIERREZ, JHON AMERICO", "nota": 9}, "200088737": {"n": 17, "nombre": "ALEJO LIMACHI, BERTHA ARACELY", "nota": 11}, "200075242": {"n": 18, "nombre": "ALVAREZ SINCHE, DORIS ESTHER", "nota": 13}, "200088686": {"n": 19, "nombre": "ALVAREZ QUISBERT, ABEL", "nota": 16}, "200076165": {"n": 20, "nombre": "ANCASI KILLA, MARIA ELIZABETH", "nota": 13}, "200075473": {"n": 21, "nombre": "APAZA CONDORI, MARIELA BLANCA", "nota": 14}, "200088661": {"n": 22, "nombre": "APAZA LLANQUE, NIRZA", "nota": 14}, "200064741": {"n": 23, "nombre": "APAZA QUISPE, ALISON DANIELA", "nota": 15}, "200076113": {"n": 24, "nombre": "APAZA TORREZ, LICETH ERIKA", "nota": 15}, "200088605": {"n": 25, "nombre": "APAZA CALCINA, CAROLINA", "nota": 12}, "15000676": {"n": 26, "nombre": "APAZA CALCINA, JUAN CARLOS", "nota": "NSP"}, "200088912": {"n": 27, "nombre": "APAZA CORONEL, JORGE LUIS", "nota": 13}, "200076049": {"n": 28, "nombre": "APAZA HUASCO, MERY YULIANA", "nota": 14}, "200076230": {"n": 29, "nombre": "APAZA MAYTA, YASID ABIGAIL", "nota": 13}, "200076071": {"n": 30, "nombre": "APAZA QUISPE, GLADYS", "nota": "NSP"}, "200075282": {"n": 31, "nombre": "APAZA YANA, IVAN DEYVID", "nota": 14}, "200089609": {"n": 32, "nombre": "APAZA YUJRA, KENNET FREDDY", "nota": 14}, "200088627": {"n": 33, "nombre": "ARAOZ COAQUIRA, HASLY MELANY", "nota": 9}, "200042675": {"n": 34, "nombre": "ARNAO QUISPE, RODRIGO", "nota": 6}, "200088874": {"n": 35, "nombre": "ARO MAMANI, CELIA", "nota": 4}, "200088362": {"n": 36, "nombre": "AROATA PLATA, MELANI", "nota": 17}, "200088638": {"n": 37, "nombre": "ARUQUIPA LIMACHI, ORLANDO", "nota": 13}, "200088344": {"n": 38, "nombre": "ARUQUIPA CONDORI, JHOSSELYN", "nota": 13}, "200088655": {"n": 39, "nombre": "AVENDAÑO PEREZ, MARY HELEN", "nota": 15}, "200088819": {"n": 40, "nombre": "BARRETO SANTOS, ISRAEL", "nota": 12}, "200092252": {"n": 41, "nombre": "BAUTISTA CONDE, ANTONY SERGIO", "nota": "NSP"}, "200065378": {"n": 42, "nombre": "BAUTISTA HUANQUIRI, ELIZABETH", "nota": 5}, "200055361": {"n": 43, "nombre": "BLANCO CRUZ, CAMILA  ARIANA", "nota": 10}, "200064789": {"n": 44, "nombre": "BLANCO CRUZ, JAIRO ARON", "nota": 5}, "200076152": {"n": 45, "nombre": "BONIFACIO COCHI, SANDY YASMIN", "nota": 14}, "200088938": {"n": 46, "nombre": "CABEZAS MAMANI, YOBANI", "nota": 13}, "200075317": {"n": 47, "nombre": "CACHI COLQUE, JHOSELIN", "nota": 14}, "200088666": {"n": 48, "nombre": "CAHUANA LOPEZ, CONNY ROMINA", "nota": 14}, "200076136": {"n": 49, "nombre": "CALCINA CONDORI, RONALD", "nota": 10}, "200088596": {"n": 50, "nombre": "CALDERON CHIPANA, DILAN JULIO", "nota": 14}, "200087917": {"n": 51, "nombre": "CALIZAYA BARRA, KEVIN JHONNATAN", "nota": 10}, "200075365": {"n": 52, "nombre": "CALLA NINACONDE, MASHIEL", "nota": 12}, "200087915": {"n": 53, "nombre": "CALLE BENITO, GABRIELA ALEJANDRA", "nota": 10}, "200066503": {"n": 54, "nombre": "CALLE COARITE, MARIELA", "nota": 13}, "200088595": {"n": 55, "nombre": "CALLISAYA CONDORI, RONALD", "nota": 14}, "200088241": {"n": 56, "nombre": "CALLISAYA ACERO, EDDY IVAN", "nota": 14}, "200088164": {"n": 57, "nombre": "CALLISAYA VARGAS, NAYDE", "nota": 15}, "200076866": {"n": 58, "nombre": "CAMA CEREZO, YUDITH VANESA", "nota": 13}, "200095163": {"n": 59, "nombre": "CAMA MAMANI, YENIFER MIRIAM", "nota": 8}, "200088071": {"n": 60, "nombre": "CANAVIRI KALAMANI, WILDER  JHOEL", "nota": 12}, "200075381": {"n": 61, "nombre": "CANAZA YUJRA, MELANY ARACELY", "nota": 10}, "200088376": {"n": 62, "nombre": "CANAZA MAMANI, ROBERT LUIGUI", "nota": 13}, "200088847": {"n": 63, "nombre": "CAÑAZACA CAÑAZACA, MIJAEL SALVADOR", "nota": 14}, "200076070": {"n": 64, "nombre": "CARLO OCHOA, NATALY", "nota": 13}, "200092367": {"n": 65, "nombre": "CARRASCO CABALLERO, MAYRA GUELY", "nota": 13}, "200088660": {"n": 66, "nombre": "CASAS MOYA, ANA LIZETH", "nota": 13}, "200088478": {"n": 67, "nombre": "CAYLLAGUA ARENAS, CIELO SILVIA", "nota": 7}, "200064695": {"n": 68, "nombre": "CHACON CALLISAYA, LELANY", "nota": 9}, "200077102": {"n": 69, "nombre": "CHALCO QUISPE, CRISTIAN FERNANDO", "nota": 12}, "12002730": {"n": 70, "nombre": "CHALLCO QUISPE, VALERIANA", "nota": "NSP"}, "200075271": {"n": 71, "nombre": "CHAMBI CHAVEZ, JOEL EDSON", "nota": 8}, "200088677": {"n": 72, "nombre": "CHAMPANI CONDORI, JHOJAN IVER", "nota": 14}, "200088433": {"n": 73, "nombre": "CHARCA VALENCIA, ALISON CELENY", "nota": 10}, "200088650": {"n": 74, "nombre": "CHICHINCA CONDORI, CRISTIAN", "nota": 13}, "200088015": {"n": 75, "nombre": "CHOQUE ARENA, ESTRELLA GRECIA", "nota": 9}, "200088301": {"n": 76, "nombre": "CHOQUE BARRA, HERNAN", "nota": 8}, "200075970": {"n": 77, "nombre": "CHOQUE CALLISAYA, JHANETT WENDY", "nota": 8}, "200043245": {"n": 78, "nombre": "CHOQUE CALLE, VIRGINIA SHARLIN", "nota": 8}, "200075386": {"n": 79, "nombre": "CHOQUE CUSIQUISPE, RODRIGO", "nota": 8}, "200075387": {"n": 80, "nombre": "CHOQUE CUSIQUISPE, ROYER", "nota": 4}, "200076503": {"n": 81, "nombre": "CHOQUE FLORES, MAYRA VANESSA", "nota": 15}, "200076172": {"n": 82, "nombre": "CHOQUEHUANCA LIZARAZU, ROY ABEL", "nota": 14}, "200088218": {"n": 83, "nombre": "CHOQUEHUANCA MAMANI, SARAI", "nota": 11}, "200064924": {"n": 84, "nombre": "CHOQUEHUANCA SAIRE, DENILSON FACUNDO", "nota": 4}, "200088789": {"n": 85, "nombre": "CHOQUETARQUI MAMANI, LUIS JOSE", "nota": 15}, "200088740": {"n": 86, "nombre": "CHOQUETARQUI GOMEZ, DIEGO", "nota": 10}, "5727": {"n": 87, "nombre": "CHUQUIMIA APAZA, ZULEMA MARIOLA", "nota": 14}, "200077642": {"n": 88, "nombre": "CHUQUIMIA CANAZA, JOSE MIGUEL", "nota": 11}, "200092250": {"n": 89, "nombre": "CHUQUIMIA LIMACHI, GABRIELA ISBIETA", "nota": 15}, "200077507": {"n": 90, "nombre": "CHUQUIMIA CALLISAYA, DARLYN MARIANA", "nota": 12}, "200076204": {"n": 91, "nombre": "CHURATA ALIAGA, YESSICA", "nota": 12}, "200088905": {"n": 92, "nombre": "COILA HUARICALLO, DAYHAN KINVERLY", "nota": 12}, "200075243": {"n": 93, "nombre": "COLOMA GUTIERREZ, NOEMI STEFANY", "nota": 13}, "200089155": {"n": 94, "nombre": "COLQUE ESPEJO, JHOEL EDDY", "nota": 11}, "200075259": {"n": 95, "nombre": "COLQUE RAMIREZ, JUDITH ANAHI", "nota": 10}, "200064707": {"n": 96, "nombre": "COLQUE CHAMBI, ELMER", "nota": 8}, "200088630": {"n": 97, "nombre": "COLQUE COLQUE, JHOEL", "nota": 18}, "200075731": {"n": 98, "nombre": "CONDE LAURA, YESSICA", "nota": 15}, "200088181": {"n": 99, "nombre": "CONDE MAMANI, VILMA RUFINA", "nota": 15}, "200065325": {"n": 100, "nombre": "CONDORI CALLE, AYLIN", "nota": 4}, "200075315": {"n": 101, "nombre": "CONDORI CONDORI, DAYANA", "nota": 14}, "200044829": {"n": 102, "nombre": "CONDORI CONDORI, WILMER", "nota": 8}, "200075289": {"n": 103, "nombre": "CONDORI HUAYCHO, NATHALY KEILA", "nota": 11}, "200088472": {"n": 104, "nombre": "CONDORI JURADO, KAREN VANESSA", "nota": 12}, "200079437": {"n": 105, "nombre": "CONDORI MAMANI, ANA ALEJANDRA", "nota": 14}, "200088308": {"n": 106, "nombre": "CONDORI MAMANI, ELVIRA", "nota": 12}, "200075283": {"n": 107, "nombre": "CONDORI MAMANI, HENRY BRAYAN", "nota": 13}, "200077106": {"n": 108, "nombre": "CONDORI RAMOS, MARITZA", "nota": 16}, "200068727": {"n": 109, "nombre": "CONDORI TICONA, OLIVER MAURICIO", "nota": 13}, "200088671": {"n": 110, "nombre": "CONDORI TORREZ, EZEQUIEL", "nota": 18}, "200087913": {"n": 111, "nombre": "CONDORI APAZA, RODRIGO GERMAN", "nota": 16}, "200075346": {"n": 112, "nombre": "CONDORI BAUTISTA, ROCIO", "nota": 14}, "200088626": {"n": 113, "nombre": "CONDORI CHAVEZ, RUTH FIMA", "nota": 3}, "200076107": {"n": 114, "nombre": "CONDORI CHOQUE, CRISTIAN", "nota": 9}, "200029719": {"n": 115, "nombre": "CONDORI CONDORI, ROSALINDA MELIZA", "nota": 11}, "200088945": {"n": 116, "nombre": "CONDORI MAMANI, JOSE LUIS", "nota": 8}, "200075358": {"n": 117, "nombre": "CONDORI MAYTA, DANER", "nota": 13}, "200088901": {"n": 118, "nombre": "CONDORI OCHOA, PILAR GABRIELA", "nota": 16}, "200089492": {"n": 119, "nombre": "CONDORI TITO, ADALID STANLEY", "nota": 15}, "200065323": {"n": 120, "nombre": "CONDORI YUJRA, FIDELIA", "nota": 9}, "200064700": {"n": 121, "nombre": "CONDORI YUJRA, GLORIA", "nota": 7}, "200075529": {"n": 122, "nombre": "CONTRERAS MACHACA, EDITH", "nota": 12}, "200086291": {"n": 123, "nombre": "COPA CHOQUE, JHESSICA", "nota": 9}, "200088717": {"n": 124, "nombre": "CORO CASSAS, JASON ISRAEL", "nota": 12}, "200075976": {"n": 125, "nombre": "CRUZ ALBIS, MAYLI", "nota": 15}, "200093651": {"n": 126, "nombre": "CRUZ FLORES, ALEXANDER", "nota": 3}, "200088978": {"n": 127, "nombre": "CRUZ QUISPE, IVAN", "nota": 11}, "200089424": {"n": 128, "nombre": "CUBA LLUSCO, DANIEL", "nota": 13}, "200088625": {"n": 129, "nombre": "CUEVAS PEREZ, ARIEL", "nota": 7}, "200075547": {"n": 130, "nombre": "CUTILI MAMANI, EDGAR FELIPE", "nota": "NSP"}, "200075309": {"n": 131, "nombre": "DAZA POMA, FLOR KAREN", "nota": 8}, "200088917": {"n": 132, "nombre": "ERGUETA CANO, JHAMIL", "nota": 16}, "200088953": {"n": 133, "nombre": "ESCOBAR ICHUTA, MIGUEL FRANCO", "nota": 15}, "200010728": {"n": 134, "nombre": "ESPEJO TORREZ, EDITH CYNTHIA", "nota": 11}, "200088754": {"n": 135, "nombre": "ESPINOZA RIVAS, MANFRED ROBERTO", "nota": 16}, "200075298": {"n": 136, "nombre": "ESPINOZA ARGOLLO, VANESSA", "nota": "NSP"}, "200076114": {"n": 137, "nombre": "ESPINOZA COLQUE, HELEN", "nota": 11}, "200088072": {"n": 138, "nombre": "FACIO JIMENEZ, DEYMAR RONALD", "nota": 11}, "200088175": {"n": 139, "nombre": "FERNANDEZ PACSI, NEIDA", "nota": 13}, "200038693": {"n": 140, "nombre": "FERNANDEZ CACHI, JENNY MARLENY", "nota": 13}, "200076047": {"n": 141, "nombre": "FLORES CHOQUE, FABIOLA CLAUDIA", "nota": 13}, "200075973": {"n": 142, "nombre": "FLORES MAMANI, LIZETH", "nota": 11}, "200092167": {"n": 143, "nombre": "FLORES PUCHO, FABIANA PAOLA", "nota": 13}, "200088402": {"n": 144, "nombre": "FLORES QUISPE, LUZ HELEN", "nota": 13}, "200088105": {"n": 145, "nombre": "FLORES VEGA, ROLY AUSBERTO", "nota": 8}, "200088326": {"n": 146, "nombre": "FLORES CHALLCO, KELIN VALENTINA", "nota": 15}, "200089788": {"n": 147, "nombre": "FLORES CHOQUEHUANCA, WARA MAYERLIN", "nota": 13}, "200070325": {"n": 148, "nombre": "FLORES CONDORI, RODRIGO JAVIER", "nota": 12}, "200088692": {"n": 149, "nombre": "FLORES COPA, ARACELY", "nota": 13}, "200092459": {"n": 150, "nombre": "FLORES QUISPE, MARGOT MONICA", "nota": 13}, "200088958": {"n": 151, "nombre": "FLORES QUISPE, WARA  ANAHI", "nota": 15}, "200088658": {"n": 152, "nombre": "GOMEZ QUEQUEJANA, ESTHER", "nota": 14}, "10034998": {"n": 153, "nombre": "GONZA QUISPE, JULIO CESAR", "nota": "Sin nota registrada"}, "200076076": {"n": 154, "nombre": "GUERRA TAQUICHIRI, BRISSA NATALY", "nota": 12}, "200065517": {"n": 155, "nombre": "GUTIERREZ PAREDES, ESTEFANNY", "nota": 10}, "200064767": {"n": 156, "nombre": "GUTIERREZ QUISPE, JHENRY", "nota": 12}, "200088624": {"n": 157, "nombre": "GUTIERREZ VELASQUEZ, LUIS ALFREDO", "nota": 14}, "200088845": {"n": 158, "nombre": "GUZMAN MAMANI, LEONEL VIDAL", "nota": 17}, "200088745": {"n": 159, "nombre": "GUZMAN QUESO, XIMENA", "nota": 9}, "200075313": {"n": 160, "nombre": "HIDALGO MAMANI, IVAN GONZALO", "nota": 5}, "200064998": {"n": 161, "nombre": "HUANACO FLORES, JUAN CARLOS", "nota": "NSP"}, "200075237": {"n": 162, "nombre": "HUANCA AJNO, WARA", "nota": 15}, "200088747": {"n": 163, "nombre": "HUANCA HUANACO, DAMARIS RAQUEL", "nota": 8}, "200088603": {"n": 164, "nombre": "HUANCA QUISPE, ALAN DANIEL", "nota": 12}, "200088635": {"n": 165, "nombre": "HUANCA SARCO, YANELI SILVANA", "nota": 9}, "200076153": {"n": 166, "nombre": "HUANCA BAPTISTA, ALDAIR YASMANY", "nota": 13}, "200064906": {"n": 167, "nombre": "HUANCA HUANCA, RUBEN", "nota": "NSP"}, "200079539": {"n": 168, "nombre": "HUARACHA CCALLO, EDU JAERSINHO", "nota": 7}, "200088067": {"n": 169, "nombre": "HUAYHUA MAMANI, MIRIAM", "nota": 16}, "200088325": {"n": 170, "nombre": "HUITO CRUZ, BELINDA", "nota": 15}, "200087715": {"n": 171, "nombre": "JULIAN PAYE, PAOLA", "nota": 11}, "200019455": {"n": 172, "nombre": "JULIAN CHURATA, PEDRO RONALD", "nota": 8}, "200088734": {"n": 173, "nombre": "LAMPA LAURA, NOEMI", "nota": 13}, "200088767": {"n": 174, "nombre": "LARUTA ARUQUIPA, GROVER", "nota": 13}, "200088941": {"n": 175, "nombre": "LECOÑA YUJRA, JHON AMILKAR", "nota": 10}, "200088653": {"n": 176, "nombre": "LIMACHI CHOQUE, DIEGO", "nota": 16}, "200075506": {"n": 177, "nombre": "LIMACHI CALLISAYA, JASMIN REYNA", "nota": 12}, "200077465": {"n": 178, "nombre": "LIMACHI LAURA, ANABELY", "nota": 12}, "200052640": {"n": 179, "nombre": "LIMACHI NINA, KAROLAEN", "nota": 14}, "200067926": {"n": 180, "nombre": "LIMACHI QUENALLATA, DANY VEIMAR", "nota": 8}, "200088117": {"n": 181, "nombre": "LIMACHI VELASCO, JASMIN CRISTAL", "nota": 7}, "200087573": {"n": 182, "nombre": "LINARES CORDERO, ADRIANA", "nota": 14}, "200088875": {"n": 183, "nombre": "LIPA MIRANDA, JEHAMPIER JOHACIM", "nota": 7}, "200075515": {"n": 184, "nombre": "LIPE CALLISAYA, RUTH", "nota": 18}, "200064772": {"n": 185, "nombre": "LIPE RAMOS, MARIA BELEN", "nota": 15}, "200092208": {"n": 186, "nombre": "LLUYTO TARQUI, ELIN JESSICA", "nota": 12}, "200088695": {"n": 187, "nombre": "LOZA DAZA, ANGELA ARACELY", "nota": 11}, "200088316": {"n": 188, "nombre": "LOZA CONDORI, MELANY", "nota": 11}, "200064694": {"n": 189, "nombre": "LOZA ISIDRO, NAYRA CELESTE", "nota": 16}, "200088783": {"n": 190, "nombre": "LUIN LUCANA, VIANNY", "nota": "NSP"}, "200092228": {"n": 191, "nombre": "LUNA ESPINOZA, JUAN DAVID", "nota": 10}, "200088877": {"n": 192, "nombre": "LUQUE ESPINAL, ANAHI", "nota": 11}, "200087902": {"n": 193, "nombre": "LUQUE TANCARA, ÁLVARO WILLY", "nota": 12}, "200088871": {"n": 194, "nombre": "MACHACA APAZA, JOSE CARLOS", "nota": 7}, "200075600": {"n": 195, "nombre": "MÁLAGA SOSA, SHAIEL LINDSAY VIANNEY", "nota": 7}, "200088393": {"n": 196, "nombre": "MAMANI ALARCON, CRISTHIAN ALVARO", "nota": 15}, "200088621": {"n": 197, "nombre": "MAMANI APAZA, ESMERALDA", "nota": 9}, "200076126": {"n": 198, "nombre": "MAMANI ARANA, MASSIEL AKEMI", "nota": 11}, "200088343": {"n": 199, "nombre": "MAMANI CAPO, ANGELES", "nota": 13}, "200076033": {"n": 200, "nombre": "MAMANI HUANCA, DANIEL OLIVERTH", "nota": 8}, "200088646": {"n": 201, "nombre": "MAMANI MAMANI, JUAN JOSE", "nota": 14}, "200088395": {"n": 202, "nombre": "MAMANI MANUEL, MARCO ANTONIO", "nota": 13}, "200088066": {"n": 203, "nombre": "MAMANI MEDRANO, KAREN", "nota": 13}, "200001269": {"n": 204, "nombre": "MAMANI MENDOZA, ERICK MOISES", "nota": 10}, "200076064": {"n": 205, "nombre": "MAMANI RAMOS, HENRY", "nota": 10}, "200076108": {"n": 206, "nombre": "MAMANI TONCONI, ELIAZER ALEXIS", "nota": 11}, "200094079": {"n": 207, "nombre": "MAMANI APAZA, JOHN STEVEN", "nota": 11}, "200064651": {"n": 208, "nombre": "MAMANI BARRIENTOS, JHOSELYN DARLA", "nota": 12}, "200088725": {"n": 209, "nombre": "MAMANI CALANI, LUZ DANIELA", "nota": 13}, "200075286": {"n": 210, "nombre": "MAMANI CONDORI, XIMENA", "nota": 14}, "200088600": {"n": 211, "nombre": "MAMANI LAURA, MIGUEL", "nota": 12}, "200088080": {"n": 212, "nombre": "MAMANI LLIFUTA, IVAN", "nota": 12}, "200053883": {"n": 213, "nombre": "MAMANI MAMANI, ANA LIZBETH", "nota": 8}, "200077137": {"n": 214, "nombre": "MAMANI MAMANI, DEYVIS JUAN", "nota": 8}, "200052696": {"n": 215, "nombre": "MAMANI MAYTA, RAY ALFREDO", "nota": 3}, "200088601": {"n": 216, "nombre": "MAMANI QUENALLATA, ADALIT", "nota": 10}, "200076117": {"n": 217, "nombre": "MAMANI QUISPE, KAMILA KELLY", "nota": 15}, "200075272": {"n": 218, "nombre": "MAMANI SAMO, XIMENA", "nota": 6}, "200088208": {"n": 219, "nombre": "MAMANI TINTAYA, BERNABE JUNIOR", "nota": 13}, "200092253": {"n": 220, "nombre": "MAMANI YANA, RACIEL ORIANA", "nota": 9}, "200078522": {"n": 221, "nombre": "MAQUERA OVIEDO, JONATHAN SAUL", "nota": 15}, "200088103": {"n": 222, "nombre": "MAQUERA TICONA, MARLENY", "nota": 12}, "200087757": {"n": 223, "nombre": "MARCA ZARATE, YAMILEE ROSSIO", "nota": 9}, "200092687": {"n": 224, "nombre": "MARTINEZ VEGA, CLAUDIA ANDREA", "nota": 16}, "200088999": {"n": 225, "nombre": "MASCO ARUQUIPA, MAGDIEL NELSON", "nota": 6}, "200088248": {"n": 226, "nombre": "MAYTA ZAPANA, YOJHAN REINER", "nota": 19}, "200052689": {"n": 227, "nombre": "MAYTA MAMANI, EVER", "nota": 11}, "200088731": {"n": 228, "nombre": "MEJIA GOMEZ, ORLANDO APOLO", "nota": 3}, "200090123": {"n": 229, "nombre": "MENDOZA PERALTA, YULIANA CIELO", "nota": 11}, "200064808": {"n": 230, "nombre": "MOLINA FLORES, MAGDALENA", "nota": "NSP"}, "200028555": {"n": 231, "nombre": "MOLLERICONA LAURA, YARMILA LISSETH", "nota": 13}, "8002436": {"n": 232, "nombre": "MOLLO MARTINEZ, VICTORIA", "nota": 5}, "200088440": {"n": 233, "nombre": "MOLLO CHAVEZ, JOSUE IGNACIO", "nota": 14}, "200087587": {"n": 234, "nombre": "MONTIEL CONDORI, VANESSA", "nota": 8}, "200087659": {"n": 235, "nombre": "MULLISACA MAMANI, MARCO ANTONIO", "nota": 13}, "200057862": {"n": 236, "nombre": "NATTE OYE, JULIA", "nota": 16}, "200076111": {"n": 237, "nombre": "NINA LECOÑA, DAMARIS BELEN", "nota": 11}, "200054212": {"n": 238, "nombre": "NINA APAZA, MICHEL ASLIN", "nota": "NSP"}, "200010479": {"n": 239, "nombre": "NINACHOQUE QUISPE, RODRIGO", "nota": "NSP"}, "200076467": {"n": 240, "nombre": "NINAJA LUQUE, PAMELA", "nota": 10}, "200088852": {"n": 241, "nombre": "NOGUERA MACHACA, KEVIN  SAUL", "nota": 14}, "200065316": {"n": 242, "nombre": "OJEDA MAMANI, DAYANA JHESICA", "nota": "NSP"}, "200075345": {"n": 243, "nombre": "OSKO MAMANI, NAYLA GABRIELA", "nota": 16}, "200065302": {"n": 244, "nombre": "PACHECO CALLE, NILDA ROXANA", "nota": 16}, "200075537": {"n": 245, "nombre": "PACO MAMANI, ALEX JONATAN", "nota": 12}, "200089643": {"n": 246, "nombre": "PACO AVENDAÑO, JOSE ALEJANDRO", "nota": 5}, "200075281": {"n": 247, "nombre": "PACO TARQUI, SILVIA", "nota": 14}, "200087944": {"n": 248, "nombre": "PAILLO QUISPE, JOSEPH ARIEL", "nota": 11}, "200088763": {"n": 249, "nombre": "PAJSI CALLISAYA, YESELY", "nota": 4}, "200076624": {"n": 250, "nombre": "PALOMINO ALVAREZ, KEVIN ANDRE", "nota": 8}, "200092689": {"n": 251, "nombre": "PAREDES COILLO, ELMER", "nota": 10}, "200064775": {"n": 252, "nombre": "PARRAGA LOPEZ, GABRIELA", "nota": 14}, "200087571": {"n": 253, "nombre": "PATTY CALLISAYA, JHEANETH MARIBEL", "nota": 6}, "200088631": {"n": 254, "nombre": "PATZI GUARACHI, ALIZON CADIA", "nota": 11}, "200076074": {"n": 255, "nombre": "PATZI LINO, NICOL VANIA", "nota": 8}, "200064781": {"n": 256, "nombre": "PAYLLO CALLE, STEVEN MISAEL", "nota": 12}, "200075333": {"n": 257, "nombre": "PERALES MOLLERICONA, MARISOL", "nota": 11}, "200076031": {"n": 258, "nombre": "POLO MARUPA, ISRAEL OSVALDO", "nota": 10}, "200000462": {"n": 259, "nombre": "POMA MAMANI, LUIS", "nota": 14}, "200088823": {"n": 260, "nombre": "POMA RODRIGUEZ, JHON DANIEL", "nota": 12}, "200088730": {"n": 261, "nombre": "QUENTA SUNTURA, JUAN JOSE", "nota": 12}, "200089001": {"n": 262, "nombre": "QUINO MAIDANA, ANGELES ROXANA", "nota": 15}, "200087918": {"n": 263, "nombre": "QUIÑONES COA, ALBA LIGIA", "nota": 11}, "200088657": {"n": 264, "nombre": "QUIRHUA QUISBERT, MARILUZ", "nota": 14}, "200065297": {"n": 265, "nombre": "QUISBERT ARCE, ODALIS BELEN", "nota": 11}, "200088682": {"n": 266, "nombre": "QUISPE AJATA, GISELA", "nota": 11}, "200088304": {"n": 267, "nombre": "QUISPE ALANOCA, ALAN MAYCOL", "nota": 7}, "200051993": {"n": 268, "nombre": "QUISPE COLQUEHUANCA, MARCIA", "nota": 12}, "200076301": {"n": 269, "nombre": "QUISPE CONDORI, DIRZA", "nota": 11}, "200076179": {"n": 270, "nombre": "QUISPE CORNEJO, GUADALUPE NIROSLAVA", "nota": 11}, "200088762": {"n": 271, "nombre": "QUISPE FLORES, JUDITH FRANCINIA", "nota": 13}, "200088081": {"n": 272, "nombre": "QUISPE MACHACA, VICTOR ALVARO", "nota": 10}, "200088374": {"n": 273, "nombre": "QUISPE MAMANI, JESSICA NATALY", "nota": 15}, "200076103": {"n": 274, "nombre": "QUISPE MORAN, MASHIEL", "nota": 10}, "200088608": {"n": 275, "nombre": "QUISPE QUISPE, RUBEN", "nota": 14}, "200088768": {"n": 276, "nombre": "QUISPE VARGAS, WILDER", "nota": 11}, "200065584": {"n": 277, "nombre": "QUISPE ALANOCA, BARBARA JASIEL", "nota": 8}, "200076051": {"n": 278, "nombre": "QUISPE CALLISAYA, SILVIA", "nota": 8}, "200088735": {"n": 279, "nombre": "QUISPE CONDORI, MARLENE", "nota": 14}, "200088811": {"n": 280, "nombre": "QUISPE ILLANES, OLIVER RIMER", "nota": 13}, "200065593": {"n": 281, "nombre": "QUISPE LIMACHI, JUAN RODRIGO", "nota": 13}, "200087661": {"n": 282, "nombre": "QUISPE MAMANI, CRISTHIAN", "nota": 10}, "200093836": {"n": 283, "nombre": "QUISPE QUISPE, OMAR ESTEBAN", "nota": 9}, "200040729": {"n": 284, "nombre": "QUISPE TOLA, JUDITH", "nota": "NSP"}, "200088078": {"n": 285, "nombre": "QUISPE VARGAS, THAIS", "nota": 14}, "200076157": {"n": 286, "nombre": "QUISPE YUJRA, JHONZMAR", "nota": 17}, "200087590": {"n": 287, "nombre": "QUISPE YUJRA, YOHEL", "nota": 10}, "200088109": {"n": 288, "nombre": "RAMOS MAMANI, NATHALY DAYANA", "nota": 12}, "200064886": {"n": 289, "nombre": "RODRIGUEZ CHUQUIMIA, WENDY MARCELA", "nota": 9}, "200086771": {"n": 290, "nombre": "RODRIGUEZ FLORES, JHEFERSON PIERO", "nota": 9}, "200077007": {"n": 291, "nombre": "RODRIGUEZ ALANES, JOSTEIN WILLIAM", "nota": 7}, "200076226": {"n": 292, "nombre": "ROMERO GUTIERREZ, CENIA", "nota": 10}, "200088640": {"n": 293, "nombre": "ROMERO CANAZA, CRISTIAN", "nota": 11}, "200052725": {"n": 294, "nombre": "SAAVEDRA LLANQUI, NOEMI RAQUEL", "nota": 13}, "200088623": {"n": 295, "nombre": "SALGADO CACHI, SARA ELIZABETH", "nota": 15}, "200077996": {"n": 296, "nombre": "SANGA ALANOCA, ALVARO", "nota": 10}, "200088619": {"n": 297, "nombre": "SEA ALVARADO, NEYLA ABIGAIL", "nota": 13}, "200076002": {"n": 298, "nombre": "SILVA PARI, ROSYMAR", "nota": 15}, "200088691": {"n": 299, "nombre": "SIRPA MENDOZA, CARLOS FERNANDO", "nota": 7}, "200064664": {"n": 300, "nombre": "SORIA CHOQUE, MICHEL ANGEL", "nota": "NSP"}, "200088057": {"n": 301, "nombre": "SUAREZ ACUÑA, MIGUEL ANGEL", "nota": 15}, "10035042": {"n": 302, "nombre": "SURCO GUACHALLA, ROSMERY", "nota": "NSP"}, "200075322": {"n": 303, "nombre": "SURCO VELA, MELANY NORKA", "nota": 6}, "200076088": {"n": 304, "nombre": "SURCO HUALLPA, DANIELA ANAHI", "nota": 14}, "200075947": {"n": 305, "nombre": "SUXO MAYTA, JHOEL JHAMIL", "nota": 7}, "200089211": {"n": 306, "nombre": "TANCARA CHIPANA, KAREN MICHELLE", "nota": 13}, "200037900": {"n": 307, "nombre": "TAPIA CONDE, LUIS ALBERTO", "nota": 11}, "200076231": {"n": 308, "nombre": "TARQUI MAMANI, YOLA TANIA", "nota": 5}, "200065509": {"n": 309, "nombre": "TARQUI ROJAS, LIZBETH", "nota": 12}, "200088817": {"n": 310, "nombre": "TARQUINO PACO, LIMBERT RICARDO", "nota": 12}, "200088866": {"n": 311, "nombre": "TICONA ARUQUIPA, CARLA BETZABE", "nota": 14}, "200010022": {"n": 312, "nombre": "TICONA CONDORI, RENE LUCIANO", "nota": 8}, "200088930": {"n": 313, "nombre": "TINTA MAMANI, DAVID", "nota": 13}, "200088617": {"n": 314, "nombre": "TINTAYA MOLLEHUANCA, AYDE", "nota": 12}, "200064979": {"n": 315, "nombre": "TITO PACO, ADRIAN", "nota": 14}, "200087758": {"n": 316, "nombre": "TOLA FERNANDEZ, ALEXANDRA PATRICIA", "nota": 9}, "200075323": {"n": 317, "nombre": "TORREZ PACO, ALISON", "nota": "NSP"}, "200088358": {"n": 318, "nombre": "TROCHE MALDONADO, BRANDON ADRIAN", "nota": 9}, "200077101": {"n": 319, "nombre": "TURPO PINTO, CHRISTIAN", "nota": 10}, "200072181": {"n": 320, "nombre": "UGARTE ARUQUIPA, BEYMAR SIMON", "nota": 13}, "200079518": {"n": 321, "nombre": "ULURI MAMANI, ROSS MARY", "nota": 8}, "200076441": {"n": 322, "nombre": "ULURI MAMANI, JUAN GABRIEL", "nota": 12}, "200088001": {"n": 323, "nombre": "URURI SANCHEZ, WARA BELEN", "nota": 12}, "200040776": {"n": 324, "nombre": "USNAYO CAYO, NIURKA KAREN", "nota": 8}, "200088815": {"n": 325, "nombre": "UTURUNCO PERALTA, DEYSI  WARA", "nota": 14}, "200088846": {"n": 326, "nombre": "VALENCIA CONDORI, JHESSYKA HANA", "nota": 11}, "200088615": {"n": 327, "nombre": "VALERO CALLE, LIMBER ROLY", "nota": 7}, "200076676": {"n": 328, "nombre": "VARGAS CARRILLO, JORGE LUIS", "nota": 10}, "200088732": {"n": 329, "nombre": "VARGAS MAMANI, VANESSA", "nota": 11}, "200076028": {"n": 330, "nombre": "VELASCO CHALLCO, CATHERYN MISHEL", "nota": 12}, "200075228": {"n": 331, "nombre": "VILLASANTI YANARICO, CARLA YESICA", "nota": 12}, "200088139": {"n": 332, "nombre": "VILLAZANTE SALGUERO, NAYELI BELEN", "nota": 12}, "200064941": {"n": 333, "nombre": "VILLCA CRUZ, JHOSELIN CAROLINA", "nota": 12}, "200087778": {"n": 334, "nombre": "YANA PACHAJAYA, ARIEL", "nota": 14}, "200087893": {"n": 335, "nombre": "YANA AVILE, DAFNE AYELEN", "nota": 12}, "200088766": {"n": 336, "nombre": "YAPO ARIAS, JOEL DAVID", "nota": 8}, "200088702": {"n": 337, "nombre": "YUJRA CHIPANA, RUBEN", "nota": 11}, "200076166": {"n": 338, "nombre": "YUJRA MAMANI, LIZETH DANIELA", "nota": 15}, "200088102": {"n": 339, "nombre": "YUJRA CHIPANA, DAMARIS KEYLA", "nota": "NSP"}, "200086854": {"n": 340, "nombre": "YUJRA HUANCA, ALEJANDRA", "nota": 11}, "200076185": {"n": 341, "nombre": "YUJRA ULO, CINTHIA ROCIO", "nota": 13}, "200088668": {"n": 342, "nombre": "ZAPANA QUISPE, JOEL EZEQUIEL", "nota": 13}, "200077054": {"n": 343, "nombre": "ZEBALLOS ALANOCA, SHIRLEY GABY", "nota": 14}};
+
+    function buscarNota(event) {
+      event.preventDefault();
+      const input = document.getElementById('ruInput').value.trim();
+      const resultBox = document.getElementById('resultBox');
+      const errorBox = document.getElementById('errorBox');
+
+      resultBox.style.display = 'none';
+      errorBox.style.display = 'none';
+
+      if (!input) return;
+
+      const estudiante = baseDatosNotas[input];
+
+      if (estudiante) {
+        document.getElementById('resLista').textContent = estudiante.n;
+        document.getElementById('resRu').textContent = input;
+        document.getElementById('resNombre').textContent = estudiante.nombre;
+
+        const notaEl = document.getElementById('resNota');
+        notaEl.textContent = estudiante.nota;
+
+        if (typeof estudiante.nota === 'number') {
+          notaEl.className = 'grade-badge grade-numeric';
+        } else {
+          notaEl.className = 'grade-badge grade-special';
+        }
+
+        resultBox.style.display = 'block';
+      } else {
+        errorBox.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
