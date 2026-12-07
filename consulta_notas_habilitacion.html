@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulta de notas y habilitación</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; font-family: Arial, Helvetica, sans-serif; color: #172033;
+    background: linear-gradient(135deg, #e8eef8, #dce8f2 55%, #eef2f7);
+  }
+  .panel {
+    width: min(100%, 520px); padding: 36px 30px; border-radius: 22px;
+    background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 18px 55px rgba(25,45,75,.16); text-align: center;
+    backdrop-filter: blur(12px);
+  }
+  .mark {
+    width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px;
+    display: grid; place-items: center; background: #e9effa; color: #254a78;
+    font-size: 30px; font-weight: 800;
+  }
+  h1 { margin: 0 0 10px; font-size: clamp(23px, 5vw, 29px); }
+  .subtitle { margin: 0 0 28px; color: #5d6879; line-height: 1.5; }
+  label { display: block; text-align: left; font-weight: 700; margin-bottom: 9px; }
+  input {
+    width: 100%; padding: 15px 16px; border: 1.5px solid #cbd5e1; border-radius: 11px;
+    font-size: 18px; outline: none; transition: border .2s, box-shadow .2s;
+  }
+  input:focus { border-color: #315f96; box-shadow: 0 0 0 4px rgba(49,95,150,.12); }
+  button {
+    border: 0; border-radius: 11px; padding: 14px 20px; font-size: 15px;
+    font-weight: 800; letter-spacing: .4px; cursor: pointer; transition: transform .15s, opacity .15s;
+  }
+  button:hover { transform: translateY(-1px); }
+  .primary { width: 100%; margin-top: 17px; color: white; background: #244f80; }
+  .secondary { margin-top: 24px; color: white; background: #26384e; min-width: 180px; }
+  .error { min-height: 22px; color: #b42318; font-size: 14px; margin: 12px 0 0; }
+  .result {
+    display: none; margin-top: 24px; padding: 25px 22px; border-radius: 17px;
+    border: 1px solid transparent; animation: appear .25s ease-out;
+  }
+  .result.ok { display: block; background: rgba(34,197,94,.16); border-color: rgba(22,163,74,.34); }
+  .result.no { display: block; background: rgba(239,68,68,.16); border-color: rgba(220,38,38,.34); }
+  .status { margin: 0 0 10px; font-size: 23px; font-weight: 900; }
+  .ok .status { color: #166534; }
+  .no .status { color: #991b1b; }
+  .student-name { margin: 0 0 18px; font-size: 16px; font-weight: 700; line-height: 1.45; }
+  .grade-label { color: #536174; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  .grade { margin: 5px 0 0; font-size: 42px; font-weight: 900; }
+  .ok .grade { color: #166534; }
+  .no .grade { color: #991b1b; }
+  .note { margin: 13px 0 0; color: #465366; font-size: 14px; line-height: 1.5; }
+  .footer { margin: 25px 0 0; color: #7b8796; font-size: 12px; }
+  @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 420px) { .panel { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+<main class="panel">
+  <div class="mark" aria-hidden="true">RU</div>
+  <section id="searchSection">
+    <h1>Consulta de notas</h1>
+    <p class="subtitle">Ingrese su número de matrícula para conocer su nota y si está habilitado para rendir el examen final.</p>
+    <form id="searchForm">
+      <label for="ruInput">Número de matrícula (RU)</label>
+      <input id="ruInput" name="ru" type="text" inputmode="numeric" autocomplete="off"
+             placeholder="Ej. 200075319" required>
+      <button class="primary" type="submit">CONSULTAR NOTA</button>
+      <p class="error" id="errorMessage" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="resultSection" class="result" aria-live="polite">
+    <p class="status" id="statusText"></p>
+    <p class="student-name" id="studentName"></p>
+    <div class="grade-label">Nota obtenida</div>
+    <p class="grade" id="gradeText"></p>
+    <p class="note" id="detailText"></p>
+    <button type="button" class="secondary" id="backButton">REGRESAR</button>
+  </section>
+  <p class="footer">Consulta de resultados académicos</p>
+</main>
+
+<script>
+const estudiantes = [{"ru":"200075319","apellidos":"ALANOCA COCHE","nombres":"TATIANA AOREA","nota":29.2,"estado":"HABILITADO"},{"ru":"200088737","apellidos":"ALEJO LIMACHI","nombres":"BERTHA ARACELY","nota":28.9,"estado":"HABILITADO"},{"ru":"200088686","apellidos":"ALVAREZ QUISBERT","nombres":"ABEL","nota":28.6,"estado":"HABILITADO"},{"ru":"200088605","apellidos":"APAZA CALCINA","nombres":"CAROLINA","nota":22.6,"estado":"INHABILITADO"},{"ru":"200076071","apellidos":"APAZA QUISPE","nombres":"GLADYS","nota":0.0,"estado":"INHABILITADO"},{"ru":"200075282","apellidos":"APAZA YANA","nombres":"IVAN DEYVID","nota":28.2,"estado":"HABILITADO"},{"ru":"200088874","apellidos":"ARO MAMANI","nombres":"CELIA","nota":27.4,"estado":"HABILITADO"},{"ru":"200065378","apellidos":"BAUTISTA HUANQUIRI","nombres":"ELIZABETH","nota":26.3,"estado":"HABILITADO"},{"ru":"200055361","apellidos":"BLANCO CRUZ","nombres":"CAMILA  ARIANA","nota":27.6,"estado":"HABILITADO"},{"ru":"200064789","apellidos":"BLANCO CRUZ","nombres":"JAIRO ARON","nota":24.5,"estado":"HABILITADO"},{"ru":"200088596","apellidos":"CALDERON CHIPANA","nombres":"DILAN JULIO","nota":28.2,"estado":"INHABILITADO"},{"ru":"200077102","apellidos":"CHALCO QUISPE","nombres":"CRISTIAN FERNANDO","nota":29.1,"estado":"HABILITADO"},{"ru":"200064924","apellidos":"CHOQUEHUANCA SAIRE","nombres":"DENILSON FACUNDO","nota":29.7,"estado":"HABILITADO"},{"ru":"200088740","apellidos":"CHOQUETARQUI GOMEZ","nombres":"DIEGO","nota":28.9,"estado":"HABILITADO"},{"ru":"200077507","apellidos":"CHUQUIMIA CALLISAYA","nombres":"DARLYN MARIANA","nota":29.4,"estado":"HABILITADO"},{"ru":"200064707","apellidos":"COLQUE CHAMBI","nombres":"ELMER","nota":23.9,"estado":"INHABILITADO"},{"ru":"200088630","apellidos":"COLQUE COLQUE","nombres":"JHOEL","nota":29.0,"estado":"HABILITADO"},{"ru":"200089492","apellidos":"CONDORI TITO","nombres":"ADALID STANLEY","nota":29.7,"estado":"HABILITADO"},{"ru":"200076107","apellidos":"CONDORI CHOQUE","nombres":"CRISTIAN","nota":27.7,"estado":"HABILITADO"},{"ru":"200075358","apellidos":"CONDORI MAYTA","nombres":"DANER","nota":26.8,"estado":"HABILITADO"},{"ru":"200088945","apellidos":"CONDORI MAMANI","nombres":"JOSE LUIS","nota":29.5,"estado":"HABILITADO"},{"ru":"200065323","apellidos":"CONDORI YUJRA","nombres":"FIDELIA","nota":26.5,"estado":"INHABILITADO"},{"ru":"200064700","apellidos":"CONDORI YUJRA","nombres":"GLORIA","nota":29.2,"estado":"HABILITADO"},{"ru":"200088625","apellidos":"CUEVAS PEREZ","nombres":"ARIEL","nota":28.6,"estado":"HABILITADO"},{"ru":"200010728","apellidos":"ESPEJO TORREZ","nombres":"EDITH CYNTHIA","nota":24.0,"estado":"HABILITADO"},{"ru":"200076114","apellidos":"ESPINOZA COLQUE","nombres":"HELEN","nota":29.2,"estado":"HABILITADO"},{"ru":"200088692","apellidos":"FLORES COPA","nombres":"ARACELY","nota":29.6,"estado":"HABILITADO"},{"ru":"200070325","apellidos":"FLORES CONDORI","nombres":"RODRIGO JAVIER","nota":27.4,"estado":"HABILITADO"},{"ru":"200076153","apellidos":"HUANCA BAPTISTA","nombres":"ALDAIR YASMANY","nota":29.5,"estado":"HABILITADO"},{"ru":"200088325","apellidos":"HUITO CRUZ","nombres":"BELINDA","nota":29.0,"estado":"HABILITADO"},{"ru":"200077465","apellidos":"LIMACHI LAURA","nombres":"ANABELY","nota":26.8,"estado":"HABILITADO"},{"ru":"200067926","apellidos":"LIMACHI QUENALLATA","nombres":"DANY VEIMAR","nota":25.0,"estado":"HABILITADO"},{"ru":"200088875","apellidos":"LIPA MIRANDA","nombres":"JEHAMPIER JOHACIM","nota":29.4,"estado":"HABILITADO"},{"ru":"200092208","apellidos":"LLUYTO TARQUI","nombres":"ELIN JESSICA","nota":25.7,"estado":"HABILITADO"},{"ru":"200087902","apellidos":"LUQUE TANCARA","nombres":"ÁLVARO WILLY","nota":28.7,"estado":"HABILITADO"},{"ru":"200088877","apellidos":"LUQUE ESPINAL","nombres":"ANAHI","nota":28.5,"estado":"HABILITADO"},{"ru":"200088601","apellidos":"MAMANI QUENALLATA","nombres":"ADALIT","nota":27.6,"estado":"INHABILITADO"},{"ru":"200053883","apellidos":"MAMANI MAMANI","nombres":"ANA LIZBETH","nota":28.1,"estado":"HABILITADO"},{"ru":"200088208","apellidos":"MAMANI TINTAYA","nombres":"BERNABE JUNIOR","nota":29.7,"estado":"HABILITADO"},{"ru":"200064651","apellidos":"MAMANI BARRIENTOS","nombres":"JHOSELYN DARLA","nota":28.1,"estado":"HABILITADO"},{"ru":"200088080","apellidos":"MAMANI LLIFUTA","nombres":"IVAN","nota":29.1,"estado":"HABILITADO"},{"ru":"200052689","apellidos":"MAYTA MAMANI","nombres":"EVER","nota":26.4,"estado":"INHABILITADO"},{"ru":"200065316","apellidos":"OJEDA MAMANI","nombres":"DAYANA JHESICA","nota":0.0,"estado":"INHABILITADO"},{"ru":"200092689","apellidos":"PAREDES COILLO","nombres":"ELMER","nota":26.3,"estado":"HABILITADO"},{"ru":"200089001","apellidos":"QUINO MAIDANA","nombres":"ANGELES ROXANA","nota":27.0,"estado":"INHABILITADO"},{"ru":"200065584","apellidos":"QUISPE ALANOCA","nombres":"BARBARA JASIEL","nota":29.3,"estado":"HABILITADO"},{"ru":"200087661","apellidos":"QUISPE MAMANI","nombres":"CRISTHIAN","nota":29.4,"estado":"HABILITADO"},{"ru":"200088640","apellidos":"ROMERO CANAZA","nombres":"CRISTIAN","nota":27.9,"estado":"HABILITADO"},{"ru":"200088691","apellidos":"SIRPA MENDOZA","nombres":"CARLOS FERNANDO","nota":29.4,"estado":"HABILITADO"},{"ru":"200088057","apellidos":"SUAREZ ACUÑA","nombres":"MIGUEL ANGEL","nota":28.4,"estado":"HABILITADO"},{"ru":"200076088","apellidos":"SURCO HUALLPA","nombres":"DANIELA ANAHI","nota":27.5,"estado":"HABILITADO"},{"ru":"200088930","apellidos":"TINTA MAMANI","nombres":"DAVID","nota":29.7,"estado":"HABILITADO"},{"ru":"200076028","apellidos":"VELASCO CHALLCO","nombres":"CATHERYN MISHEL","nota":29.0,"estado":"HABILITADO"},{"ru":"200087893","apellidos":"YANA AVILE","nombres":"DAFNE AYELEN","nota":29.5,"estado":"HABILITADO"},{"ru":"200086854","apellidos":"YUJRA HUANCA","nombres":"ALEJANDRA","nota":29.2,"estado":"HABILITADO"},{"ru":"200076185","apellidos":"YUJRA ULO","nombres":"CINTHIA ROCIO","nota":28.5,"estado":"HABILITADO"},{"ru":"200088102","apellidos":"YUJRA CHIPANA","nombres":"DAMARIS KEYLA","nota":15.0,"estado":"INHABILITADO"},{"ru":"200089610","apellidos":"Achu Quispe","nombres":"Jose Armando","nota":20.1,"estado":"HABILITADO"},{"ru":"200076676","apellidos":"Vargas Carrillo","nombres":"Jorge Luis","nota":21.3,"estado":"HABILITADO"}];
+
+const form = document.getElementById("searchForm");
+const input = document.getElementById("ruInput");
+const searchSection = document.getElementById("searchSection");
+const resultSection = document.getElementById("resultSection");
+const errorMessage = document.getElementById("errorMessage");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const matricula = input.value.trim().replace(/\s+/g, "");
+  const estudiante = estudiantes.find(e => e.ru === matricula);
+
+  if (!matricula) {
+    errorMessage.textContent = "Por favor, ingrese su número de matrícula.";
+    return;
+  }
+  if (!estudiante) {
+    errorMessage.textContent = "No se encontró un registro con ese número de matrícula. Verifique el dato e inténtelo nuevamente.";
+    return;
+  }
+
+  const habilitado = estudiante.estado === "HABILITADO";
+  document.getElementById("statusText").textContent = habilitado
+    ? "¡ESTÁ HABILITADO!"
+    : "NO ESTÁ HABILITADO";
+  document.getElementById("studentName").textContent =
+    estudiante.apellidos + " " + estudiante.nombres;
+  document.getElementById("gradeText").textContent =
+    estudiante.nota.toFixed(1) + " / 30";
+  document.getElementById("detailText").textContent = habilitado
+    ? "Puede presentarse al examen final."
+    : "No cumple con las condiciones de habilitación para el examen final.";
+
+  resultSection.className = "result " + (habilitado ? "ok" : "no");
+  searchSection.style.display = "none";
+  resultSection.style.display = "block";
+});
+
+document.getElementById("backButton").addEventListener("click", function() {
+  resultSection.style.display = "none";
+  resultSection.className = "result";
+  searchSection.style.display = "block";
+  input.value = "";
+  errorMessage.textContent = "";
+  input.focus();
+});
+</script>
+</body>
+</html>
