@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Notas - Examen Final</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-hover: #1d4ed8;
+            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            --card-bg: #ffffff;
+            --text-main: #102a43;
+            --text-muted: #627d98;
+            --border: #bcccdc;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --warning: #b45309;
+            --warning-bg: #fef3c7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 460px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(16, 42, 67, 0.12);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .screen {
+            padding: 32px 28px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+        }
+
+        .hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+            margin-top: 24px;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .error-msg {
+            background: var(--danger-bg);
+            color: var(--danger);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+            text-align: center;
+            border: 1px solid #fecaca;
+        }
+
+        /* Segunda Pantalla - Resultados */
+        .student-info {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .info-row {
+            margin-bottom: 12px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        .grade-box {
+            text-align: center;
+            padding: 24px 16px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+        }
+
+        .grade-box.numeric {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: var(--primary);
+        }
+
+        .grade-box.inhabilitado {
+            background: var(--danger-bg);
+            border-color: #fecaca;
+            color: var(--danger);
+        }
+
+        .grade-box.sin-nota {
+            background: var(--warning-bg);
+            border-color: #fde68a;
+            color: var(--warning);
+        }
+
+        .grade-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            opacity: 0.85;
+        }
+
+        .grade-score {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .grade-score.text-status {
+            font-size: 1.6rem;
+            padding: 8px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Consulta de Calificaciones</h1>
+        <p>Examen Final</p>
+    </div>
+
+    <!-- PANTALLA 1: INGRESO DE DATOS -->
+    <div id="login-screen" class="screen">
+        <div id="error-box" class="error-msg hidden">
+            No se encontró ningún estudiante con el Registro Universitario y C.I. ingresados. Verifique sus datos.
+        </div>
+
+        <form id="search-form">
+            <div class="form-group">
+                <label for="ru-input">Registro Universitario (R.U.)</label>
+                <input type="text" id="ru-input" placeholder="Ej: 200088634" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="ci-input">Cédula de Identidad (C.I.)</label>
+                <input type="text" id="ci-input" placeholder="Ej: 13969870 o E-17389815" required autocomplete="off">
+                <div class="hint">Ingrese el número sin extensión departamental (si tiene prefijo E-, inclúyalo).</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Aceptar</button>
+        </form>
+    </div>
+
+    <!-- PANTALLA 2: RESULTADO DE NOTA -->
+    <div id="result-screen" class="screen hidden">
+        <div class="student-info">
+            <div class="info-row">
+                <div class="info-label">Estudiante</div>
+                <div class="info-value" id="res-nombre">-</div>
+            </div>
+            <div class="info-row" style="display: flex; gap: 20px;">
+                <div>
+                    <div class="info-label">R.U.</div>
+                    <div class="info-value" id="res-ru">-</div>
+                </div>
+                <div>
+                    <div class="info-label">C.I.</div>
+                    <div class="info-value" id="res-ci">-</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="grade-card" class="grade-box numeric">
+            <div class="grade-title">Nota Examen Final</div>
+            <div class="grade-score" id="res-nota">-</div>
+        </div>
+
+        <button type="button" id="back-btn" class="btn btn-secondary">Volver a la página principal</button>
+    </div>
+</div>
+
+<script>
+    // Base de datos interna extraída de NOTASEXFINAL.xlsx (343 estudiantes)
+    const ESTUDIANTES = [{"ru": "200075472", "ci": "13828562", "nombre": "FLORES AMILCAR JHONATAN", "nota": "14"}, {"ru": "200064965", "ci": "9027422", "nombre": "ABENDAÑO CALLISAYA ERIKA BRISA", "nota": "12"}, {"ru": "200089610", "ci": "14479852", "nombre": "ACHU QUISPE JOSE ARMANDO", "nota": "18"}, {"ru": "200079567", "ci": "E-17389815", "nombre": "AGUILAR ESTAÑA YELKA ESMERALDA", "nota": "24"}, {"ru": "200077333", "ci": "10084711", "nombre": "AJPE VASQUEZ WILLIAM SIMON", "nota": "26"}, {"ru": "200052685", "ci": "10913541", "nombre": "ALA PAHE KAREN EVELYN", "nota": "20"}, {"ru": "200088634", "ci": "13969870", "nombre": "ALANOCA CHOQUETARQUI ARIADNE", "nota": "24"}, {"ru": "200088277", "ci": "9161248", "nombre": "ALANOCA HUALLPARA RODRIGO", "nota": "22"}, {"ru": "200075510", "ci": "10093553", "nombre": "ALANOCA CALLA MARLENE", "nota": "19"}, {"ru": "200075319", "ci": "13676358", "nombre": "ALANOCA COCHE TATIANA AOREA", "nota": "16"}, {"ru": "200077047", "ci": "14021507", "nombre": "ALANOCA QUISPE JHONATAN ISRAEL", "nota": "24"}, {"ru": "200089546", "ci": "13796763", "nombre": "ALANOCA QUISPE LEYZA IBETH", "nota": "22"}, {"ru": "200088233", "ci": "9955052", "nombre": "ALARCON CADENA ROSALIA", "nota": "25"}, {"ru": "200088473", "ci": "12831208", "nombre": "ALBERTO QUISPE JOSE DAVID", "nota": "15"}, {"ru": "200088372", "ci": "14157290", "nombre": "ALCON QUISPE YACSON CRISTOBAL", "nota": "15"}, {"ru": "200088664", "ci": "10025627", "nombre": "ALEJO GUTIERREZ JHON AMERICO", "nota": "23"}, {"ru": "200088737", "ci": "13314561", "nombre": "ALEJO LIMACHI BERTHA ARACELY", "nota": "22"}, {"ru": "200075242", "ci": "12391890", "nombre": "ALVAREZ SINCHE DORIS ESTHER", "nota": "27"}, {"ru": "200088686", "ci": "9257169", "nombre": "ALVAREZ QUISBERT ABEL", "nota": "25"}, {"ru": "200076165", "ci": "9915461", "nombre": "ANCASI KILLA MARIA ELIZABETH", "nota": "22"}, {"ru": "200075473", "ci": "9192785", "nombre": "APAZA CONDORI MARIELA BLANCA", "nota": "21"}, {"ru": "200088661", "ci": "13626392", "nombre": "APAZA LLANQUE NIRZA", "nota": "26"}, {"ru": "200064741", "ci": "7003691", "nombre": "APAZA QUISPE ALISON DANIELA", "nota": "22"}, {"ru": "200076113", "ci": "9162633", "nombre": "APAZA TORREZ LICETH ERIKA", "nota": "27"}, {"ru": "200088605", "ci": "9189888", "nombre": "APAZA CALCINA CAROLINA", "nota": "25"}, {"ru": "15000676", "ci": "9885258", "nombre": "APAZA CALCINA JUAN CARLOS", "nota": "INHABILITADO"}, {"ru": "200088912", "ci": "12860524", "nombre": "APAZA CORONEL JORGE LUIS", "nota": "29"}, {"ru": "200076049", "ci": "13815204", "nombre": "APAZA HUASCO MERY YULIANA", "nota": "22"}, {"ru": "200076230", "ci": "11089560", "nombre": "APAZA MAYTA YASID ABIGAIL", "nota": "21"}, {"ru": "200076071", "ci": "10033176", "nombre": "APAZA QUISPE GLADYS", "nota": "INHABILITADO"}, {"ru": "200075282", "ci": "9976203", "nombre": "APAZA YANA IVAN DEYVID", "nota": "23"}, {"ru": "200089609", "ci": "10080222", "nombre": "APAZA YUJRA KENNET FREDDY", "nota": "27"}, {"ru": "200088627", "ci": "13371697", "nombre": "ARAOZ COAQUIRA HASLY MELANY", "nota": "19"}, {"ru": "200042675", "ci": "9927606", "nombre": "ARNAO QUISPE RODRIGO", "nota": "18"}, {"ru": "200088874", "ci": "9068546", "nombre": "ARO MAMANI CELIA", "nota": "22"}, {"ru": "200088362", "ci": "14020835", "nombre": "AROATA PLATA MELANI", "nota": "24"}, {"ru": "200088638", "ci": "9168161", "nombre": "ARUQUIPA LIMACHI ORLANDO", "nota": "21"}, {"ru": "200088344", "ci": "9169071", "nombre": "ARUQUIPA CONDORI JHOSSELYN", "nota": "22"}, {"ru": "200088655", "ci": "13276496", "nombre": "AVENDAÑO PEREZ MARY HELEN", "nota": "25"}, {"ru": "200088819", "ci": "14677065", "nombre": "BARRETO SANTOS ISRAEL", "nota": "18"}, {"ru": "200092252", "ci": "9135268", "nombre": "BAUTISTA CONDE ANTONY SERGIO", "nota": "INHABILITADO"}, {"ru": "200065378", "ci": "10033994", "nombre": "BAUTISTA HUANQUIRI ELIZABETH", "nota": "26"}, {"ru": "200055361", "ci": "12991140", "nombre": "BLANCO CRUZ CAMILA ARIANA", "nota": "18"}, {"ru": "200064789", "ci": "12927884", "nombre": "BLANCO CRUZ JAIRO ARON", "nota": "22"}, {"ru": "200076152", "ci": "9193856", "nombre": "BONIFACIO COCHI SANDY YASMIN", "nota": "22"}, {"ru": "200088938", "ci": "15092049", "nombre": "CABEZAS MAMANI YOBANI", "nota": "27"}, {"ru": "200075317", "ci": "13025018", "nombre": "CACHI COLQUE JHOSELIN", "nota": "27"}, {"ru": "200088666", "ci": "12928230", "nombre": "CAHUANA LOPEZ CONNY ROMINA", "nota": "25"}, {"ru": "200076136", "ci": "12990205", "nombre": "CALCINA CONDORI RONALD", "nota": "18"}, {"ru": "200088596", "ci": "14484758", "nombre": "CALDERON CHIPANA DILAN JULIO", "nota": "29"}, {"ru": "200087917", "ci": "13630607", "nombre": "CALIZAYA BARRA KEVIN JHONNATAN", "nota": "21"}, {"ru": "200075365", "ci": "9247123", "nombre": "CALLA NINACONDE MASHIEL", "nota": "15"}, {"ru": "200087915", "ci": "14629596", "nombre": "CALLE BENITO GABRIELA ALEJANDRA", "nota": "28"}, {"ru": "200066503", "ci": "13992699", "nombre": "CALLE COARITE MARIELA", "nota": "25"}, {"ru": "200088595", "ci": "13317762", "nombre": "CALLISAYA CONDORI RONALD", "nota": "27"}, {"ru": "200088241", "ci": "14400392", "nombre": "CALLISAYA ACERO EDDY IVAN", "nota": "23"}, {"ru": "200088164", "ci": "10071921", "nombre": "CALLISAYA VARGAS NAYDE", "nota": "25"}, {"ru": "200076866", "ci": "12957048", "nombre": "CAMA CEREZO YUDITH VANESA", "nota": "22"}, {"ru": "200095163", "ci": "E-17698374", "nombre": "CAMA MAMANI YENIFER MIRIAM", "nota": "11"}, {"ru": "200088071", "ci": "13796826", "nombre": "CANAVIRI KALAMANI WILDER JHOEL", "nota": "26"}, {"ru": "200075381", "ci": "13630068", "nombre": "CANAZA YUJRA MELANY ARACELY", "nota": "20"}, {"ru": "200088376", "ci": "9133311", "nombre": "CANAZA MAMANI ROBERT LUIGUI", "nota": "23"}, {"ru": "200088847", "ci": "E-17587521", "nombre": "CAÑAZACA CAÑAZACA MIJAEL SALVADOR", "nota": "27"}, {"ru": "200076070", "ci": "6765824", "nombre": "CARLO OCHOA NATALY", "nota": "25"}, {"ru": "200092367", "ci": "7097600", "nombre": "CARRASCO CABALLERO MAYRA GUELY", "nota": "20"}, {"ru": "200088660", "ci": "12422661", "nombre": "CASAS MOYA ANA LIZETH", "nota": "23"}, {"ru": "200088478", "ci": "10920382", "nombre": "CAYLLAGUA ARENAS CIELO SILVIA", "nota": "10"}, {"ru": "200064695", "ci": "10076723", "nombre": "CHACON CALLISAYA LELANY", "nota": "25"}, {"ru": "200077102", "ci": "E-11653531", "nombre": "CHALCO QUISPE CRISTIAN FERNANDO", "nota": "23"}, {"ru": "12002730", "ci": "9987334", "nombre": "CHALLCO QUISPE VALERIANA", "nota": "INHABILITADO"}, {"ru": "200075271", "ci": "10070335", "nombre": "CHAMBI CHAVEZ JOEL EDSON", "nota": "19"}, {"ru": "200088677", "ci": "12892563", "nombre": "CHAMPANI CONDORI JHOJAN IVER", "nota": "25"}, {"ru": "200088433", "ci": "13732479", "nombre": "CHARCA VALENCIA ALISON CELENY", "nota": "21"}, {"ru": "200088650", "ci": "12768707", "nombre": "CHICHINCA CONDORI CRISTIAN", "nota": "25"}, {"ru": "200088015", "ci": "9223581", "nombre": "CHOQUE ARENA ESTRELLA GRECIA", "nota": "17"}, {"ru": "200088301", "ci": "10028884", "nombre": "CHOQUE BARRA HERNAN", "nota": "16"}, {"ru": "200075970", "ci": "14451564", "nombre": "CHOQUE CALLISAYA JHANETT WENDY", "nota": "20"}, {"ru": "200043245", "ci": "9118020", "nombre": "CHOQUE CALLE VIRGINIA SHARLIN", "nota": "17"}, {"ru": "200075386", "ci": "10062100", "nombre": "CHOQUE CUSIQUISPE RODRIGO", "nota": "27"}, {"ru": "200075387", "ci": "12703266", "nombre": "CHOQUE CUSIQUISPE ROYER", "nota": "12"}, {"ru": "200076503", "ci": "7893049", "nombre": "CHOQUE FLORES MAYRA VANESSA", "nota": "22"}, {"ru": "200076172", "ci": "10080333", "nombre": "CHOQUEHUANCA LIZARAZU ROY ABEL", "nota": "21"}, {"ru": "200088218", "ci": "13734224", "nombre": "CHOQUEHUANCA MAMANI SARAI", "nota": "20"}, {"ru": "200064924", "ci": "8330874", "nombre": "CHOQUEHUANCA SAIRE DENILSON FACUNDO", "nota": "23"}, {"ru": "200088789", "ci": "9131470", "nombre": "CHOQUETARQUI MAMANI LUIS JOSE", "nota": "24"}, {"ru": "200088740", "ci": "15940426", "nombre": "CHOQUETARQUI GOMEZ DIEGO", "nota": "19"}, {"ru": "5727", "ci": "6746649", "nombre": "CHUQUIMIA APAZA ZULEMA MARIOLA", "nota": "24"}, {"ru": "200077642", "ci": "10906894", "nombre": "CHUQUIMIA CANAZA JOSE MIGUEL", "nota": "21"}, {"ru": "200092250", "ci": "9101130", "nombre": "CHUQUIMIA LIMACHI GABRIELA ISBIETA", "nota": "24"}, {"ru": "200077507", "ci": "9168482", "nombre": "CHUQUIMIA CALLISAYA DARLYN MARIANA", "nota": "24"}, {"ru": "200076204", "ci": "13570948", "nombre": "CHURATA ALIAGA YESSICA", "nota": "23"}, {"ru": "200088905", "ci": "E-17511570", "nombre": "COILA HUARICALLO DAYHAN KINVERLY", "nota": "26"}, {"ru": "200075243", "ci": "10096451", "nombre": "COLOMA GUTIERREZ NOEMI STEFANY", "nota": "23"}, {"ru": "200089155", "ci": "12797877", "nombre": "COLQUE ESPEJO JHOEL EDDY", "nota": "23"}, {"ru": "200075259", "ci": "9957157", "nombre": "COLQUE RAMIREZ JUDITH ANAHI", "nota": "23"}, {"ru": "200064707", "ci": "10075541", "nombre": "COLQUE CHAMBI ELMER", "nota": "15"}, {"ru": "200088630", "ci": "13149664", "nombre": "COLQUE COLQUE JHOEL", "nota": "30"}, {"ru": "200075731", "ci": "13961034", "nombre": "CONDE LAURA YESSICA", "nota": "27"}, {"ru": "200088181", "ci": "13872692", "nombre": "CONDE MAMANI VILMA RUFINA", "nota": "28"}, {"ru": "200065325", "ci": "10032283", "nombre": "CONDORI CALLE AYLIN", "nota": "25"}, {"ru": "200075315", "ci": "13021929", "nombre": "CONDORI CONDORI DAYANA", "nota": "27"}, {"ru": "200044829", "ci": "10026598", "nombre": "CONDORI CONDORI WILMER", "nota": "19"}, {"ru": "200075289", "ci": "9929545", "nombre": "CONDORI HUAYCHO NATHALY KEILA", "nota": "24"}, {"ru": "200088472", "ci": "9100439", "nombre": "CONDORI JURADO KAREN VANESSA", "nota": "25"}, {"ru": "200079437", "ci": "14124436", "nombre": "CONDORI MAMANI ANA ALEJANDRA", "nota": "27"}, {"ru": "200088308", "ci": "9950340", "nombre": "CONDORI MAMANI ELVIRA", "nota": "21"}, {"ru": "200075283", "ci": "7015967", "nombre": "CONDORI MAMANI HENRY BRAYAN", "nota": "19"}, {"ru": "200077106", "ci": "10022719", "nombre": "CONDORI RAMOS MARITZA", "nota": "19"}, {"ru": "200068727", "ci": "13409168", "nombre": "CONDORI TICONA OLIVER MAURICIO", "nota": "17"}, {"ru": "200088671", "ci": "14358579", "nombre": "CONDORI TORREZ EZEQUIEL", "nota": "28"}, {"ru": "200087913", "ci": "14155479", "nombre": "CONDORI APAZA RODRIGO GERMAN", "nota": "25"}, {"ru": "200075346", "ci": "14155327", "nombre": "CONDORI BAUTISTA ROCIO", "nota": "24"}, {"ru": "200088626", "ci": "13797451", "nombre": "CONDORI CHAVEZ RUTH FIMA", "nota": "15"}, {"ru": "200076107", "ci": "12636042", "nombre": "CONDORI CHOQUE CRISTIAN", "nota": "21"}, {"ru": "200029719", "ci": "10063218", "nombre": "CONDORI CONDORI ROSALINDA MELIZA", "nota": "20"}, {"ru": "200088945", "ci": "6993182", "nombre": "CONDORI MAMANI JOSE LUIS", "nota": "23"}, {"ru": "200075358", "ci": "14185798", "nombre": "CONDORI MAYTA DANER", "nota": "26"}, {"ru": "200088901", "ci": "E-17589523", "nombre": "CONDORI OCHOA PILAR GABRIELA", "nota": "27"}, {"ru": "200089492", "ci": "12641366", "nombre": "CONDORI TITO ADALID STANLEY", "nota": "25"}, {"ru": "200065323", "ci": "9247016", "nombre": "CONDORI YUJRA FIDELIA", "nota": "23"}, {"ru": "200064700", "ci": "14449059", "nombre": "CONDORI YUJRA GLORIA", "nota": "25"}, {"ru": "200075529", "ci": "10098555", "nombre": "CONTRERAS MACHACA EDITH", "nota": "22"}, {"ru": "200086291", "ci": "13848610", "nombre": "COPA CHOQUE JHESSICA", "nota": "20"}, {"ru": "200088717", "ci": "7013052", "nombre": "CORO CASSAS JASON ISRAEL", "nota": "16"}, {"ru": "200075976", "ci": "13734613", "nombre": "CRUZ ALBIS MAYLI", "nota": "24"}, {"ru": "200093651", "ci": "13992385", "nombre": "CRUZ FLORES ALEXANDER", "nota": "16"}, {"ru": "200088978", "ci": "13499839", "nombre": "CRUZ QUISPE IVAN", "nota": "17"}, {"ru": "200089424", "ci": "11097965", "nombre": "CUBA LLUSCO DANIEL", "nota": "24"}, {"ru": "200088625", "ci": "8677630", "nombre": "CUEVAS PEREZ ARIEL", "nota": "25"}, {"ru": "200075547", "ci": "14068150", "nombre": "CUTILI MAMANI EDGAR FELIPE", "nota": "INHABILITADO"}, {"ru": "200075309", "ci": "10030193", "nombre": "DAZA POMA FLOR KAREN", "nota": "23"}, {"ru": "200088917", "ci": "6857179", "nombre": "ERGUETA CANO JHAMIL", "nota": "25"}, {"ru": "200088953", "ci": "10069169", "nombre": "ESCOBAR ICHUTA MIGUEL FRANCO", "nota": "25"}, {"ru": "200010728", "ci": "8337331", "nombre": "ESPEJO TORREZ EDITH CYNTHIA", "nota": "20"}, {"ru": "200088754", "ci": "9908734", "nombre": "ESPINOZA RIVAS MANFRED ROBERTO", "nota": "25"}, {"ru": "200075298", "ci": "13813505", "nombre": "ESPINOZA ARGOLLO VANESSA", "nota": "INHABILITADO"}, {"ru": "200076114", "ci": "13873316", "nombre": "ESPINOZA COLQUE HELEN", "nota": "23"}, {"ru": "200088072", "ci": "9219798", "nombre": "FACIO JIMENEZ DEYMAR RONALD", "nota": "27"}, {"ru": "200088175", "ci": "14939861", "nombre": "FERNANDEZ PACSI NEIDA", "nota": "26"}, {"ru": "200038693", "ci": "9242333", "nombre": "FERNANDEZ CACHI JENNY MARLENY", "nota": "24"}, {"ru": "200076047", "ci": "12734283", "nombre": "FLORES CHOQUE FABIOLA CLAUDIA", "nota": "25"}, {"ru": "200075973", "ci": "12956148", "nombre": "FLORES MAMANI LIZETH", "nota": "17"}, {"ru": "200092167", "ci": "14792977", "nombre": "FLORES PUCHO FABIANA PAOLA", "nota": "26"}, {"ru": "200088402", "ci": "14020821", "nombre": "FLORES QUISPE LUZ HELEN", "nota": "23"}, {"ru": "200088105", "ci": "9953238", "nombre": "FLORES VEGA ROLY AUSBERTO", "nota": "14"}, {"ru": "200088326", "ci": "9873955", "nombre": "FLORES CHALLCO KELIN VALENTINA", "nota": "22"}, {"ru": "200089788", "ci": "10922221", "nombre": "FLORES CHOQUEHUANCA WARA MAYERLIN", "nota": "19"}, {"ru": "200070325", "ci": "14154717", "nombre": "FLORES CONDORI RODRIGO JAVIER", "nota": "22"}, {"ru": "200088692", "ci": "11070724", "nombre": "FLORES COPA ARACELY", "nota": "27"}, {"ru": "200092459", "ci": "10905327", "nombre": "FLORES QUISPE MARGOT MONICA", "nota": "25"}, {"ru": "200088958", "ci": "12637466", "nombre": "FLORES QUISPE WARA ANAHI", "nota": "28"}, {"ru": "200088658", "ci": "12830252", "nombre": "GOMEZ QUEQUEJANA ESTHER", "nota": "26"}, {"ru": "10034998", "ci": "4298081", "nombre": "GONZA QUISPE JULIO CESAR", "nota": "SIN NOTA"}, {"ru": "200076076", "ci": "9124550", "nombre": "GUERRA TAQUICHIRI BRISSA NATALY", "nota": "19"}, {"ru": "200065517", "ci": "10076970", "nombre": "GUTIERREZ PAREDES ESTEFANNY", "nota": "24"}, {"ru": "200064767", "ci": "9163319", "nombre": "GUTIERREZ QUISPE JHENRY", "nota": "27"}, {"ru": "200088624", "ci": "12831901", "nombre": "GUTIERREZ VELASQUEZ LUIS ALFREDO", "nota": "28"}, {"ru": "200088845", "ci": "E-17599662", "nombre": "GUZMAN MAMANI LEONEL VIDAL", "nota": "28"}, {"ru": "200088745", "ci": "9997566", "nombre": "GUZMAN QUESO XIMENA", "nota": "23"}, {"ru": "200075313", "ci": "14417071", "nombre": "HIDALGO MAMANI IVAN GONZALO", "nota": "22"}, {"ru": "200064998", "ci": "8302167", "nombre": "HUANACO FLORES JUAN CARLOS", "nota": "INHABILITADO"}, {"ru": "200075237", "ci": "13150899", "nombre": "HUANCA AJNO WARA", "nota": "21"}, {"ru": "200088747", "ci": "13851187", "nombre": "HUANCA HUANACO DAMARIS RAQUEL", "nota": "17"}, {"ru": "200088603", "ci": "10071259", "nombre": "HUANCA QUISPE ALAN DANIEL", "nota": "21"}, {"ru": "200088635", "ci": "12365066", "nombre": "HUANCA SARCO YANELI SILVANA", "nota": "22"}, {"ru": "200076153", "ci": "10092611", "nombre": "HUANCA BAPTISTA ALDAIR YASMANY", "nota": "23"}, {"ru": "200064906", "ci": "9109730", "nombre": "HUANCA HUANCA RUBEN", "nota": "INHABILITADO"}, {"ru": "200079539", "ci": "E-11653122", "nombre": "HUARACHA CCALLO EDU JAERSINHO", "nota": "26"}, {"ru": "200088067", "ci": "12637406", "nombre": "HUAYHUA MAMANI MIRIAM", "nota": "24"}, {"ru": "200088325", "ci": "14782591", "nombre": "HUITO CRUZ BELINDA", "nota": "23"}, {"ru": "200087715", "ci": "13790877", "nombre": "JULIAN PAYE PAOLA", "nota": "23"}, {"ru": "200019455", "ci": "9931536", "nombre": "JULIAN CHURATA PEDRO RONALD", "nota": "22"}, {"ru": "200088734", "ci": "9916059", "nombre": "LAMPA LAURA NOEMI", "nota": "24"}, {"ru": "200088767", "ci": "12959031", "nombre": "LARUTA ARUQUIPA GROVER", "nota": "24"}, {"ru": "200088941", "ci": "14738341", "nombre": "LECOÑA YUJRA JHON AMILKAR", "nota": "26"}, {"ru": "200088653", "ci": "14483024", "nombre": "LIMACHI CHOQUE DIEGO", "nota": "27"}, {"ru": "200075506", "ci": "12926170", "nombre": "LIMACHI CALLISAYA JASMIN REYNA", "nota": "25"}, {"ru": "200077465", "ci": "15437174", "nombre": "LIMACHI LAURA ANABELY", "nota": "22"}, {"ru": "200052640", "ci": "8426924", "nombre": "LIMACHI NINA KAROLAEN", "nota": "18"}, {"ru": "200067926", "ci": "12577097", "nombre": "LIMACHI QUENALLATA DANY VEIMAR", "nota": "20"}, {"ru": "200088117", "ci": "14822405", "nombre": "LIMACHI VELASCO JASMIN CRISTAL", "nota": "23"}, {"ru": "200087573", "ci": "10096482", "nombre": "LINARES CORDERO ADRIANA", "nota": "26"}, {"ru": "200088875", "ci": "E-17592388", "nombre": "LIPA MIRANDA JEHAMPIER JOHACIM", "nota": "21"}, {"ru": "200075515", "ci": "9977757", "nombre": "LIPE CALLISAYA RUTH", "nota": "27"}, {"ru": "200064772", "ci": "10070520", "nombre": "LIPE RAMOS MARIA BELEN", "nota": "29"}, {"ru": "200092208", "ci": "13626610", "nombre": "LLUYTO TARQUI ELIN JESSICA", "nota": "23"}, {"ru": "200088695", "ci": "13248022", "nombre": "LOZA DAZA ANGELA ARACELY", "nota": "23"}, {"ru": "200088316", "ci": "15151933", "nombre": "LOZA CONDORI MELANY", "nota": "25"}, {"ru": "200064694", "ci": "10630117", "nombre": "LOZA ISIDRO NAYRA CELESTE", "nota": "27"}, {"ru": "200088783", "ci": "13439785", "nombre": "LUIN LUCANA VIANNY", "nota": "INHABILITADO"}, {"ru": "200092228", "ci": "13249364", "nombre": "LUNA ESPINOZA JUAN DAVID", "nota": "20"}, {"ru": "200088877", "ci": "7074564", "nombre": "LUQUE ESPINAL ANAHI", "nota": "24"}, {"ru": "200087902", "ci": "8376856", "nombre": "LUQUE TANCARA ÁLVARO WILLY", "nota": "24"}, {"ru": "200088871", "ci": "E-17593888", "nombre": "MACHACA APAZA JOSE CARLOS", "nota": "18"}, {"ru": "200075600", "ci": "6187722", "nombre": "MÁLAGA SOSA SHAIEL LINDSAY VIANNEY", "nota": "11"}, {"ru": "200088393", "ci": "13696698", "nombre": "MAMANI ALARCON CRISTHIAN ALVARO", "nota": "24"}, {"ru": "200088621", "ci": "12924636", "nombre": "MAMANI APAZA ESMERALDA", "nota": "28"}, {"ru": "200076126", "ci": "13755160", "nombre": "MAMANI ARANA MASSIEL AKEMI", "nota": "24"}, {"ru": "200088343", "ci": "15107236", "nombre": "MAMANI CAPO ANGELES", "nota": "27"}, {"ru": "200076033", "ci": "15220463", "nombre": "MAMANI HUANCA DANIEL OLIVERTH", "nota": "19"}, {"ru": "200088646", "ci": "11070192", "nombre": "MAMANI MAMANI JUAN JOSE", "nota": "27"}, {"ru": "200088395", "ci": "13381822", "nombre": "MAMANI MANUEL MARCO ANTONIO", "nota": "28"}, {"ru": "200088066", "ci": "13644487", "nombre": "MAMANI MEDRANO KAREN", "nota": "21"}, {"ru": "200001269", "ci": "12511223", "nombre": "MAMANI MENDOZA ERICK MOISES", "nota": "19"}, {"ru": "200076064", "ci": "8404415", "nombre": "MAMANI RAMOS HENRY", "nota": "25"}, {"ru": "200076108", "ci": "11079166", "nombre": "MAMANI TONCONI ELIAZER ALEXIS", "nota": "28"}, {"ru": "200094079", "ci": "E-11643740", "nombre": "MAMANI APAZA JOHN STEVEN", "nota": "24"}, {"ru": "200064651", "ci": "8651511", "nombre": "MAMANI BARRIENTOS JHOSELYN DARLA", "nota": "27"}, {"ru": "200088725", "ci": "9205047", "nombre": "MAMANI CALANI LUZ DANIELA", "nota": "17"}, {"ru": "200075286", "ci": "13212302", "nombre": "MAMANI CONDORI XIMENA", "nota": "26"}, {"ru": "200088600", "ci": "16495500", "nombre": "MAMANI LAURA MIGUEL", "nota": "28"}, {"ru": "200088080", "ci": "9244859", "nombre": "MAMANI LLIFUTA IVAN", "nota": "23"}, {"ru": "200053883", "ci": "10078283", "nombre": "MAMANI MAMANI ANA LIZBETH", "nota": "26"}, {"ru": "200077137", "ci": "13828296", "nombre": "MAMANI MAMANI DEYVIS JUAN", "nota": "21"}, {"ru": "200052696", "ci": "12635845", "nombre": "MAMANI MAYTA RAY ALFREDO", "nota": "15"}, {"ru": "200088601", "ci": "6977278", "nombre": "MAMANI QUENALLATA ADALIT", "nota": "23"}, {"ru": "200076117", "ci": "14423791", "nombre": "MAMANI QUISPE KAMILA KELLY", "nota": "23"}, {"ru": "200075272", "ci": "12957488", "nombre": "MAMANI SAMO XIMENA", "nota": "16"}, {"ru": "200088208", "ci": "12544258", "nombre": "MAMANI TINTAYA BERNABE JUNIOR", "nota": "25"}, {"ru": "200092253", "ci": "12891524", "nombre": "MAMANI YANA RACIEL ORIANA", "nota": "23"}, {"ru": "200078522", "ci": "10077872", "nombre": "MAQUERA OVIEDO JONATHAN SAUL", "nota": "25"}, {"ru": "200088103", "ci": "6802841", "nombre": "MAQUERA TICONA MARLENY", "nota": "22"}, {"ru": "200087757", "ci": "14529841", "nombre": "MARCA ZARATE YAMILEE ROSSIO", "nota": "19"}, {"ru": "200092687", "ci": "7333941", "nombre": "MARTINEZ VEGA CLAUDIA ANDREA", "nota": "27"}, {"ru": "200088999", "ci": "12896501", "nombre": "MASCO ARUQUIPA MAGDIEL NELSON", "nota": "19"}, {"ru": "200088248", "ci": "13696615", "nombre": "MAYTA ZAPANA YOJHAN REINER", "nota": "25"}, {"ru": "200052689", "ci": "13308327", "nombre": "MAYTA MAMANI EVER", "nota": "17"}, {"ru": "200088731", "ci": "7056231", "nombre": "MEJIA GOMEZ ORLANDO APOLO", "nota": "17"}, {"ru": "200090123", "ci": "8444918", "nombre": "MENDOZA PERALTA YULIANA CIELO", "nota": "23"}, {"ru": "200064808", "ci": "6887248", "nombre": "MOLINA FLORES MAGDALENA", "nota": "INHABILITADO"}, {"ru": "200028555", "ci": "6062604", "nombre": "MOLLERICONA LAURA YARMILA LISSETH", "nota": "22"}, {"ru": "8002436", "ci": "2410748", "nombre": "MOLLO MARTINEZ VICTORIA", "nota": "20"}, {"ru": "200088440", "ci": "14416897", "nombre": "MOLLO CHAVEZ JOSUE IGNACIO", "nota": "24"}, {"ru": "200087587", "ci": "12865170", "nombre": "MONTIEL CONDORI VANESSA", "nota": "16"}, {"ru": "200087659", "ci": "12511359", "nombre": "MULLISACA MAMANI MARCO ANTONIO", "nota": "23"}, {"ru": "200057862", "ci": "9177808", "nombre": "NATTE OYE JULIA", "nota": "20"}, {"ru": "200076111", "ci": "14180391", "nombre": "NINA LECOÑA DAMARIS BELEN", "nota": "18"}, {"ru": "200054212", "ci": "9911136", "nombre": "NINA APAZA MICHEL ASLIN", "nota": "INHABILITADO"}, {"ru": "200010479", "ci": "11545635", "nombre": "NINACHOQUE QUISPE RODRIGO", "nota": "INHABILITADO"}, {"ru": "200076467", "ci": "10087657", "nombre": "NINAJA LUQUE PAMELA", "nota": "22"}, {"ru": "200088852", "ci": "14124153", "nombre": "NOGUERA MACHACA KEVIN SAUL", "nota": "23"}, {"ru": "200065316", "ci": "12571680", "nombre": "OJEDA MAMANI DAYANA JHESICA", "nota": "INHABILITADO"}, {"ru": "200075345", "ci": "9946702", "nombre": "OSKO MAMANI NAYLA GABRIELA", "nota": "22"}, {"ru": "200065302", "ci": "9968530", "nombre": "PACHECO CALLE NILDA ROXANA", "nota": "23"}, {"ru": "200075537", "ci": "11060458", "nombre": "PACO MAMANI ALEX JONATAN", "nota": "26"}, {"ru": "200089643", "ci": "9918129", "nombre": "PACO AVENDAÑO JOSE ALEJANDRO", "nota": "17"}, {"ru": "200075281", "ci": "13212587", "nombre": "PACO TARQUI SILVIA", "nota": "23"}, {"ru": "200087944", "ci": "12424668", "nombre": "PAILLO QUISPE JOSEPH ARIEL", "nota": "25"}, {"ru": "200088763", "ci": "9960079", "nombre": "PAJSI CALLISAYA YESELY", "nota": "27"}, {"ru": "200076624", "ci": "10928758", "nombre": "PALOMINO ALVAREZ KEVIN ANDRE", "nota": "26"}, {"ru": "200092689", "ci": "13603992", "nombre": "PAREDES COILLO ELMER", "nota": "20"}, {"ru": "200064775", "ci": "8435938", "nombre": "PARRAGA LOPEZ GABRIELA", "nota": "26"}, {"ru": "200087571", "ci": "10066604", "nombre": "PATTY CALLISAYA JHEANETH MARIBEL", "nota": "19"}, {"ru": "200088631", "ci": "14738917", "nombre": "PATZI GUARACHI ALIZON CADIA", "nota": "24"}, {"ru": "200076074", "ci": "9223012", "nombre": "PATZI LINO NICOL VANIA", "nota": "25"}, {"ru": "200064781", "ci": "13147684", "nombre": "PAYLLO CALLE STEVEN MISAEL", "nota": "25"}, {"ru": "200075333", "ci": "16288389", "nombre": "PERALES MOLLERICONA MARISOL", "nota": "26"}, {"ru": "200076031", "ci": "9920128", "nombre": "POLO MARUPA ISRAEL OSVALDO", "nota": "19"}, {"ru": "200000462", "ci": "10934586", "nombre": "POMA MAMANI LUIS", "nota": "23"}, {"ru": "200088823", "ci": "12701318", "nombre": "POMA RODRIGUEZ JHON DANIEL", "nota": "20"}, {"ru": "200088730", "ci": "11083127", "nombre": "QUENTA SUNTURA JUAN JOSE", "nota": "25"}, {"ru": "200089001", "ci": "9938191", "nombre": "QUINO MAIDANA ANGELES ROXANA", "nota": "24"}, {"ru": "200087918", "ci": "10099078", "nombre": "QUIÑONES COA ALBA LIGIA", "nota": "25"}, {"ru": "200088657", "ci": "13084875", "nombre": "QUIRHUA QUISBERT MARILUZ", "nota": "24"}, {"ru": "200065297", "ci": "12542612", "nombre": "QUISBERT ARCE ODALIS BELEN", "nota": "16"}, {"ru": "200088682", "ci": "10086435", "nombre": "QUISPE AJATA GISELA", "nota": "18"}, {"ru": "200088304", "ci": "13435607", "nombre": "QUISPE ALANOCA ALAN MAYCOL", "nota": "13"}, {"ru": "200051993", "ci": "12988532", "nombre": "QUISPE COLQUEHUANCA MARCIA", "nota": "22"}, {"ru": "200076301", "ci": "9996794", "nombre": "QUISPE CONDORI DIRZA", "nota": "24"}, {"ru": "200076179", "ci": "14555597", "nombre": "QUISPE CORNEJO GUADALUPE NIROSLAVA", "nota": "17"}, {"ru": "200088762", "ci": "10091424", "nombre": "QUISPE FLORES JUDITH FRANCINIA", "nota": "26"}, {"ru": "200088081", "ci": "11090507", "nombre": "QUISPE MACHACA VICTOR ALVARO", "nota": "23"}, {"ru": "200088374", "ci": "10072234", "nombre": "QUISPE MAMANI JESSICA NATALY", "nota": "26"}, {"ru": "200076103", "ci": "11060536", "nombre": "QUISPE MORAN MASHIEL", "nota": "24"}, {"ru": "200088608", "ci": "13631566", "nombre": "QUISPE QUISPE RUBEN", "nota": "26"}, {"ru": "200088768", "ci": "13797101", "nombre": "QUISPE VARGAS WILDER", "nota": "16"}, {"ru": "200065584", "ci": "12638371", "nombre": "QUISPE ALANOCA BARBARA JASIEL", "nota": "23"}, {"ru": "200076051", "ci": "9102116", "nombre": "QUISPE CALLISAYA SILVIA", "nota": "20"}, {"ru": "200088735", "ci": "12539952", "nombre": "QUISPE CONDORI MARLENE", "nota": "29"}, {"ru": "200088811", "ci": "14042125", "nombre": "QUISPE ILLANES OLIVER RIMER", "nota": "23"}, {"ru": "200065593", "ci": "13741003", "nombre": "QUISPE LIMACHI JUAN RODRIGO", "nota": "23"}, {"ru": "200087661", "ci": "10033682", "nombre": "QUISPE MAMANI CRISTHIAN", "nota": "25"}, {"ru": "200093836", "ci": "E-17643216", "nombre": "QUISPE QUISPE OMAR ESTEBAN", "nota": "28"}, {"ru": "200040729", "ci": "13605721", "nombre": "QUISPE TOLA JUDITH", "nota": "INHABILITADO"}, {"ru": "200088078", "ci": "9218629", "nombre": "QUISPE VARGAS THAIS", "nota": "24"}, {"ru": "200076157", "ci": "9886940", "nombre": "QUISPE YUJRA JHONZMAR", "nota": "24"}, {"ru": "200087590", "ci": "9998175", "nombre": "QUISPE YUJRA YOHEL", "nota": "23"}, {"ru": "200088109", "ci": "11079703", "nombre": "RAMOS MAMANI NATHALY DAYANA", "nota": "23"}, {"ru": "200064886", "ci": "9154635", "nombre": "RODRIGUEZ CHUQUIMIA WENDY MARCELA", "nota": "20"}, {"ru": "200086771", "ci": "10032286", "nombre": "RODRIGUEZ FLORES JHEFERSON PIERO", "nota": "25"}, {"ru": "200077007", "ci": "12988655", "nombre": "RODRIGUEZ ALANES JOSTEIN WILLIAM", "nota": "16"}, {"ru": "200076226", "ci": "11097349", "nombre": "ROMERO GUTIERREZ CENIA", "nota": "17"}, {"ru": "200088640", "ci": "12894481", "nombre": "ROMERO CANAZA CRISTIAN", "nota": "21"}, {"ru": "200052725", "ci": "11088229", "nombre": "SAAVEDRA LLANQUI NOEMI RAQUEL", "nota": "21"}, {"ru": "200088623", "ci": "13493961", "nombre": "SALGADO CACHI SARA ELIZABETH", "nota": "21"}, {"ru": "200077996", "ci": "9062484", "nombre": "SANGA ALANOCA ALVARO", "nota": "19"}, {"ru": "200088619", "ci": "13083525", "nombre": "SEA ALVARADO NEYLA ABIGAIL", "nota": "25"}, {"ru": "200076002", "ci": "15065381", "nombre": "SILVA PARI ROSYMAR", "nota": "23"}, {"ru": "200088691", "ci": "14617473", "nombre": "SIRPA MENDOZA CARLOS FERNANDO", "nota": "17"}, {"ru": "200064664", "ci": "9981476", "nombre": "SORIA CHOQUE MICHEL ANGEL", "nota": "INHABILITADO"}, {"ru": "200088057", "ci": "13342635", "nombre": "SUAREZ ACUÑA MIGUEL ANGEL", "nota": "21"}, {"ru": "10035042", "ci": "6898255", "nombre": "SURCO GUACHALLA ROSMERY", "nota": "INHABILITADO"}, {"ru": "200075322", "ci": "9086280", "nombre": "SURCO VELA MELANY NORKA", "nota": "16"}, {"ru": "200076088", "ci": "8218004", "nombre": "SURCO HUALLPA DANIELA ANAHI", "nota": "27"}, {"ru": "200075947", "ci": "11060591", "nombre": "SUXO MAYTA JHOEL JHAMIL", "nota": "16"}, {"ru": "200089211", "ci": "10098486", "nombre": "TANCARA CHIPANA KAREN MICHELLE", "nota": "21"}, {"ru": "200037900", "ci": "9972931", "nombre": "TAPIA CONDE LUIS ALBERTO", "nota": "24"}, {"ru": "200076231", "ci": "12450479", "nombre": "TARQUI MAMANI YOLA TANIA", "nota": "25"}, {"ru": "200065509", "ci": "12575014", "nombre": "TARQUI ROJAS LIZBETH", "nota": "26"}, {"ru": "200088817", "ci": "12734170", "nombre": "TARQUINO PACO LIMBERT RICARDO", "nota": "21"}, {"ru": "200088866", "ci": "6977360", "nombre": "TICONA ARUQUIPA CARLA BETZABE", "nota": "21"}, {"ru": "200010022", "ci": "9873420", "nombre": "TICONA CONDORI RENE LUCIANO", "nota": "22"}, {"ru": "200088930", "ci": "9169072", "nombre": "TINTA MAMANI DAVID", "nota": "25"}, {"ru": "200088617", "ci": "13116493", "nombre": "TINTAYA MOLLEHUANCA AYDE", "nota": "25"}, {"ru": "200064979", "ci": "10099135", "nombre": "TITO PACO ADRIAN", "nota": "21"}, {"ru": "200087758", "ci": "11140618", "nombre": "TOLA FERNANDEZ ALEXANDRA PATRICIA", "nota": "19"}, {"ru": "200075323", "ci": "8358462", "nombre": "TORREZ PACO ALISON", "nota": "INHABILITADO"}, {"ru": "200088358", "ci": "13753055", "nombre": "TROCHE MALDONADO BRANDON ADRIAN", "nota": "23"}, {"ru": "200077101", "ci": "E-17355621", "nombre": "TURPO PINTO CHRISTIAN", "nota": "18"}, {"ru": "200072181", "ci": "15275199", "nombre": "UGARTE ARUQUIPA BEYMAR SIMON", "nota": "25"}, {"ru": "200079518", "ci": "11542503", "nombre": "ULURI MAMANI ROSS MARY", "nota": "20"}, {"ru": "200076441", "ci": "11542505", "nombre": "ULURI MAMANI JUAN GABRIEL", "nota": "21"}, {"ru": "200088001", "ci": "11071358", "nombre": "URURI SANCHEZ WARA BELEN", "nota": "26"}, {"ru": "200040776", "ci": "9099900", "nombre": "USNAYO CAYO NIURKA KAREN", "nota": "12"}, {"ru": "200088815", "ci": "13797046", "nombre": "UTURUNCO PERALTA DEYSI WARA", "nota": "27"}, {"ru": "200088846", "ci": "9896192", "nombre": "VALENCIA CONDORI JHESSYKA HANA", "nota": "22"}, {"ru": "200088615", "ci": "9889156", "nombre": "VALERO CALLE LIMBER ROLY", "nota": "19"}, {"ru": "200076676", "ci": "9070281", "nombre": "VARGAS CARRILLO JORGE LUIS", "nota": "11"}, {"ru": "200088732", "ci": "7037743", "nombre": "VARGAS MAMANI VANESSA", "nota": "25"}, {"ru": "200076028", "ci": "13438986", "nombre": "VELASCO CHALLCO CATHERYN MISHEL", "nota": "24"}, {"ru": "200075228", "ci": "14199793", "nombre": "VILLASANTI YANARICO CARLA YESICA", "nota": "19"}, {"ru": "200088139", "ci": "8314940", "nombre": "VILLAZANTE SALGUERO NAYELI BELEN", "nota": "25"}, {"ru": "200064941", "ci": "13741031", "nombre": "VILLCA CRUZ JHOSELIN CAROLINA", "nota": "23"}, {"ru": "200087778", "ci": "10074998", "nombre": "YANA PACHAJAYA ARIEL", "nota": "27"}, {"ru": "200087893", "ci": "13790868", "nombre": "YANA AVILE DAFNE AYELEN", "nota": "26"}, {"ru": "200088766", "ci": "15180533", "nombre": "YAPO ARIAS JOEL DAVID", "nota": "23"}, {"ru": "200088702", "ci": "13847423", "nombre": "YUJRA CHIPANA RUBEN", "nota": "25"}, {"ru": "200076166", "ci": "9870718", "nombre": "YUJRA MAMANI LIZETH DANIELA", "nota": "25"}, {"ru": "200088102", "ci": "13212788", "nombre": "YUJRA CHIPANA DAMARIS KEYLA", "nota": "INHABILITADO"}, {"ru": "200086854", "ci": "11074811", "nombre": "YUJRA HUANCA ALEJANDRA", "nota": "18"}, {"ru": "200076185", "ci": "12605991", "nombre": "YUJRA ULO CINTHIA ROCIO", "nota": "28"}, {"ru": "200088668", "ci": "13552712", "nombre": "ZAPANA QUISPE JOEL EZEQUIEL", "nota": "25"}, {"ru": "200077054", "ci": "10020608", "nombre": "ZEBALLOS ALANOCA SHIRLEY GABY", "nota": "29"}];
+
+    const loginScreen = document.getElementById('login-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const searchForm = document.getElementById('search-form');
+    const errorBox = document.getElementById('error-box');
+    const ruInput = document.getElementById('ru-input');
+    const ciInput = document.getElementById('ci-input');
+    const backBtn = document.getElementById('back-btn');
+
+    function normalizarTexto(str) {
+        return str.toString().trim().toUpperCase().replace(/\s+/g, '');
+    }
+
+    searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+
+        const ruBuscado = normalizarTexto(ruInput.value);
+        const ciBuscado = normalizarTexto(ciInput.value);
+
+        const estudiante = ESTUDIANTES.find(est => 
+            normalizarTexto(est.ru) === ruBuscado && 
+            normalizarTexto(est.ci) === ciBuscado
+        );
+
+        if (estudiante) {
+            document.getElementById('res-nombre').textContent = estudiante.nombre;
+            document.getElementById('res-ru').textContent = estudiante.ru;
+            document.getElementById('res-ci').textContent = estudiante.ci;
+
+            const notaEl = document.getElementById('res-nota');
+            const gradeCard = document.getElementById('grade-card');
+
+            notaEl.textContent = estudiante.nota;
+            gradeCard.className = 'grade-box';
+            notaEl.className = 'grade-score';
+
+            if (estudiante.nota === 'INHABILITADO') {
+                gradeCard.classList.add('inhabilitado');
+                notaEl.classList.add('text-status');
+            } else if (estudiante.nota === 'SIN NOTA') {
+                gradeCard.classList.add('sin-nota');
+                notaEl.classList.add('text-status');
+            } else {
+                gradeCard.classList.add('numeric');
+            }
+
+            loginScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+        } else {
+            errorBox.classList.remove('hidden');
+        }
+    });
+
+    backBtn.addEventListener('click', function() {
+        ruInput.value = '';
+        ciInput.value = '';
+        errorBox.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        loginScreen.classList.remove('hidden');
+        ruInput.focus();
+    });
+</script>
+
+</body>
+</html>
