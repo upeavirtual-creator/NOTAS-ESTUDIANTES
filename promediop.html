@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Notas - Promedio de Parciales</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-hover: #0a2b4a;
+      --accent: #1d6fa5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --success-text: #166534;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(15, 61, 104, 0.12);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .body {
+      padding: 28px 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--text);
+      background-color: #f8fafc;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.15);
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    button {
+      flex: 1;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.05s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      flex: 0 0 auto;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .result-box {
+      margin-top: 24px;
+      border-radius: 12px;
+      padding: 20px;
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-success {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .result-error {
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .student-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #15803d;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .student-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #166534;
+      padding: 8px 0;
+      border-top: 1px solid rgba(22, 101, 52, 0.15);
+      border-bottom: 1px solid rgba(22, 101, 52, 0.15);
+      margin-bottom: 16px;
+    }
+
+    .score-card {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .score-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .score-value {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">Sistema de Consulta Académica</div>
+      <h1>Promedio de Parciales</h1>
+      <p>Ingresa tu Matrícula (R.U.) y Cédula de Identidad para ver tu calificación</p>
+    </div>
+
+    <div class="body">
+      <form id="consultaForm" autocomplete="off">
+        <div class="form-group">
+          <label for="matricula">Matrícula Universitaria (R.U.)</label>
+          <input
+            type="text"
+            id="matricula"
+            name="matricula"
+            placeholder="Ej. 200075472"
+            inputmode="numeric"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="ci">Cédula de Identidad (C.I.)</label>
+          <input
+            type="text"
+            id="ci"
+            name="ci"
+            placeholder="Ej. 13828562 o E-17389815"
+            required
+          />
+          <span class="hint">Si tu C.I. incluye prefijo (ej. E-17389815), puedes ingresarlo con o sin guion.</span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Consultar Nota</button>
+          <button type="button" id="btnLimpiar" class="btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="resultado" class="result-box" role="alert"></div>
+    </div>
+
+    <div class="footer">
+      Consulta individual protegida por Matrícula y C.I.
+    </div>
+  </div>
+
+  <script>
+    const ESTUDIANTES = [{"n": "FLORES AMILCAR JHONATAN", "r": "200075472", "c": "13828562", "p": "9"}, {"n": "ABENDAÑO CALLISAYA ERIKA BRISA", "r": "200064965", "c": "9027422", "p": "7,5"}, {"n": "ACHU QUISPE JOSE ARMANDO", "r": "200089610", "c": "14479852", "p": "10,75"}, {"n": "AGUILAR ESTAÑA YELKA ESMERALDA", "r": "200079567", "c": "E-17389815", "p": "9,75"}, {"n": "AJPE VASQUEZ WILLIAM SIMON", "r": "200077333", "c": "10084711", "p": "8,75"}, {"n": "ALA PAHE KAREN EVELYN", "r": "200052685", "c": "10913541", "p": "11,5"}, {"n": "ALANOCA CHOQUETARQUI ARIADNE", "r": "200088634", "c": "13969870", "p": "11,5"}, {"n": "ALANOCA HUALLPARA RODRIGO", "r": "200088277", "c": "9161248", "p": "12,5"}, {"n": "ALANOCA CALLA MARLENE", "r": "200075510", "c": "10093553", "p": "12,25"}, {"n": "ALANOCA COCHE TATIANA AOREA", "r": "200075319", "c": "13676358", "p": "10"}, {"n": "ALANOCA QUISPE JHONATAN ISRAEL", "r": "200077047", "c": "14021507", "p": "11,75"}, {"n": "ALANOCA QUISPE LEYZA IBETH", "r": "200089546", "c": "13796763", "p": "7,75"}, {"n": "ALARCON CADENA ROSALIA", "r": "200088233", "c": "9955052", "p": "13,5"}, {"n": "ALBERTO QUISPE JOSE DAVID", "r": "200088473", "c": "12831208", "p": "12,5"}, {"n": "ALCON QUISPE YACSON CRISTOBAL", "r": "200088372", "c": "14157290", "p": "12"}, {"n": "ALEJO GUTIERREZ JHON AMERICO", "r": "200088664", "c": "10025627", "p": "11,5"}, {"n": "ALEJO LIMACHI BERTHA ARACELY", "r": "200088737", "c": "13314561", "p": "10,75"}, {"n": "ALVAREZ SINCHE DORIS ESTHER", "r": "200075242", "c": "12391890", "p": "14,25"}, {"n": "ALVAREZ QUISBERT ABEL", "r": "200088686", "c": "9257169", "p": "12,25"}, {"n": "ANCASI KILLA MARIA ELIZABETH", "r": "200076165", "c": "9915461", "p": "13,25"}, {"n": "APAZA CONDORI MARIELA BLANCA", "r": "200075473", "c": "9192785", "p": "14,25"}, {"n": "APAZA LLANQUE NIRZA", "r": "200088661", "c": "13626392", "p": "14"}, {"n": "APAZA QUISPE ALISON DANIELA", "r": "200064741", "c": "7003691", "p": "10,5"}, {"n": "APAZA TORREZ LICETH ERIKA", "r": "200076113", "c": "9162633", "p": "14,75"}, {"n": "APAZA CALCINA CAROLINA", "r": "200088605", "c": "9189888", "p": "11,5"}, {"n": "APAZA CALCINA JUAN CARLOS", "r": "15000676", "c": "9885258", "p": "INHABILITADO"}, {"n": "APAZA CORONEL JORGE LUIS", "r": "200088912", "c": "12860524", "p": "12"}, {"n": "APAZA HUASCO MERY YULIANA", "r": "200076049", "c": "13815204", "p": "13"}, {"n": "APAZA MAYTA YASID ABIGAIL", "r": "200076230", "c": "11089560", "p": "13"}, {"n": "APAZA QUISPE GLADYS", "r": "200076071", "c": "10033176", "p": "INHABILITADO"}, {"n": "APAZA YANA IVAN DEYVID", "r": "200075282", "c": "9976203", "p": "13,75"}, {"n": "APAZA YUJRA KENNET FREDDY", "r": "200089609", "c": "10080222", "p": "14"}, {"n": "ARAOZ COAQUIRA HASLY MELANY", "r": "200088627", "c": "13371697", "p": "10,5"}, {"n": "ARNAO QUISPE RODRIGO", "r": "200042675", "c": "9927606", "p": "9,75"}, {"n": "ARO MAMANI CELIA", "r": "200088874", "c": "9068546", "p": "8,5"}, {"n": "AROATA PLATA MELANI", "r": "200088362", "c": "14020835", "p": "11,75"}, {"n": "ARUQUIPA LIMACHI ORLANDO", "r": "200088638", "c": "9168161", "p": "11,5"}, {"n": "ARUQUIPA CONDORI JHOSSELYN", "r": "200088344", "c": "9169071", "p": "12,75"}, {"n": "AVENDAÑO PEREZ MARY HELEN", "r": "200088655", "c": "13276496", "p": "15,25"}, {"n": "BARRETO SANTOS ISRAEL", "r": "200088819", "c": "14677065", "p": "13,25"}, {"n": "BAUTISTA CONDE ANTONY SERGIO", "r": "200092252", "c": "9135268", "p": "INHABILITADO"}, {"n": "BAUTISTA HUANQUIRI ELIZABETH", "r": "200065378", "c": "10033994", "p": "7,75"}, {"n": "BLANCO CRUZ CAMILA  ARIANA", "r": "200055361", "c": "12991140", "p": "12,25"}, {"n": "BLANCO CRUZ JAIRO ARON", "r": "200064789", "c": "12927884", "p": "10"}, {"n": "BONIFACIO COCHI SANDY YASMIN", "r": "200076152", "c": "9193856", "p": "11,5"}, {"n": "CABEZAS MAMANI YOBANI", "r": "200088938", "c": "15092049", "p": "15,25"}, {"n": "CACHI COLQUE JHOSELIN", "r": "200075317", "c": "13025018", "p": "15"}, {"n": "CAHUANA LOPEZ CONNY ROMINA", "r": "200088666", "c": "12928230", "p": "16"}, {"n": "CALCINA CONDORI RONALD", "r": "200076136", "c": "12990205", "p": "11,75"}, {"n": "CALDERON CHIPANA DILAN JULIO", "r": "200088596", "c": "14484758", "p": "15"}, {"n": "CALIZAYA BARRA KEVIN JHONNATAN", "r": "200087917", "c": "13630607", "p": "10,25"}, {"n": "CALLA NINACONDE MASHIEL", "r": "200075365", "c": "9247123", "p": "9,75"}, {"n": "CALLE BENITO GABRIELA ALEJANDRA", "r": "200087915", "c": "14629596", "p": "6,75"}, {"n": "CALLE COARITE MARIELA", "r": "200066503", "c": "13992699", "p": "13,75"}, {"n": "CALLISAYA CONDORI RONALD", "r": "200088595", "c": "13317762", "p": "12,5"}, {"n": "CALLISAYA ACERO EDDY IVAN", "r": "200088241", "c": "14400392", "p": "13,5"}, {"n": "CALLISAYA VARGAS NAYDE", "r": "200088164", "c": "10071921", "p": "13,5"}, {"n": "CAMA CEREZO YUDITH VANESA", "r": "200076866", "c": "12957048", "p": "12"}, {"n": "CAMA MAMANI YENIFER MIRIAM", "r": "200095163", "c": "E-17698374", "p": "6,75"}, {"n": "CANAVIRI KALAMANI WILDER  JHOEL", "r": "200088071", "c": "13796826", "p": "7,75"}, {"n": "CANAZA YUJRA MELANY ARACELY", "r": "200075381", "c": "13630068", "p": "12"}, {"n": "CANAZA MAMANI ROBERT LUIGUI", "r": "200088376", "c": "9133311", "p": "10,5"}, {"n": "CAÑAZACA CAÑAZACA MIJAEL SALVADOR", "r": "200088847", "c": "E-17587521", "p": "14,25"}, {"n": "CARLO OCHOA NATALY", "r": "200076070", "c": "6765824", "p": "12,75"}, {"n": "CARRASCO CABALLERO MAYRA GUELY", "r": "200092367", "c": "7097600", "p": "14"}, {"n": "CASAS MOYA ANA LIZETH", "r": "200088660", "c": "12422661", "p": "13"}, {"n": "CAYLLAGUA ARENAS CIELO SILVIA", "r": "200088478", "c": "10920382", "p": "11,75"}, {"n": "CHACON CALLISAYA LELANY", "r": "200064695", "c": "10076723", "p": "12,25"}, {"n": "CHALCO QUISPE CRISTIAN FERNANDO", "r": "200077102", "c": "E-11653531", "p": "11"}, {"n": "CHALLCO QUISPE VALERIANA", "r": "12002730", "c": "9987334", "p": "INHABILITADO"}, {"n": "CHAMBI CHAVEZ JOEL EDSON", "r": "200075271", "c": "10070335", "p": "10,25"}, {"n": "CHAMPANI CONDORI JHOJAN IVER", "r": "200088677", "c": "12892563", "p": "12,25"}, {"n": "CHARCA VALENCIA ALISON CELENY", "r": "200088433", "c": "13732479", "p": "12,75"}, {"n": "CHICHINCA CONDORI CRISTIAN", "r": "200088650", "c": "12768707", "p": "14,25"}, {"n": "CHOQUE ARENA ESTRELLA GRECIA", "r": "200088015", "c": "9223581", "p": "11,75"}, {"n": "CHOQUE BARRA HERNAN", "r": "200088301", "c": "10028884", "p": "10,5"}, {"n": "CHOQUE CALLISAYA JHANETT WENDY", "r": "200075970", "c": "14451564", "p": "10,5"}, {"n": "CHOQUE CALLE VIRGINIA SHARLIN", "r": "200043245", "c": "9118020", "p": "11,25"}, {"n": "CHOQUE CUSIQUISPE RODRIGO", "r": "200075386", "c": "10062100", "p": "10,25"}, {"n": "CHOQUE CUSIQUISPE ROYER", "r": "200075387", "c": "12703266", "p": "10,75"}, {"n": "CHOQUE FLORES MAYRA VANESSA", "r": "200076503", "c": "7893049", "p": "15"}, {"n": "CHOQUEHUANCA LIZARAZU ROY ABEL", "r": "200076172", "c": "10080333", "p": "10,75"}, {"n": "CHOQUEHUANCA MAMANI SARAI", "r": "200088218", "c": "13734224", "p": "10,75"}, {"n": "CHOQUEHUANCA SAIRE DENILSON FACUNDO", "r": "200064924", "c": "8330874", "p": "8,25"}, {"n": "CHOQUETARQUI MAMANI LUIS JOSE", "r": "200088789", "c": "9131470", "p": "14"}, {"n": "CHOQUETARQUI GOMEZ DIEGO", "r": "200088740", "c": "15940426", "p": "11,5"}, {"n": "CHUQUIMIA APAZA ZULEMA MARIOLA", "r": "5727", "c": "6746649", "p": "12,25"}, {"n": "CHUQUIMIA CANAZA JOSE MIGUEL", "r": "200077642", "c": "10906894", "p": "11,5"}, {"n": "CHUQUIMIA LIMACHI GABRIELA ISBIETA", "r": "200092250", "c": "9101130", "p": "14"}, {"n": "CHUQUIMIA CALLISAYA DARLYN MARIANA", "r": "200077507", "c": "9168482", "p": "14,25"}, {"n": "CHURATA ALIAGA YESSICA", "r": "200076204", "c": "13570948", "p": "11,25"}, {"n": "COILA HUARICALLO DAYHAN KINVERLY", "r": "200088905", "c": "E-17511570", "p": "12,5"}, {"n": "COLOMA GUTIERREZ NOEMI STEFANY", "r": "200075243", "c": "10096451", "p": "12,75"}, {"n": "COLQUE ESPEJO JHOEL EDDY", "r": "200089155", "c": "12797877", "p": "14"}, {"n": "COLQUE RAMIREZ JUDITH ANAHI", "r": "200075259", "c": "9957157", "p": "11,75"}, {"n": "COLQUE CHAMBI ELMER", "r": "200064707", "c": "10075541", "p": "9,75"}, {"n": "COLQUE COLQUE JHOEL", "r": "200088630", "c": "13149664", "p": "18"}, {"n": "CONDE LAURA YESSICA", "r": "200075731", "c": "13961034", "p": "15"}, {"n": "CONDE MAMANI VILMA RUFINA", "r": "200088181", "c": "13872692", "p": "13,25"}, {"n": "CONDORI CALLE AYLIN", "r": "200065325", "c": "10032283", "p": "6,75"}, {"n": "CONDORI CONDORI DAYANA", "r": "200075315", "c": "13021929", "p": "15,5"}, {"n": "CONDORI CONDORI WILMER", "r": "200044829", "c": "10026598", "p": "9,75"}, {"n": "CONDORI HUAYCHO NATHALY KEILA", "r": "200075289", "c": "9929545", "p": "11"}, {"n": "CONDORI JURADO KAREN VANESSA", "r": "200088472", "c": "9100439", "p": "13,5"}, {"n": "CONDORI MAMANI ANA ALEJANDRA", "r": "200079437", "c": "14124436", "p": "13,75"}, {"n": "CONDORI MAMANI ELVIRA", "r": "200088308", "c": "9950340", "p": "14,5"}, {"n": "CONDORI MAMANI HENRY BRAYAN", "r": "200075283", "c": "7015967", "p": "11,75"}, {"n": "CONDORI RAMOS MARITZA", "r": "200077106", "c": "10022719", "p": "14"}, {"n": "CONDORI TICONA OLIVER MAURICIO", "r": "200068727", "c": "13409168", "p": "8,75"}, {"n": "CONDORI TORREZ EZEQUIEL", "r": "200088671", "c": "14358579", "p": "16,25"}, {"n": "CONDORI APAZA RODRIGO GERMAN", "r": "200087913", "c": "14155479", "p": "14,25"}, {"n": "CONDORI BAUTISTA ROCIO", "r": "200075346", "c": "14155327", "p": "12,75"}, {"n": "CONDORI CHAVEZ RUTH FIMA", "r": "200088626", "c": "13797451", "p": "7,75"}, {"n": "CONDORI CHOQUE CRISTIAN", "r": "200076107", "c": "12636042", "p": "11,25"}, {"n": "CONDORI CONDORI ROSALINDA MELIZA", "r": "200029719", "c": "10063218", "p": "7,5"}, {"n": "CONDORI MAMANI JOSE LUIS", "r": "200088945", "c": "6993182", "p": "9"}, {"n": "CONDORI MAYTA DANER", "r": "200075358", "c": "14185798", "p": "15,5"}, {"n": "CONDORI OCHOA PILAR GABRIELA", "r": "200088901", "c": "E-17589523", "p": "16,25"}, {"n": "CONDORI TITO ADALID STANLEY", "r": "200089492", "c": "12641366", "p": "13,5"}, {"n": "CONDORI YUJRA FIDELIA", "r": "200065323", "c": "9247016", "p": "11"}, {"n": "CONDORI YUJRA GLORIA", "r": "200064700", "c": "14449059", "p": "9"}, {"n": "CONTRERAS MACHACA EDITH", "r": "200075529", "c": "10098555", "p": "11,75"}, {"n": "COPA CHOQUE JHESSICA", "r": "200086291", "c": "13848610", "p": "9"}, {"n": "CORO CASSAS JASON ISRAEL", "r": "200088717", "c": "7013052", "p": "10,5"}, {"n": "CRUZ ALBIS MAYLI", "r": "200075976", "c": "13734613", "p": "11,5"}, {"n": "CRUZ FLORES ALEXANDER", "r": "200093651", "c": "13992385", "p": "9,75"}, {"n": "CRUZ QUISPE IVAN", "r": "200088978", "c": "13499839", "p": "11,75"}, {"n": "CUBA LLUSCO DANIEL", "r": "200089424", "c": "11097965", "p": "9,5"}, {"n": "CUEVAS PEREZ ARIEL", "r": "200088625", "c": "8677630", "p": "9,75"}, {"n": "CUTILI MAMANI EDGAR FELIPE", "r": "200075547", "c": "14068150", "p": "INHABILITADO"}, {"n": "DAZA POMA FLOR KAREN", "r": "200075309", "c": "10030193", "p": "8,75"}, {"n": "ERGUETA CANO JHAMIL", "r": "200088917", "c": "6857179", "p": "15,75"}, {"n": "ESCOBAR ICHUTA MIGUEL FRANCO", "r": "200088953", "c": "10069169", "p": "12,25"}, {"n": "ESPEJO TORREZ EDITH CYNTHIA", "r": "200010728", "c": "8337331", "p": "12"}, {"n": "ESPINOZA RIVAS MANFRED ROBERTO", "r": "200088754", "c": "9908734", "p": "14,25"}, {"n": "ESPINOZA ARGOLLO VANESSA", "r": "200075298", "c": "13813505", "p": "INHABILITADO"}, {"n": "ESPINOZA COLQUE HELEN", "r": "200076114", "c": "13873316", "p": "11,75"}, {"n": "FACIO JIMENEZ DEYMAR RONALD", "r": "200088072", "c": "9219798", "p": "14,5"}, {"n": "FERNANDEZ PACSI NEIDA", "r": "200088175", "c": "14939861", "p": "13,75"}, {"n": "FERNANDEZ CACHI JENNY MARLENY", "r": "200038693", "c": "9242333", "p": "11,25"}, {"n": "FLORES CHOQUE FABIOLA CLAUDIA", "r": "200076047", "c": "12734283", "p": "13,75"}, {"n": "FLORES MAMANI LIZETH", "r": "200075973", "c": "12956148", "p": "11,5"}, {"n": "FLORES PUCHO FABIANA PAOLA", "r": "200092167", "c": "14792977", "p": "11,75"}, {"n": "FLORES QUISPE LUZ HELEN", "r": "200088402", "c": "14020821", "p": "12,25"}, {"n": "FLORES VEGA ROLY AUSBERTO", "r": "200088105", "c": "9953238", "p": "9,75"}, {"n": "FLORES CHALLCO KELIN VALENTINA", "r": "200088326", "c": "9873955", "p": "12,75"}, {"n": "FLORES CHOQUEHUANCA WARA MAYERLIN", "r": "200089788", "c": "10922221", "p": "10,5"}, {"n": "FLORES CONDORI RODRIGO JAVIER", "r": "200070325", "c": "14154717", "p": "11,5"}, {"n": "FLORES COPA ARACELY", "r": "200088692", "c": "11070724", "p": "14,25"}, {"n": "FLORES QUISPE MARGOT MONICA", "r": "200092459", "c": "10905327", "p": "14,75"}, {"n": "FLORES QUISPE WARA  ANAHI", "r": "200088958", "c": "12637466", "p": "12,5"}, {"n": "GOMEZ QUEQUEJANA ESTHER", "r": "200088658", "c": "12830252", "p": "13,5"}, {"n": "GONZA QUISPE JULIO CESAR", "r": "10034998", "c": "4298081", "p": "4,75"}, {"n": "GUERRA TAQUICHIRI BRISSA NATALY", "r": "200076076", "c": "9124550", "p": "12"}, {"n": "GUTIERREZ PAREDES ESTEFANNY", "r": "200065517", "c": "10076970", "p": "12"}, {"n": "GUTIERREZ QUISPE JHENRY", "r": "200064767", "c": "9163319", "p": "12,75"}, {"n": "GUTIERREZ VELASQUEZ LUIS ALFREDO", "r": "200088624", "c": "12831901", "p": "13,25"}, {"n": "GUZMAN MAMANI LEONEL VIDAL", "r": "200088845", "c": "e-17599662", "p": "13,75"}, {"n": "GUZMAN QUESO XIMENA", "r": "200088745", "c": "9997566", "p": "10"}, {"n": "HIDALGO MAMANI IVAN GONZALO", "r": "200075313", "c": "14417071", "p": "6,75"}, {"n": "HUANACO FLORES JUAN CARLOS", "r": "200064998", "c": "8302167", "p": "INHABILITADO"}, {"n": "HUANCA AJNO WARA", "r": "200075237", "c": "13150899", "p": "12,75"}, {"n": "HUANCA HUANACO DAMARIS RAQUEL", "r": "200088747", "c": "13851187", "p": "8,75"}, {"n": "HUANCA QUISPE ALAN DANIEL", "r": "200088603", "c": "10071259", "p": "12,75"}, {"n": "HUANCA SARCO YANELI SILVANA", "r": "200088635", "c": "12365066", "p": "12,5"}, {"n": "HUANCA BAPTISTA ALDAIR YASMANY", "r": "200076153", "c": "10092611", "p": "14,5"}, {"n": "HUANCA HUANCA RUBEN", "r": "200064906", "c": "9109730", "p": "INHABILITADO"}, {"n": "HUARACHA CCALLO EDU JAERSINHO", "r": "200079539", "c": "E-11653122", "p": "9,5"}, {"n": "HUAYHUA MAMANI MIRIAM", "r": "200088067", "c": "12637406", "p": "14,75"}, {"n": "HUITO CRUZ BELINDA", "r": "200088325", "c": "14782591", "p": "11,5"}, {"n": "JULIAN PAYE PAOLA", "r": "200087715", "c": "13790877", "p": "12"}, {"n": "JULIAN CHURATA PEDRO RONALD", "r": "200019455", "c": "9931536", "p": "9,75"}, {"n": "LAMPA LAURA NOEMI", "r": "200088734", "c": "9916059", "p": "10"}, {"n": "LARUTA ARUQUIPA GROVER", "r": "200088767", "c": "12959031", "p": "12"}, {"n": "LECOÑA YUJRA JHON AMILKAR", "r": "200088941", "c": "14738341", "p": "11,25"}, {"n": "LIMACHI CHOQUE DIEGO", "r": "200088653", "c": "14483024", "p": "14"}, {"n": "LIMACHI CALLISAYA JASMIN REYNA", "r": "200075506", "c": "12926170", "p": "12,25"}, {"n": "LIMACHI LAURA ANABELY", "r": "200077465", "c": "15437174", "p": "13,25"}, {"n": "LIMACHI NINA KAROLAEN", "r": "200052640", "c": "8426924", "p": "9,5"}, {"n": "LIMACHI QUENALLATA DANY VEIMAR", "r": "200067926", "c": "12577097", "p": "11,25"}, {"n": "LIMACHI VELASCO JASMIN CRISTAL", "r": "200088117", "c": "14822405", "p": "8,75"}, {"n": "LINARES CORDERO ADRIANA", "r": "200087573", "c": "10096482", "p": "14,75"}, {"n": "LIPA MIRANDA JEHAMPIER JOHACIM", "r": "200088875", "c": "E-17592388", "p": "11,75"}, {"n": "LIPE CALLISAYA RUTH", "r": "200075515", "c": "9977757", "p": "15"}, {"n": "LIPE RAMOS MARIA BELEN", "r": "200064772", "c": "10070520", "p": "15,25"}, {"n": "LLUYTO TARQUI ELIN JESSICA", "r": "200092208", "c": "13626610", "p": "9,5"}, {"n": "LOZA DAZA ANGELA ARACELY", "r": "200088695", "c": "13248022", "p": "11"}, {"n": "LOZA CONDORI MELANY", "r": "200088316", "c": "15151933", "p": "14,25"}, {"n": "LOZA ISIDRO NAYRA CELESTE", "r": "200064694", "c": "10630117", "p": "10,5"}, {"n": "LUIN LUCANA VIANNY", "r": "200088783", "c": "13439785", "p": "INHABILITADO"}, {"n": "LUNA ESPINOZA JUAN DAVID", "r": "200092228", "c": "13249364", "p": "9,25"}, {"n": "LUQUE ESPINAL ANAHI", "r": "200088877", "c": "7074564", "p": "8,75"}, {"n": "LUQUE TANCARA ÁLVARO WILLY", "r": "200087902", "c": "8376856", "p": "15"}, {"n": "MACHACA APAZA JOSE CARLOS", "r": "200088871", "c": "E-17593888", "p": "10,5"}, {"n": "MÁLAGA SOSA SHAIEL LINDSAY VIANNEY", "r": "200075600", "c": "6187722", "p": "8,5"}, {"n": "MAMANI ALARCON CRISTHIAN ALVARO", "r": "200088393", "c": "13696698", "p": "13,25"}, {"n": "MAMANI APAZA ESMERALDA", "r": "200088621", "c": "12924636", "p": "9,5"}, {"n": "MAMANI ARANA MASSIEL AKEMI", "r": "200076126", "c": "13755160", "p": "11"}, {"n": "MAMANI CAPO ANGELES", "r": "200088343", "c": "15107236", "p": "12,5"}, {"n": "MAMANI HUANCA DANIEL OLIVERTH", "r": "200076033", "c": "15220463", "p": "12,25"}, {"n": "MAMANI MAMANI JUAN JOSE", "r": "200088646", "c": "11070192", "p": "14,5"}, {"n": "MAMANI MANUEL MARCO ANTONIO", "r": "200088395", "c": "13381822", "p": "14"}, {"n": "MAMANI MEDRANO KAREN", "r": "200088066", "c": "13644487", "p": "13,75"}, {"n": "MAMANI MENDOZA ERICK MOISES", "r": "200001269", "c": "12511223", "p": "14,75"}, {"n": "MAMANI RAMOS HENRY", "r": "200076064", "c": "8404415", "p": "12"}, {"n": "MAMANI TONCONI ELIAZER ALEXIS", "r": "200076108", "c": "11079166", "p": "14,5"}, {"n": "MAMANI APAZA JOHN STEVEN", "r": "200094079", "c": "E-11643740", "p": "11,5"}, {"n": "MAMANI BARRIENTOS JHOSELYN DARLA", "r": "200064651", "c": "8651511", "p": "12,5"}, {"n": "MAMANI CALANI LUZ DANIELA", "r": "200088725", "c": "9205047", "p": "9,5"}, {"n": "MAMANI CONDORI XIMENA", "r": "200075286", "c": "13212302", "p": "15,5"}, {"n": "MAMANI LAURA MIGUEL", "r": "200088600", "c": "16495500", "p": "11,75"}, {"n": "MAMANI LLIFUTA IVAN", "r": "200088080", "c": "9244859", "p": "12,75"}, {"n": "MAMANI MAMANI ANA LIZBETH", "r": "200053883", "c": "10078283", "p": "12,25"}, {"n": "MAMANI MAMANI DEYVIS JUAN", "r": "200077137", "c": "13828296", "p": "10,5"}, {"n": "MAMANI MAYTA RAY ALFREDO", "r": "200052696", "c": "12635845", "p": "6,25"}, {"n": "MAMANI QUENALLATA ADALIT", "r": "200088601", "c": "6977278", "p": "12,5"}, {"n": "MAMANI QUISPE KAMILA KELLY", "r": "200076117", "c": "14423791", "p": "13,25"}, {"n": "MAMANI SAMO XIMENA", "r": "200075272", "c": "12957488", "p": "8"}, {"n": "MAMANI TINTAYA BERNABE JUNIOR", "r": "200088208", "c": "12544258", "p": "14,5"}, {"n": "MAMANI YANA RACIEL ORIANA", "r": "200092253", "c": "12891524", "p": "11,5"}, {"n": "MAQUERA OVIEDO JONATHAN SAUL", "r": "200078522", "c": "10077872", "p": "14,75"}, {"n": "MAQUERA TICONA MARLENY", "r": "200088103", "c": "6802841", "p": "11,75"}, {"n": "MARCA ZARATE YAMILEE ROSSIO", "r": "200087757", "c": "14529841", "p": "9,25"}, {"n": "MARTINEZ VEGA CLAUDIA ANDREA", "r": "200092687", "c": "7333941", "p": "13,75"}, {"n": "MASCO ARUQUIPA MAGDIEL NELSON", "r": "200088999", "c": "12896501", "p": "10"}, {"n": "MAYTA ZAPANA YOJHAN REINER", "r": "200088248", "c": "13696615", "p": "15,5"}, {"n": "MAYTA MAMANI EVER", "r": "200052689", "c": "13308327", "p": "10,75"}, {"n": "MEJIA GOMEZ ORLANDO APOLO", "r": "200088731", "c": "7056231", "p": "10,5"}, {"n": "MENDOZA PERALTA YULIANA CIELO", "r": "200090123", "c": "8444918", "p": "12,25"}, {"n": "MOLINA FLORES MAGDALENA", "r": "200064808", "c": "6887248", "p": "INHABILITADO"}, {"n": "MOLLERICONA LAURA YARMILA LISSETH", "r": "200028555", "c": "6062604", "p": "8,25"}, {"n": "MOLLO MARTINEZ VICTORIA", "r": "8002436", "c": "2410748", "p": "4,75"}, {"n": "MOLLO CHAVEZ JOSUE IGNACIO", "r": "200088440", "c": "14416897", "p": "8,75"}, {"n": "MONTIEL CONDORI VANESSA", "r": "200087587", "c": "12865170", "p": "11"}, {"n": "MULLISACA MAMANI MARCO ANTONIO", "r": "200087659", "c": "12511359", "p": "11,75"}, {"n": "NATTE OYE JULIA", "r": "200057862", "c": "9177808", "p": "11"}, {"n": "NINA LECOÑA DAMARIS BELEN", "r": "200076111", "c": "14180391", "p": "14,25"}, {"n": "NINA APAZA MICHEL ASLIN", "r": "200054212", "c": "9911136", "p": "INHABILITADO"}, {"n": "NINACHOQUE QUISPE RODRIGO", "r": "200010479", "c": "11545635", "p": "INHABILITADO"}, {"n": "NINAJA LUQUE PAMELA", "r": "200076467", "c": "10087657", "p": "7,75"}, {"n": "NOGUERA MACHACA KEVIN  SAUL", "r": "200088852", "c": "14124153", "p": "12,5"}, {"n": "OJEDA MAMANI DAYANA JHESICA", "r": "200065316", "c": "12571680", "p": "INHABILITADO"}, {"n": "OSKO MAMANI NAYLA GABRIELA", "r": "200075345", "c": "9946702", "p": "16"}, {"n": "PACHECO CALLE NILDA ROXANA", "r": "200065302", "c": "9968530", "p": "14,25"}, {"n": "PACO MAMANI ALEX JONATAN", "r": "200075537", "c": "11060458", "p": "14"}, {"n": "PACO AVENDAÑO JOSE ALEJANDRO", "r": "200089643", "c": "9918129", "p": "8,25"}, {"n": "PACO TARQUI SILVIA", "r": "200075281", "c": "13212587", "p": "15"}, {"n": "PAILLO QUISPE JOSEPH ARIEL", "r": "200087944", "c": "12424668", "p": "11,75"}, {"n": "PAJSI CALLISAYA YESELY", "r": "200088763", "c": "9960079", "p": "7"}, {"n": "PALOMINO ALVAREZ KEVIN ANDRE", "r": "200076624", "c": "10928758", "p": "9,75"}, {"n": "PAREDES COILLO ELMER", "r": "200092689", "c": "13603992", "p": "12"}, {"n": "PARRAGA LOPEZ GABRIELA", "r": "200064775", "c": "8435938", "p": "14,5"}, {"n": "PATTY CALLISAYA JHEANETH MARIBEL", "r": "200087571", "c": "10066604", "p": "9,25"}, {"n": "PATZI GUARACHI ALIZON CADIA", "r": "200088631", "c": "14738917", "p": "14"}, {"n": "PATZI LINO NICOL VANIA", "r": "200076074", "c": "9223012", "p": "7,75"}, {"n": "PAYLLO CALLE STEVEN MISAEL", "r": "200064781", "c": "13147684", "p": "11,75"}, {"n": "PERALES MOLLERICONA MARISOL", "r": "200075333", "c": "16288389", "p": "11,75"}, {"n": "POLO MARUPA ISRAEL OSVALDO", "r": "200076031", "c": "9920128", "p": "13"}, {"n": "POMA MAMANI LUIS", "r": "200000462", "c": "10934586", "p": "14"}, {"n": "POMA RODRIGUEZ JHON DANIEL", "r": "200088823", "c": "12701318", "p": "14"}, {"n": "QUENTA SUNTURA JUAN JOSE", "r": "200088730", "c": "11083127", "p": "12,25"}, {"n": "QUINO MAIDANA ANGELES ROXANA", "r": "200089001", "c": "9938191", "p": "14"}, {"n": "QUIÑONES COA ALBA LIGIA", "r": "200087918", "c": "10099078", "p": "11,25"}, {"n": "QUIRHUA QUISBERT MARILUZ", "r": "200088657", "c": "13084875", "p": "13,5"}, {"n": "QUISBERT ARCE ODALIS BELEN", "r": "200065297", "c": "12542612", "p": "9"}, {"n": "QUISPE AJATA GISELA", "r": "200088682", "c": "10086435", "p": "12,5"}, {"n": "QUISPE ALANOCA ALAN MAYCOL", "r": "200088304", "c": "13435607", "p": "12,5"}, {"n": "QUISPE COLQUEHUANCA MARCIA", "r": "200051993", "c": "12988532", "p": "12"}, {"n": "QUISPE CONDORI DIRZA", "r": "200076301", "c": "9996794", "p": "8,5"}, {"n": "QUISPE CORNEJO GUADALUPE NIROSLAVA", "r": "200076179", "c": "14555597", "p": "12"}, {"n": "QUISPE FLORES JUDITH FRANCINIA", "r": "200088762", "c": "10091424", "p": "14,25"}, {"n": "QUISPE MACHACA VICTOR ALVARO", "r": "200088081", "c": "11090507", "p": "12"}, {"n": "QUISPE MAMANI JESSICA NATALY", "r": "200088374", "c": "10072234", "p": "14,25"}, {"n": "QUISPE MORAN MASHIEL", "r": "200076103", "c": "11060536", "p": "12"}, {"n": "QUISPE QUISPE RUBEN", "r": "200088608", "c": "13631566", "p": "12,25"}, {"n": "QUISPE VARGAS WILDER", "r": "200088768", "c": "13797101", "p": "12,25"}, {"n": "QUISPE ALANOCA BARBARA JASIEL", "r": "200065584", "c": "12638371", "p": "9,25"}, {"n": "QUISPE CALLISAYA SILVIA", "r": "200076051", "c": "9102116", "p": "8,75"}, {"n": "QUISPE CONDORI MARLENE", "r": "200088735", "c": "12539952", "p": "14,25"}, {"n": "QUISPE ILLANES OLIVER RIMER", "r": "200088811", "c": "14042125", "p": "9,5"}, {"n": "QUISPE LIMACHI JUAN RODRIGO", "r": "200065593", "c": "13741003", "p": "11,25"}, {"n": "QUISPE MAMANI CRISTHIAN", "r": "200087661", "c": "10033682", "p": "14,5"}, {"n": "QUISPE QUISPE OMAR ESTEBAN", "r": "200093836", "c": "E-17643216", "p": "11,5"}, {"n": "QUISPE TOLA JUDITH", "r": "200040729", "c": "13605721", "p": "INHABILITADO"}, {"n": "QUISPE VARGAS THAIS", "r": "200088078", "c": "9218629", "p": "11"}, {"n": "QUISPE YUJRA JHONZMAR", "r": "200076157", "c": "9886940", "p": "15,5"}, {"n": "QUISPE YUJRA YOHEL", "r": "200087590", "c": "9998175", "p": "12"}, {"n": "RAMOS MAMANI NATHALY DAYANA", "r": "200088109", "c": "11079703", "p": "13"}, {"n": "RODRIGUEZ CHUQUIMIA WENDY MARCELA", "r": "200064886", "c": "9154635", "p": "7,5"}, {"n": "RODRIGUEZ FLORES JHEFERSON PIERO", "r": "200086771", "c": "10032286", "p": "11,25"}, {"n": "RODRIGUEZ ALANES JOSTEIN WILLIAM", "r": "200077007", "c": "12988655", "p": "11,25"}, {"n": "ROMERO GUTIERREZ CENIA", "r": "200076226", "c": "11097349", "p": "9,75"}, {"n": "ROMERO CANAZA CRISTIAN", "r": "200088640", "c": "12894481", "p": "13"}, {"n": "SAAVEDRA LLANQUI NOEMI RAQUEL", "r": "200052725", "c": "11088229", "p": "9,25"}, {"n": "SALGADO CACHI SARA ELIZABETH", "r": "200088623", "c": "13493961", "p": "14,5"}, {"n": "SANGA ALANOCA ALVARO", "r": "200077996", "c": "9062484", "p": "9"}, {"n": "SEA ALVARADO NEYLA ABIGAIL", "r": "200088619", "c": "13083525", "p": "12,5"}, {"n": "SILVA PARI ROSYMAR", "r": "200076002", "c": "15065381", "p": "14,5"}, {"n": "SIRPA MENDOZA CARLOS FERNANDO", "r": "200088691", "c": "14617473", "p": "11,5"}, {"n": "SORIA CHOQUE MICHEL ANGEL", "r": "200064664", "c": "9981476", "p": "INHABILITADO"}, {"n": "SUAREZ ACUÑA MIGUEL ANGEL", "r": "200088057", "c": "13342635", "p": "14,5"}, {"n": "SURCO GUACHALLA ROSMERY", "r": "10035042", "c": "6898255", "p": "INHABILITADO"}, {"n": "SURCO VELA MELANY NORKA", "r": "200075322", "c": "9086280", "p": "10"}, {"n": "SURCO HUALLPA DANIELA ANAHI", "r": "200076088", "c": "8218004", "p": "14,75"}, {"n": "SUXO MAYTA JHOEL JHAMIL", "r": "200075947", "c": "11060591", "p": "8,5"}, {"n": "TANCARA CHIPANA KAREN MICHELLE", "r": "200089211", "c": "10098486", "p": "13,75"}, {"n": "TAPIA CONDE LUIS ALBERTO", "r": "200037900", "c": "9972931", "p": "10,75"}, {"n": "TARQUI MAMANI YOLA TANIA", "r": "200076231", "c": "12450479", "p": "6,75"}, {"n": "TARQUI ROJAS LIZBETH", "r": "200065509", "c": "12575014", "p": "15"}, {"n": "TARQUINO PACO LIMBERT RICARDO", "r": "200088817", "c": "12734170", "p": "12,25"}, {"n": "TICONA ARUQUIPA CARLA BETZABE", "r": "200088866", "c": "6977360", "p": "11"}, {"n": "TICONA CONDORI RENE LUCIANO", "r": "200010022", "c": "9873420", "p": "9"}, {"n": "TINTA MAMANI DAVID", "r": "200088930", "c": "9169072", "p": "15,25"}, {"n": "TINTAYA MOLLEHUANCA AYDE", "r": "200088617", "c": "13116493", "p": "14,5"}, {"n": "TITO PACO ADRIAN", "r": "200064979", "c": "10099135", "p": "14,25"}, {"n": "TOLA FERNANDEZ ALEXANDRA PATRICIA", "r": "200087758", "c": "11140618", "p": "8,25"}, {"n": "TORREZ PACO ALISON", "r": "200075323", "c": "8358462", "p": "INHABILITADO"}, {"n": "TROCHE MALDONADO BRANDON ADRIAN", "r": "200088358", "c": "13753055", "p": "12,25"}, {"n": "TURPO PINTO CHRISTIAN", "r": "200077101", "c": "E-17355621", "p": "12,75"}, {"n": "UGARTE ARUQUIPA BEYMAR SIMON", "r": "200072181", "c": "15275199", "p": "13,25"}, {"n": "ULURI MAMANI ROSS MARY", "r": "200079518", "c": "11542503", "p": "9,25"}, {"n": "ULURI MAMANI JUAN GABRIEL", "r": "200076441", "c": "11542505", "p": "10"}, {"n": "URURI SANCHEZ WARA BELEN", "r": "200088001", "c": "11071358", "p": "13"}, {"n": "USNAYO CAYO NIURKA KAREN", "r": "200040776", "c": "9099900", "p": "8,75"}, {"n": "UTURUNCO PERALTA DEYSI  WARA", "r": "200088815", "c": "13797046", "p": "12,75"}, {"n": "VALENCIA CONDORI JHESSYKA HANA", "r": "200088846", "c": "9896192", "p": "12,5"}, {"n": "VALERO CALLE LIMBER ROLY", "r": "200088615", "c": "9889156", "p": "8,75"}, {"n": "VARGAS CARRILLO JORGE LUIS", "r": "200076676", "c": "9070281", "p": "9,5"}, {"n": "VARGAS MAMANI VANESSA", "r": "200088732", "c": "7037743", "p": "12,5"}, {"n": "VELASCO CHALLCO CATHERYN MISHEL", "r": "200076028", "c": "13438986", "p": "12"}, {"n": "VILLASANTI YANARICO CARLA YESICA", "r": "200075228", "c": "14199793", "p": "10"}, {"n": "VILLAZANTE SALGUERO NAYELI BELEN", "r": "200088139", "c": "8314940", "p": "12,5"}, {"n": "VILLCA CRUZ JHOSELIN CAROLINA", "r": "200064941", "c": "13741031", "p": "14,75"}, {"n": "YANA PACHAJAYA ARIEL", "r": "200087778", "c": "10074998", "p": "13,25"}, {"n": "YANA AVILE DAFNE AYELEN", "r": "200087893", "c": "13790868", "p": "12,75"}, {"n": "YAPO ARIAS JOEL DAVID", "r": "200088766", "c": "15180533", "p": "10,25"}, {"n": "YUJRA CHIPANA RUBEN", "r": "200088702", "c": "13847423", "p": "12,25"}, {"n": "YUJRA MAMANI LIZETH DANIELA", "r": "200076166", "c": "9870718", "p": "15,75"}, {"n": "YUJRA CHIPANA DAMARIS KEYLA", "r": "200088102", "c": "13212788", "p": "INHABILITADO"}, {"n": "YUJRA HUANCA ALEJANDRA", "r": "200086854", "c": "11074811", "p": "10,75"}, {"n": "YUJRA ULO CINTHIA ROCIO", "r": "200076185", "c": "12605991", "p": "13,75"}, {"n": "ZAPANA QUISPE JOEL EZEQUIEL", "r": "200088668", "c": "13552712", "p": "13,75"}, {"n": "ZEBALLOS ALANOCA SHIRLEY GABY", "r": "200077054", "c": "10020608", "p": "16,25"}];
+
+    function normalizarTexto(valor) {
+      return String(valor || "")
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
+    }
+
+    function normalizarCI(valor) {
+      return normalizarTexto(valor).replace(/-/g, "");
+    }
+
+    const form = document.getElementById("consultaForm");
+    const inputMatricula = document.getElementById("matricula");
+    const inputCI = document.getElementById("ci");
+    const resultadoBox = document.getElementById("resultado");
+    const btnLimpiar = document.getElementById("btnLimpiar");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const ruIngresado = normalizarTexto(inputMatricula.value);
+      const ciIngresado = normalizarCI(inputCI.value);
+
+      if (!ruIngresado || !ciIngresado) {
+        mostrarError("Por favor, completa ambos campos: Matrícula (R.U.) y Cédula de Identidad (C.I.).");
+        return;
+      }
+
+      const estudiante = ESTUDIANTES.find(function (est) {
+        return normalizarTexto(est.r) === ruIngresado && normalizarCI(est.c) === ciIngresado;
+      });
+
+      if (estudiante) {
+        mostrarResultado(estudiante);
+      } else {
+        mostrarError("No se encontró ningún registro que coincida con la Matrícula y el C.I. ingresados. Verifica tus datos e inténtalo nuevamente.");
+      }
+    });
+
+    btnLimpiar.addEventListener("click", function () {
+      form.reset();
+      resultadoBox.style.display = "none";
+      resultadoBox.innerHTML = "";
+      inputMatricula.focus();
+    });
+
+    function mostrarResultado(est) {
+      resultadoBox.className = "result-box result-success";
+      resultadoBox.innerHTML = `
+        <div class="student-label">Estudiante Verificado</div>
+        <div class="student-name">${escapeHTML(est.n)}</div>
+        <div class="meta-row">
+          <span><strong>Matrícula:</strong> ${escapeHTML(est.r)}</span>
+          <span><strong>C.I.:</strong> ${escapeHTML(est.c)}</span>
+        </div>
+        <div class="score-card">
+          <div class="score-title">Promedio de Parciales</div>
+          <div class="score-value">${escapeHTML(est.p)}</div>
+        </div>
+      `;
+      resultadoBox.style.display = "block";
+    }
+
+    function mostrarError(mensaje) {
+      resultadoBox.className = "result-box result-error";
+      resultadoBox.textContent = mensaje;
+      resultadoBox.style.display = "block";
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
