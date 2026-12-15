@@ -1,399 +1,414 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta de Notas - Investigación y Actividades Académicas</title>
-  <style>
-    :root {
-      --primary: #0f3d68;
-      --primary-hover: #0a2b4a;
-      --accent: #1d6fa5;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success-bg: #f0fdf4;
-      --success-border: #86efac;
-      --success-text: #166534;
-      --error-bg: #fef2f2;
-      --error-border: #fca5a5;
-      --error-text: #991b1b;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Notas - Cátedra de Fisiopatología</title>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --primary-dark: #093256;
+            --accent: #008080;
+            --bg: #f4f7fa;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --neutral-bg: #f1f5f9;
+            --neutral-text: #475569;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(15, 61, 104, 0.12);
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
-    }
+        .container {
+            width: 100%;
+            max-width: 720px;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
 
-    .header {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 28px 24px;
-      text-align: center;
-    }
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            padding: 28px 24px;
+            text-align: center;
+        }
 
-    .header .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
+        .header h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 6px;
+        }
 
-    .header h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+        .header p {
+            font-size: 0.92rem;
+            opacity: 0.9;
+        }
 
-    .header p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
+        .form-section {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+        }
 
-    .body {
-      padding: 28px 24px;
-    }
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
 
-    .form-group {
-      margin-bottom: 18px;
-    }
+        @media (max-width: 560px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
 
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      color: var(--text);
-      background-color: #f8fafc;
-    }
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
 
-    input:focus {
-      border-color: var(--accent);
-      background-color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.15);
-    }
+        .form-group input {
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
 
-    .hint {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+        }
 
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 22px;
-    }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
 
-    button {
-      flex: 1;
-      padding: 13px 18px;
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.05s;
-    }
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s, transform 0.1s;
+        }
 
-    button:active {
-      transform: scale(0.99);
-    }
+        .btn:active {
+            transform: scale(0.99);
+        }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            flex: 1;
+        }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
 
-    .btn-secondary {
-      flex: 0 0 auto;
-      background: #e2e8f0;
-      color: #334155;
-    }
+        .btn-secondary {
+            background-color: var(--neutral-bg);
+            color: var(--neutral-text);
+        }
 
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
 
-    .result-box {
-      margin-top: 24px;
-      border-radius: 12px;
-      padding: 20px;
-      display: none;
-      animation: fadeIn 0.25s ease-out;
-    }
+        .alert {
+            margin: 20px 24px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: none;
+            border-left: 4px solid #dc2626;
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        .result-section {
+            padding: 24px;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
 
-    .result-success {
-      background: var(--success-bg);
-      border: 1.5px solid var(--success-border);
-      color: var(--success-text);
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .result-error {
-      background: var(--error-bg);
-      border: 1.5px solid var(--error-border);
-      color: var(--error-text);
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
+        .student-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
 
-    .student-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #15803d;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+        .student-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
 
-    .student-name {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #14532d;
-      margin-bottom: 12px;
-    }
+        .student-meta {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
 
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: #166534;
-      padding: 8px 0;
-      border-top: 1px solid rgba(22, 101, 52, 0.15);
-      border-bottom: 1px solid rgba(22, 101, 52, 0.15);
-      margin-bottom: 16px;
-    }
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
 
-    .scores-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+        .grades-table th {
+            background-color: #f1f5f9;
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
 
-    .score-item {
-      background: #ffffff;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+        .grades-table th:last-child {
+            text-align: center;
+            width: 110px;
+        }
 
-    .score-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text);
-      line-height: 1.35;
-    }
+        .grades-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
 
-    .score-value {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--primary);
-      min-width: 54px;
-      text-align: right;
-      flex-shrink: 0;
-    }
+        .grades-table tr:last-child td {
+            border-bottom: none;
+        }
 
-    .footer {
-      text-align: center;
-      padding: 14px 20px;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-  </style>
+        .grades-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .score-cell {
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            min-width: 44px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .badge-positive {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .badge-zero {
+            background-color: var(--neutral-bg);
+            color: var(--neutral-text);
+        }
+
+        .footer {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+
+<div class="container">
     <div class="header">
-      <div class="badge">Sistema de Consulta Académica</div>
-      <h1>Investigación y Actividades</h1>
-      <p>Ingresa tu Matrícula (R.U.) y Cédula de Identidad para ver tus calificaciones</p>
+        <h1>Consulta de Calificaciones</h1>
+        <p>Cátedra de Fisiopatología &bull; Investigación y Actividades</p>
     </div>
 
-    <div class="body">
-      <form id="consultaForm" autocomplete="off">
-        <div class="form-group">
-          <label for="matricula">Matrícula Universitaria (R.U.)</label>
-          <input
-            type="text"
-            id="matricula"
-            name="matricula"
-            placeholder="Ej. 200075472"
-            inputmode="numeric"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="ci">Cédula de Identidad (C.I.)</label>
-          <input
-            type="text"
-            id="ci"
-            name="ci"
-            placeholder="Ej. 13828562 o E-17389815"
-            required
-          />
-          <span class="hint">Si tu C.I. incluye prefijo (ej. E-17389815), puedes ingresarlo con o sin guion.</span>
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="btn-primary">Consultar Notas</button>
-          <button type="button" id="btnLimpiar" class="btn-secondary">Limpiar</button>
-        </div>
-      </form>
-
-      <div id="resultado" class="result-box" role="alert"></div>
+    <div class="form-section">
+        <form id="searchForm" onsubmit="buscarNotas(event)">
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="ruInput">Matrícula Universitaria (R.U.)</label>
+                    <input type="text" id="ruInput" placeholder="Ej. 200079567" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="ciInput">Carnet de Identidad (C.I.)</label>
+                    <input type="text" id="ciInput" placeholder="Ej. 12345678 o E-17389815" required autocomplete="off">
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Consultar Notas</button>
+                <button type="button" class="btn btn-secondary" onclick="limpiarFormulario()">Limpiar</button>
+            </div>
+        </form>
     </div>
 
-    <div class="footer">
-      Consulta individual protegida por Matrícula y C.I.
+    <div id="errorAlert" class="alert">
+        No se encontraron registros que coincidan con la Matrícula (R.U.) y el Carnet de Identidad (C.I.) ingresados. Verifique sus datos e intente nuevamente.
     </div>
-  </div>
 
-  <script>
-    const ESTUDIANTES = [{"n": "FLORES AMILCAR JHONATAN", "r": "200075472", "c": "13828562", "i": "5", "j": "0", "e": "0"}, {"n": "ABENDAÑO CALLISAYA ERIKA BRISA", "r": "200064965", "c": "9027422", "i": "5", "j": "1", "e": "1"}, {"n": "ACHU QUISPE JOSE ARMANDO", "r": "200089610", "c": "14479852", "i": "5", "j": "0", "e": "0"}, {"n": "AGUILAR ESTAÑA YELKA ESMERALDA", "r": "200079567", "c": "E-17389815", "i": "5", "j": "1", "e": "1"}, {"n": "AJPE VASQUEZ WILLIAM SIMON", "r": "200077333", "c": "10084711", "i": "5", "j": "1", "e": "0"}, {"n": "ALA PAHE KAREN EVELYN", "r": "200052685", "c": "10913541", "i": "5", "j": "1", "e": "1"}, {"n": "ALANOCA CHOQUETARQUI ARIADNE", "r": "200088634", "c": "13969870", "i": "5", "j": "1", "e": "1"}, {"n": "ALANOCA HUALLPARA RODRIGO", "r": "200088277", "c": "9161248", "i": "5", "j": "1", "e": "1"}, {"n": "ALANOCA CALLA MARLENE", "r": "200075510", "c": "10093553", "i": "5", "j": "1", "e": "1"}, {"n": "ALANOCA COCHE TATIANA AOREA", "r": "200075319", "c": "13676358", "i": "0", "j": "1", "e": "1"}, {"n": "ALANOCA QUISPE JHONATAN ISRAEL", "r": "200077047", "c": "14021507", "i": "5", "j": "1", "e": "1"}, {"n": "ALANOCA QUISPE LEYZA IBETH", "r": "200089546", "c": "13796763", "i": "5", "j": "1", "e": "0"}, {"n": "ALARCON CADENA ROSALIA", "r": "200088233", "c": "9955052", "i": "5", "j": "1", "e": "0"}, {"n": "ALBERTO QUISPE JOSE DAVID", "r": "200088473", "c": "12831208", "i": "5", "j": "1", "e": "1"}, {"n": "ALCON QUISPE YACSON CRISTOBAL", "r": "200088372", "c": "14157290", "i": "5", "j": "1", "e": "1"}, {"n": "ALEJO GUTIERREZ JHON AMERICO", "r": "200088664", "c": "10025627", "i": "5", "j": "0", "e": "1"}, {"n": "ALEJO LIMACHI BERTHA ARACELY", "r": "200088737", "c": "13314561", "i": "5", "j": "1", "e": "1"}, {"n": "ALVAREZ SINCHE DORIS ESTHER", "r": "200075242", "c": "12391890", "i": "5", "j": "1", "e": "1"}, {"n": "ALVAREZ QUISBERT ABEL", "r": "200088686", "c": "9257169", "i": "5", "j": "1", "e": "0"}, {"n": "ANCASI KILLA MARIA ELIZABETH", "r": "200076165", "c": "9915461", "i": "5", "j": "1", "e": "1"}, {"n": "APAZA CONDORI MARIELA BLANCA", "r": "200075473", "c": "9192785", "i": "5", "j": "1", "e": "1"}, {"n": "APAZA LLANQUE NIRZA", "r": "200088661", "c": "13626392", "i": "5", "j": "1", "e": "1"}, {"n": "APAZA QUISPE ALISON DANIELA", "r": "200064741", "c": "7003691", "i": "5", "j": "1", "e": "1"}, {"n": "APAZA TORREZ LICETH ERIKA", "r": "200076113", "c": "9162633", "i": "5", "j": "1", "e": "1"}, {"n": "APAZA CALCINA CAROLINA", "r": "200088605", "c": "9189888", "i": "5", "j": "0", "e": "0"}, {"n": "APAZA CALCINA JUAN CARLOS", "r": "15000676", "c": "9885258", "i": "0", "j": "0", "e": "0"}, {"n": "APAZA CORONEL JORGE LUIS", "r": "200088912", "c": "12860524", "i": "5", "j": "1", "e": "0"}, {"n": "APAZA HUASCO MERY YULIANA", "r": "200076049", "c": "13815204", "i": "5", "j": "1", "e": "1"}, {"n": "APAZA MAYTA YASID ABIGAIL", "r": "200076230", "c": "11089560", "i": "5", "j": "1", "e": "1"}, {"n": "APAZA QUISPE GLADYS", "r": "200076071", "c": "10033176", "i": "0", "j": "0", "e": "0"}, {"n": "APAZA YANA IVAN DEYVID", "r": "200075282", "c": "9976203", "i": "5", "j": "0", "e": "1"}, {"n": "APAZA YUJRA KENNET FREDDY", "r": "200089609", "c": "10080222", "i": "5", "j": "1", "e": "1"}, {"n": "ARAOZ COAQUIRA HASLY MELANY", "r": "200088627", "c": "13371697", "i": "5", "j": "0", "e": "1"}, {"n": "ARNAO QUISPE RODRIGO", "r": "200042675", "c": "9927606", "i": "5", "j": "1", "e": "0"}, {"n": "ARO MAMANI CELIA", "r": "200088874", "c": "9068546", "i": "5", "j": "1", "e": "1"}, {"n": "AROATA PLATA MELANI", "r": "200088362", "c": "14020835", "i": "5", "j": "1", "e": "1"}, {"n": "ARUQUIPA LIMACHI ORLANDO", "r": "200088638", "c": "9168161", "i": "5", "j": "0", "e": "0"}, {"n": "ARUQUIPA CONDORI JHOSSELYN", "r": "200088344", "c": "9169071", "i": "5", "j": "1", "e": "1"}, {"n": "AVENDAÑO PEREZ MARY HELEN", "r": "200088655", "c": "13276496", "i": "5", "j": "0", "e": "1"}, {"n": "BARRETO SANTOS ISRAEL", "r": "200088819", "c": "14677065", "i": "5", "j": "1", "e": "1"}, {"n": "BAUTISTA CONDE ANTONY SERGIO", "r": "200092252", "c": "9135268", "i": "0", "j": "0", "e": "0"}, {"n": "BAUTISTA HUANQUIRI ELIZABETH", "r": "200065378", "c": "10033994", "i": "5", "j": "1", "e": "1"}, {"n": "BLANCO CRUZ CAMILA  ARIANA", "r": "200055361", "c": "12991140", "i": "5", "j": "1", "e": "0"}, {"n": "BLANCO CRUZ JAIRO ARON", "r": "200064789", "c": "12927884", "i": "0", "j": "1", "e": "0"}, {"n": "BONIFACIO COCHI SANDY YASMIN", "r": "200076152", "c": "9193856", "i": "5", "j": "1", "e": "1"}, {"n": "CABEZAS MAMANI YOBANI", "r": "200088938", "c": "15092049", "i": "5", "j": "1", "e": "1"}, {"n": "CACHI COLQUE JHOSELIN", "r": "200075317", "c": "13025018", "i": "5", "j": "1", "e": "1"}, {"n": "CAHUANA LOPEZ CONNY ROMINA", "r": "200088666", "c": "12928230", "i": "5", "j": "0", "e": "0"}, {"n": "CALCINA CONDORI RONALD", "r": "200076136", "c": "12990205", "i": "5", "j": "1", "e": "1"}, {"n": "CALDERON CHIPANA DILAN JULIO", "r": "200088596", "c": "14484758", "i": "5", "j": "0", "e": "1"}, {"n": "CALIZAYA BARRA KEVIN JHONNATAN", "r": "200087917", "c": "13630607", "i": "5", "j": "1", "e": "1"}, {"n": "CALLA NINACONDE MASHIEL", "r": "200075365", "c": "9247123", "i": "5", "j": "1", "e": "1"}, {"n": "CALLE BENITO GABRIELA ALEJANDRA", "r": "200087915", "c": "14629596", "i": "5", "j": "1", "e": "1"}, {"n": "CALLE COARITE MARIELA", "r": "200066503", "c": "13992699", "i": "5", "j": "1", "e": "1"}, {"n": "CALLISAYA CONDORI RONALD", "r": "200088595", "c": "13317762", "i": "5", "j": "1", "e": "1"}, {"n": "CALLISAYA ACERO EDDY IVAN", "r": "200088241", "c": "14400392", "i": "5", "j": "1", "e": "1"}, {"n": "CALLISAYA VARGAS NAYDE", "r": "200088164", "c": "10071921", "i": "0", "j": "0", "e": "0"}, {"n": "CAMA CEREZO YUDITH VANESA", "r": "200076866", "c": "12957048", "i": "5", "j": "1", "e": "1"}, {"n": "CAMA MAMANI YENIFER MIRIAM", "r": "200095163", "c": "E-17698374", "i": "5", "j": "1", "e": "1"}, {"n": "CANAVIRI KALAMANI WILDER  JHOEL", "r": "200088071", "c": "13796826", "i": "5", "j": "1", "e": "1"}, {"n": "CANAZA YUJRA MELANY ARACELY", "r": "200075381", "c": "13630068", "i": "5", "j": "1", "e": "1"}, {"n": "CANAZA MAMANI ROBERT LUIGUI", "r": "200088376", "c": "9133311", "i": "5", "j": "1", "e": "1"}, {"n": "CAÑAZACA CAÑAZACA MIJAEL SALVADOR", "r": "200088847", "c": "E-17587521", "i": "5", "j": "1", "e": "1"}, {"n": "CARLO OCHOA NATALY", "r": "200076070", "c": "6765824", "i": "5", "j": "1", "e": "1"}, {"n": "CARRASCO CABALLERO MAYRA GUELY", "r": "200092367", "c": "7097600", "i": "5", "j": "0", "e": "1"}, {"n": "CASAS MOYA ANA LIZETH", "r": "200088660", "c": "12422661", "i": "5", "j": "1", "e": "1"}, {"n": "CAYLLAGUA ARENAS CIELO SILVIA", "r": "200088478", "c": "10920382", "i": "5", "j": "1", "e": "1"}, {"n": "CHACON CALLISAYA LELANY", "r": "200064695", "c": "10076723", "i": "5", "j": "1", "e": "1"}, {"n": "CHALCO QUISPE CRISTIAN FERNANDO", "r": "200077102", "c": "E-11653531", "i": "5", "j": "1", "e": "1"}, {"n": "CHALLCO QUISPE VALERIANA", "r": "12002730", "c": "9987334", "i": "0", "j": "0", "e": "0"}, {"n": "CHAMBI CHAVEZ JOEL EDSON", "r": "200075271", "c": "10070335", "i": "5", "j": "1", "e": "1"}, {"n": "CHAMPANI CONDORI JHOJAN IVER", "r": "200088677", "c": "12892563", "i": "5", "j": "0", "e": "0"}, {"n": "CHARCA VALENCIA ALISON CELENY", "r": "200088433", "c": "13732479", "i": "5", "j": "1", "e": "1"}, {"n": "CHICHINCA CONDORI CRISTIAN", "r": "200088650", "c": "12768707", "i": "5", "j": "1", "e": "0"}, {"n": "CHOQUE ARENA ESTRELLA GRECIA", "r": "200088015", "c": "9223581", "i": "5", "j": "1", "e": "1"}, {"n": "CHOQUE BARRA HERNAN", "r": "200088301", "c": "10028884", "i": "5", "j": "0", "e": "1"}, {"n": "CHOQUE CALLISAYA JHANETT WENDY", "r": "200075970", "c": "14451564", "i": "5", "j": "1", "e": "1"}, {"n": "CHOQUE CALLE VIRGINIA SHARLIN", "r": "200043245", "c": "9118020", "i": "5", "j": "0", "e": "0"}, {"n": "CHOQUE CUSIQUISPE RODRIGO", "r": "200075386", "c": "10062100", "i": "5", "j": "1", "e": "1"}, {"n": "CHOQUE CUSIQUISPE ROYER", "r": "200075387", "c": "12703266", "i": "5", "j": "1", "e": "1"}, {"n": "CHOQUE FLORES MAYRA VANESSA", "r": "200076503", "c": "7893049", "i": "5", "j": "1", "e": "0"}, {"n": "CHOQUEHUANCA LIZARAZU ROY ABEL", "r": "200076172", "c": "10080333", "i": "5", "j": "1", "e": "1"}, {"n": "CHOQUEHUANCA MAMANI SARAI", "r": "200088218", "c": "13734224", "i": "5", "j": "1", "e": "1"}, {"n": "CHOQUEHUANCA SAIRE DENILSON FACUNDO", "r": "200064924", "c": "8330874", "i": "5", "j": "1", "e": "0"}, {"n": "CHOQUETARQUI MAMANI LUIS JOSE", "r": "200088789", "c": "9131470", "i": "5", "j": "0", "e": "0"}, {"n": "CHOQUETARQUI GOMEZ DIEGO", "r": "200088740", "c": "15940426", "i": "5", "j": "1", "e": "1"}, {"n": "CHUQUIMIA APAZA ZULEMA MARIOLA", "r": "5727", "c": "6746649", "i": "5", "j": "0", "e": "0"}, {"n": "CHUQUIMIA CANAZA JOSE MIGUEL", "r": "200077642", "c": "10906894", "i": "5", "j": "1", "e": "1"}, {"n": "CHUQUIMIA LIMACHI GABRIELA ISBIETA", "r": "200092250", "c": "9101130", "i": "5", "j": "1", "e": "1"}, {"n": "CHUQUIMIA CALLISAYA DARLYN MARIANA", "r": "200077507", "c": "9168482", "i": "5", "j": "1", "e": "1"}, {"n": "CHURATA ALIAGA YESSICA", "r": "200076204", "c": "13570948", "i": "0", "j": "1", "e": "0"}, {"n": "COILA HUARICALLO DAYHAN KINVERLY", "r": "200088905", "c": "E-17511570", "i": "5", "j": "1", "e": "1"}, {"n": "COLOMA GUTIERREZ NOEMI STEFANY", "r": "200075243", "c": "10096451", "i": "5", "j": "0", "e": "0"}, {"n": "COLQUE ESPEJO JHOEL EDDY", "r": "200089155", "c": "12797877", "i": "5", "j": "1", "e": "1"}, {"n": "COLQUE RAMIREZ JUDITH ANAHI", "r": "200075259", "c": "9957157", "i": "5", "j": "1", "e": "1"}, {"n": "COLQUE CHAMBI ELMER", "r": "200064707", "c": "10075541", "i": "5", "j": "1", "e": "0"}, {"n": "COLQUE COLQUE JHOEL", "r": "200088630", "c": "13149664", "i": "5", "j": "1", "e": "0"}, {"n": "CONDE LAURA YESSICA", "r": "200075731", "c": "13961034", "i": "5", "j": "1", "e": "1"}, {"n": "CONDE MAMANI VILMA RUFINA", "r": "200088181", "c": "13872692", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI CALLE AYLIN", "r": "200065325", "c": "10032283", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI CONDORI DAYANA", "r": "200075315", "c": "13021929", "i": "5", "j": "0", "e": "1"}, {"n": "CONDORI CONDORI WILMER", "r": "200044829", "c": "10026598", "i": "5", "j": "0", "e": "1"}, {"n": "CONDORI HUAYCHO NATHALY KEILA", "r": "200075289", "c": "9929545", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI JURADO KAREN VANESSA", "r": "200088472", "c": "9100439", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI MAMANI ANA ALEJANDRA", "r": "200079437", "c": "14124436", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI MAMANI ELVIRA", "r": "200088308", "c": "9950340", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI MAMANI HENRY BRAYAN", "r": "200075283", "c": "7015967", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI RAMOS MARITZA", "r": "200077106", "c": "10022719", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI TICONA OLIVER MAURICIO", "r": "200068727", "c": "13409168", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI TORREZ EZEQUIEL", "r": "200088671", "c": "14358579", "i": "5", "j": "1", "e": "0"}, {"n": "CONDORI APAZA RODRIGO GERMAN", "r": "200087913", "c": "14155479", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI BAUTISTA ROCIO", "r": "200075346", "c": "14155327", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI CHAVEZ RUTH FIMA", "r": "200088626", "c": "13797451", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI CHOQUE CRISTIAN", "r": "200076107", "c": "12636042", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI CONDORI ROSALINDA MELIZA", "r": "200029719", "c": "10063218", "i": "0", "j": "0", "e": "0"}, {"n": "CONDORI MAMANI JOSE LUIS", "r": "200088945", "c": "6993182", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI MAYTA DANER", "r": "200075358", "c": "14185798", "i": "5", "j": "0", "e": "1"}, {"n": "CONDORI OCHOA PILAR GABRIELA", "r": "200088901", "c": "E-17589523", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI TITO ADALID STANLEY", "r": "200089492", "c": "12641366", "i": "5", "j": "0", "e": "1"}, {"n": "CONDORI YUJRA FIDELIA", "r": "200065323", "c": "9247016", "i": "5", "j": "1", "e": "1"}, {"n": "CONDORI YUJRA GLORIA", "r": "200064700", "c": "14449059", "i": "5", "j": "1", "e": "0"}, {"n": "CONTRERAS MACHACA EDITH", "r": "200075529", "c": "10098555", "i": "5", "j": "1", "e": "1"}, {"n": "COPA CHOQUE JHESSICA", "r": "200086291", "c": "13848610", "i": "5", "j": "1", "e": "1"}, {"n": "CORO CASSAS JASON ISRAEL", "r": "200088717", "c": "7013052", "i": "5", "j": "1", "e": "1"}, {"n": "CRUZ ALBIS MAYLI", "r": "200075976", "c": "13734613", "i": "5", "j": "1", "e": "1"}, {"n": "CRUZ FLORES ALEXANDER", "r": "200093651", "c": "13992385", "i": "5", "j": "1", "e": "1"}, {"n": "CRUZ QUISPE IVAN", "r": "200088978", "c": "13499839", "i": "5", "j": "1", "e": "1"}, {"n": "CUBA LLUSCO DANIEL", "r": "200089424", "c": "11097965", "i": "5", "j": "1", "e": "1"}, {"n": "CUEVAS PEREZ ARIEL", "r": "200088625", "c": "8677630", "i": "5", "j": "1", "e": "0"}, {"n": "CUTILI MAMANI EDGAR FELIPE", "r": "200075547", "c": "14068150", "i": "0", "j": "0", "e": "0"}, {"n": "DAZA POMA FLOR KAREN", "r": "200075309", "c": "10030193", "i": "5", "j": "1", "e": "1"}, {"n": "ERGUETA CANO JHAMIL", "r": "200088917", "c": "6857179", "i": "5", "j": "0", "e": "0"}, {"n": "ESCOBAR ICHUTA MIGUEL FRANCO", "r": "200088953", "c": "10069169", "i": "5", "j": "0", "e": "0"}, {"n": "ESPEJO TORREZ EDITH CYNTHIA", "r": "200010728", "c": "8337331", "i": "5", "j": "1", "e": "0"}, {"n": "ESPINOZA RIVAS MANFRED ROBERTO", "r": "200088754", "c": "9908734", "i": "5", "j": "1", "e": "1"}, {"n": "ESPINOZA ARGOLLO VANESSA", "r": "200075298", "c": "13813505", "i": "5", "j": "0", "e": "0"}, {"n": "ESPINOZA COLQUE HELEN", "r": "200076114", "c": "13873316", "i": "5", "j": "1", "e": "1"}, {"n": "FACIO JIMENEZ DEYMAR RONALD", "r": "200088072", "c": "9219798", "i": "5", "j": "1", "e": "1"}, {"n": "FERNANDEZ PACSI NEIDA", "r": "200088175", "c": "14939861", "i": "5", "j": "1", "e": "1"}, {"n": "FERNANDEZ CACHI JENNY MARLENY", "r": "200038693", "c": "9242333", "i": "5", "j": "0", "e": "1"}, {"n": "FLORES CHOQUE FABIOLA CLAUDIA", "r": "200076047", "c": "12734283", "i": "5", "j": "0", "e": "1"}, {"n": "FLORES MAMANI LIZETH", "r": "200075973", "c": "12956148", "i": "5", "j": "1", "e": "0"}, {"n": "FLORES PUCHO FABIANA PAOLA", "r": "200092167", "c": "14792977", "i": "5", "j": "1", "e": "1"}, {"n": "FLORES QUISPE LUZ HELEN", "r": "200088402", "c": "14020821", "i": "5", "j": "1", "e": "1"}, {"n": "FLORES VEGA ROLY AUSBERTO", "r": "200088105", "c": "9953238", "i": "5", "j": "1", "e": "1"}, {"n": "FLORES CHALLCO KELIN VALENTINA", "r": "200088326", "c": "9873955", "i": "5", "j": "1", "e": "1"}, {"n": "FLORES CHOQUEHUANCA WARA MAYERLIN", "r": "200089788", "c": "10922221", "i": "5", "j": "1", "e": "1"}, {"n": "FLORES CONDORI RODRIGO JAVIER", "r": "200070325", "c": "14154717", "i": "5", "j": "1", "e": "0"}, {"n": "FLORES COPA ARACELY", "r": "200088692", "c": "11070724", "i": "5", "j": "1", "e": "1"}, {"n": "FLORES QUISPE MARGOT MONICA", "r": "200092459", "c": "10905327", "i": "5", "j": "1", "e": "1"}, {"n": "FLORES QUISPE WARA  ANAHI", "r": "200088958", "c": "12637466", "i": "5", "j": "0", "e": "1"}, {"n": "GOMEZ QUEQUEJANA ESTHER", "r": "200088658", "c": "12830252", "i": "5", "j": "1", "e": "1"}, {"n": "GONZA QUISPE JULIO CESAR", "r": "10034998", "c": "4298081", "i": "0", "j": "1", "e": "0"}, {"n": "GUERRA TAQUICHIRI BRISSA NATALY", "r": "200076076", "c": "9124550", "i": "5", "j": "1", "e": "1"}, {"n": "GUTIERREZ PAREDES ESTEFANNY", "r": "200065517", "c": "10076970", "i": "5", "j": "0", "e": "1"}, {"n": "GUTIERREZ QUISPE JHENRY", "r": "200064767", "c": "9163319", "i": "5", "j": "0", "e": "1"}, {"n": "GUTIERREZ VELASQUEZ LUIS ALFREDO", "r": "200088624", "c": "12831901", "i": "5", "j": "1", "e": "1"}, {"n": "GUZMAN MAMANI LEONEL VIDAL", "r": "200088845", "c": "e-17599662", "i": "5", "j": "1", "e": "1"}, {"n": "GUZMAN QUESO XIMENA", "r": "200088745", "c": "9997566", "i": "5", "j": "1", "e": "1"}, {"n": "HIDALGO MAMANI IVAN GONZALO", "r": "200075313", "c": "14417071", "i": "5", "j": "0", "e": "1"}, {"n": "HUANACO FLORES JUAN CARLOS", "r": "200064998", "c": "8302167", "i": "0", "j": "0", "e": "0"}, {"n": "HUANCA AJNO WARA", "r": "200075237", "c": "13150899", "i": "5", "j": "1", "e": "1"}, {"n": "HUANCA HUANACO DAMARIS RAQUEL", "r": "200088747", "c": "13851187", "i": "5", "j": "1", "e": "1"}, {"n": "HUANCA QUISPE ALAN DANIEL", "r": "200088603", "c": "10071259", "i": "5", "j": "0", "e": "0"}, {"n": "HUANCA SARCO YANELI SILVANA", "r": "200088635", "c": "12365066", "i": "5", "j": "1", "e": "1"}, {"n": "HUANCA BAPTISTA ALDAIR YASMANY", "r": "200076153", "c": "10092611", "i": "5", "j": "0", "e": "0"}, {"n": "HUANCA HUANCA RUBEN", "r": "200064906", "c": "9109730", "i": "0", "j": "0", "e": "0"}, {"n": "HUARACHA CCALLO EDU JAERSINHO", "r": "200079539", "c": "E-11653122", "i": "5", "j": "1", "e": "1"}, {"n": "HUAYHUA MAMANI MIRIAM", "r": "200088067", "c": "12637406", "i": "5", "j": "1", "e": "1"}, {"n": "HUITO CRUZ BELINDA", "r": "200088325", "c": "14782591", "i": "5", "j": "1", "e": "1"}, {"n": "JULIAN PAYE PAOLA", "r": "200087715", "c": "13790877", "i": "5", "j": "1", "e": "1"}, {"n": "JULIAN CHURATA PEDRO RONALD", "r": "200019455", "c": "9931536", "i": "5", "j": "0", "e": "1"}, {"n": "LAMPA LAURA NOEMI", "r": "200088734", "c": "9916059", "i": "5", "j": "1", "e": "1"}, {"n": "LARUTA ARUQUIPA GROVER", "r": "200088767", "c": "12959031", "i": "5", "j": "1", "e": "1"}, {"n": "LECOÑA YUJRA JHON AMILKAR", "r": "200088941", "c": "14738341", "i": "5", "j": "1", "e": "1"}, {"n": "LIMACHI CHOQUE DIEGO", "r": "200088653", "c": "14483024", "i": "5", "j": "1", "e": "1"}, {"n": "LIMACHI CALLISAYA JASMIN REYNA", "r": "200075506", "c": "12926170", "i": "5", "j": "1", "e": "0"}, {"n": "LIMACHI LAURA ANABELY", "r": "200077465", "c": "15437174", "i": "5", "j": "0", "e": "0"}, {"n": "LIMACHI NINA KAROLAEN", "r": "200052640", "c": "8426924", "i": "5", "j": "1", "e": "1"}, {"n": "LIMACHI QUENALLATA DANY VEIMAR", "r": "200067926", "c": "12577097", "i": "5", "j": "1", "e": "1"}, {"n": "LIMACHI VELASCO JASMIN CRISTAL", "r": "200088117", "c": "14822405", "i": "5", "j": "0", "e": "1"}, {"n": "LINARES CORDERO ADRIANA", "r": "200087573", "c": "10096482", "i": "5", "j": "1", "e": "0"}, {"n": "LIPA MIRANDA JEHAMPIER JOHACIM", "r": "200088875", "c": "E-17592388", "i": "5", "j": "1", "e": "1"}, {"n": "LIPE CALLISAYA RUTH", "r": "200075515", "c": "9977757", "i": "5", "j": "1", "e": "0"}, {"n": "LIPE RAMOS MARIA BELEN", "r": "200064772", "c": "10070520", "i": "5", "j": "1", "e": "1"}, {"n": "LLUYTO TARQUI ELIN JESSICA", "r": "200092208", "c": "13626610", "i": "5", "j": "1", "e": "1"}, {"n": "LOZA DAZA ANGELA ARACELY", "r": "200088695", "c": "13248022", "i": "5", "j": "1", "e": "1"}, {"n": "LOZA CONDORI MELANY", "r": "200088316", "c": "15151933", "i": "5", "j": "1", "e": "1"}, {"n": "LOZA ISIDRO NAYRA CELESTE", "r": "200064694", "c": "10630117", "i": "5", "j": "1", "e": "1"}, {"n": "LUIN LUCANA VIANNY", "r": "200088783", "c": "13439785", "i": "0", "j": "0", "e": "0"}, {"n": "LUNA ESPINOZA JUAN DAVID", "r": "200092228", "c": "13249364", "i": "5", "j": "1", "e": "1"}, {"n": "LUQUE ESPINAL ANAHI", "r": "200088877", "c": "7074564", "i": "5", "j": "0", "e": "1"}, {"n": "LUQUE TANCARA ÁLVARO WILLY", "r": "200087902", "c": "8376856", "i": "5", "j": "0", "e": "1"}, {"n": "MACHACA APAZA JOSE CARLOS", "r": "200088871", "c": "E-17593888", "i": "5", "j": "1", "e": "1"}, {"n": "MÁLAGA SOSA SHAIEL LINDSAY VIANNEY", "r": "200075600", "c": "6187722", "i": "5", "j": "0", "e": "1"}, {"n": "MAMANI ALARCON CRISTHIAN ALVARO", "r": "200088393", "c": "13696698", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI APAZA ESMERALDA", "r": "200088621", "c": "12924636", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI ARANA MASSIEL AKEMI", "r": "200076126", "c": "13755160", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI CAPO ANGELES", "r": "200088343", "c": "15107236", "i": "5", "j": "1", "e": "0"}, {"n": "MAMANI HUANCA DANIEL OLIVERTH", "r": "200076033", "c": "15220463", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI MAMANI JUAN JOSE", "r": "200088646", "c": "11070192", "i": "5", "j": "1", "e": "0"}, {"n": "MAMANI MANUEL MARCO ANTONIO", "r": "200088395", "c": "13381822", "i": "5", "j": "1", "e": "0"}, {"n": "MAMANI MEDRANO KAREN", "r": "200088066", "c": "13644487", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI MENDOZA ERICK MOISES", "r": "200001269", "c": "12511223", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI RAMOS HENRY", "r": "200076064", "c": "8404415", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI TONCONI ELIAZER ALEXIS", "r": "200076108", "c": "11079166", "i": "5", "j": "0", "e": "1"}, {"n": "MAMANI APAZA JOHN STEVEN", "r": "200094079", "c": "E-11643740", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI BARRIENTOS JHOSELYN DARLA", "r": "200064651", "c": "8651511", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI CALANI LUZ DANIELA", "r": "200088725", "c": "9205047", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI CONDORI XIMENA", "r": "200075286", "c": "13212302", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI LAURA MIGUEL", "r": "200088600", "c": "16495500", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI LLIFUTA IVAN", "r": "200088080", "c": "9244859", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI MAMANI ANA LIZBETH", "r": "200053883", "c": "10078283", "i": "5", "j": "1", "e": "0"}, {"n": "MAMANI MAMANI DEYVIS JUAN", "r": "200077137", "c": "13828296", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI MAYTA RAY ALFREDO", "r": "200052696", "c": "12635845", "i": "5", "j": "0", "e": "1"}, {"n": "MAMANI QUENALLATA ADALIT", "r": "200088601", "c": "6977278", "i": "0", "j": "0", "e": "1"}, {"n": "MAMANI QUISPE KAMILA KELLY", "r": "200076117", "c": "14423791", "i": "0", "j": "1", "e": "1"}, {"n": "MAMANI SAMO XIMENA", "r": "200075272", "c": "12957488", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI TINTAYA BERNABE JUNIOR", "r": "200088208", "c": "12544258", "i": "5", "j": "1", "e": "1"}, {"n": "MAMANI YANA RACIEL ORIANA", "r": "200092253", "c": "12891524", "i": "5", "j": "1", "e": "1"}, {"n": "MAQUERA OVIEDO JONATHAN SAUL", "r": "200078522", "c": "10077872", "i": "5", "j": "0", "e": "0"}, {"n": "MAQUERA TICONA MARLENY", "r": "200088103", "c": "6802841", "i": "5", "j": "1", "e": "1"}, {"n": "MARCA ZARATE YAMILEE ROSSIO", "r": "200087757", "c": "14529841", "i": "5", "j": "1", "e": "1"}, {"n": "MARTINEZ VEGA CLAUDIA ANDREA", "r": "200092687", "c": "7333941", "i": "5", "j": "0", "e": "1"}, {"n": "MASCO ARUQUIPA MAGDIEL NELSON", "r": "200088999", "c": "12896501", "i": "0", "j": "0", "e": "1"}, {"n": "MAYTA ZAPANA YOJHAN REINER", "r": "200088248", "c": "13696615", "i": "5", "j": "1", "e": "0"}, {"n": "MAYTA MAMANI EVER", "r": "200052689", "c": "13308327", "i": "5", "j": "1", "e": "1"}, {"n": "MEJIA GOMEZ ORLANDO APOLO", "r": "200088731", "c": "7056231", "i": "5", "j": "1", "e": "1"}, {"n": "MENDOZA PERALTA YULIANA CIELO", "r": "200090123", "c": "8444918", "i": "5", "j": "1", "e": "1"}, {"n": "MOLINA FLORES MAGDALENA", "r": "200064808", "c": "6887248", "i": "0", "j": "0", "e": "0"}, {"n": "MOLLERICONA LAURA YARMILA LISSETH", "r": "200028555", "c": "6062604", "i": "5", "j": "1", "e": "1"}, {"n": "MOLLO MARTINEZ VICTORIA", "r": "8002436", "c": "2410748", "i": "5", "j": "0", "e": "0"}, {"n": "MOLLO CHAVEZ JOSUE IGNACIO", "r": "200088440", "c": "14416897", "i": "5", "j": "1", "e": "1"}, {"n": "MONTIEL CONDORI VANESSA", "r": "200087587", "c": "12865170", "i": "5", "j": "1", "e": "1"}, {"n": "MULLISACA MAMANI MARCO ANTONIO", "r": "200087659", "c": "12511359", "i": "5", "j": "1", "e": "0"}, {"n": "NATTE OYE JULIA", "r": "200057862", "c": "9177808", "i": "5", "j": "1", "e": "1"}, {"n": "NINA LECOÑA DAMARIS BELEN", "r": "200076111", "c": "14180391", "i": "0", "j": "0", "e": "0"}, {"n": "NINA APAZA MICHEL ASLIN", "r": "200054212", "c": "9911136", "i": "0", "j": "0", "e": "0"}, {"n": "NINACHOQUE QUISPE RODRIGO", "r": "200010479", "c": "11545635", "i": "0", "j": "0", "e": "0"}, {"n": "NINAJA LUQUE PAMELA", "r": "200076467", "c": "10087657", "i": "5", "j": "1", "e": "1"}, {"n": "NOGUERA MACHACA KEVIN  SAUL", "r": "200088852", "c": "14124153", "i": "5", "j": "1", "e": "1"}, {"n": "OJEDA MAMANI DAYANA JHESICA", "r": "200065316", "c": "12571680", "i": "0", "j": "0", "e": "0"}, {"n": "OSKO MAMANI NAYLA GABRIELA", "r": "200075345", "c": "9946702", "i": "5", "j": "1", "e": "1"}, {"n": "PACHECO CALLE NILDA ROXANA", "r": "200065302", "c": "9968530", "i": "5", "j": "1", "e": "1"}, {"n": "PACO MAMANI ALEX JONATAN", "r": "200075537", "c": "11060458", "i": "5", "j": "1", "e": "0"}, {"n": "PACO AVENDAÑO JOSE ALEJANDRO", "r": "200089643", "c": "9918129", "i": "5", "j": "0", "e": "1"}, {"n": "PACO TARQUI SILVIA", "r": "200075281", "c": "13212587", "i": "5", "j": "1", "e": "1"}, {"n": "PAILLO QUISPE JOSEPH ARIEL", "r": "200087944", "c": "12424668", "i": "5", "j": "0", "e": "1"}, {"n": "PAJSI CALLISAYA YESELY", "r": "200088763", "c": "9960079", "i": "5", "j": "1", "e": "1"}, {"n": "PALOMINO ALVAREZ KEVIN ANDRE", "r": "200076624", "c": "10928758", "i": "5", "j": "1", "e": "1"}, {"n": "PAREDES COILLO ELMER", "r": "200092689", "c": "13603992", "i": "5", "j": "1", "e": "1"}, {"n": "PARRAGA LOPEZ GABRIELA", "r": "200064775", "c": "8435938", "i": "5", "j": "1", "e": "0"}, {"n": "PATTY CALLISAYA JHEANETH MARIBEL", "r": "200087571", "c": "10066604", "i": "5", "j": "1", "e": "0"}, {"n": "PATZI GUARACHI ALIZON CADIA", "r": "200088631", "c": "14738917", "i": "5", "j": "1", "e": "1"}, {"n": "PATZI LINO NICOL VANIA", "r": "200076074", "c": "9223012", "i": "5", "j": "1", "e": "1"}, {"n": "PAYLLO CALLE STEVEN MISAEL", "r": "200064781", "c": "13147684", "i": "5", "j": "1", "e": "1"}, {"n": "PERALES MOLLERICONA MARISOL", "r": "200075333", "c": "16288389", "i": "5", "j": "1", "e": "1"}, {"n": "POLO MARUPA ISRAEL OSVALDO", "r": "200076031", "c": "9920128", "i": "5", "j": "1", "e": "1"}, {"n": "POMA MAMANI LUIS", "r": "200000462", "c": "10934586", "i": "5", "j": "1", "e": "1"}, {"n": "POMA RODRIGUEZ JHON DANIEL", "r": "200088823", "c": "12701318", "i": "5", "j": "1", "e": "0"}, {"n": "QUENTA SUNTURA JUAN JOSE", "r": "200088730", "c": "11083127", "i": "5", "j": "1", "e": "1"}, {"n": "QUINO MAIDANA ANGELES ROXANA", "r": "200089001", "c": "9938191", "i": "5", "j": "1", "e": "0"}, {"n": "QUIÑONES COA ALBA LIGIA", "r": "200087918", "c": "10099078", "i": "5", "j": "1", "e": "1"}, {"n": "QUIRHUA QUISBERT MARILUZ", "r": "200088657", "c": "13084875", "i": "5", "j": "1", "e": "1"}, {"n": "QUISBERT ARCE ODALIS BELEN", "r": "200065297", "c": "12542612", "i": "5", "j": "0", "e": "0"}, {"n": "QUISPE AJATA GISELA", "r": "200088682", "c": "10086435", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE ALANOCA ALAN MAYCOL", "r": "200088304", "c": "13435607", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE COLQUEHUANCA MARCIA", "r": "200051993", "c": "12988532", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE CONDORI DIRZA", "r": "200076301", "c": "9996794", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE CORNEJO GUADALUPE NIROSLAVA", "r": "200076179", "c": "14555597", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE FLORES JUDITH FRANCINIA", "r": "200088762", "c": "10091424", "i": "5", "j": "0", "e": "1"}, {"n": "QUISPE MACHACA VICTOR ALVARO", "r": "200088081", "c": "11090507", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE MAMANI JESSICA NATALY", "r": "200088374", "c": "10072234", "i": "5", "j": "1", "e": "0"}, {"n": "QUISPE MORAN MASHIEL", "r": "200076103", "c": "11060536", "i": "5", "j": "0", "e": "0"}, {"n": "QUISPE QUISPE RUBEN", "r": "200088608", "c": "13631566", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE VARGAS WILDER", "r": "200088768", "c": "13797101", "i": "5", "j": "0", "e": "0"}, {"n": "QUISPE ALANOCA BARBARA JASIEL", "r": "200065584", "c": "12638371", "i": "5", "j": "1", "e": "0"}, {"n": "QUISPE CALLISAYA SILVIA", "r": "200076051", "c": "9102116", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE CONDORI MARLENE", "r": "200088735", "c": "12539952", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE ILLANES OLIVER RIMER", "r": "200088811", "c": "14042125", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE LIMACHI JUAN RODRIGO", "r": "200065593", "c": "13741003", "i": "5", "j": "1", "e": "0"}, {"n": "QUISPE MAMANI CRISTHIAN", "r": "200087661", "c": "10033682", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE QUISPE OMAR ESTEBAN", "r": "200093836", "c": "E-17643216", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE TOLA JUDITH", "r": "200040729", "c": "13605721", "i": "0", "j": "0", "e": "0"}, {"n": "QUISPE VARGAS THAIS", "r": "200088078", "c": "9218629", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE YUJRA JHONZMAR", "r": "200076157", "c": "9886940", "i": "5", "j": "1", "e": "1"}, {"n": "QUISPE YUJRA YOHEL", "r": "200087590", "c": "9998175", "i": "5", "j": "1", "e": "1"}, {"n": "RAMOS MAMANI NATHALY DAYANA", "r": "200088109", "c": "11079703", "i": "5", "j": "1", "e": "1"}, {"n": "RODRIGUEZ CHUQUIMIA WENDY MARCELA", "r": "200064886", "c": "9154635", "i": "5", "j": "1", "e": "1"}, {"n": "RODRIGUEZ FLORES JHEFERSON PIERO", "r": "200086771", "c": "10032286", "i": "5", "j": "1", "e": "1"}, {"n": "RODRIGUEZ ALANES JOSTEIN WILLIAM", "r": "200077007", "c": "12988655", "i": "5", "j": "1", "e": "1"}, {"n": "ROMERO GUTIERREZ CENIA", "r": "200076226", "c": "11097349", "i": "5", "j": "1", "e": "1"}, {"n": "ROMERO CANAZA CRISTIAN", "r": "200088640", "c": "12894481", "i": "0", "j": "1", "e": "1"}, {"n": "SAAVEDRA LLANQUI NOEMI RAQUEL", "r": "200052725", "c": "11088229", "i": "5", "j": "0", "e": "1"}, {"n": "SALGADO CACHI SARA ELIZABETH", "r": "200088623", "c": "13493961", "i": "5", "j": "1", "e": "1"}, {"n": "SANGA ALANOCA ALVARO", "r": "200077996", "c": "9062484", "i": "5", "j": "1", "e": "1"}, {"n": "SEA ALVARADO NEYLA ABIGAIL", "r": "200088619", "c": "13083525", "i": "0", "j": "1", "e": "1"}, {"n": "SILVA PARI ROSYMAR", "r": "200076002", "c": "15065381", "i": "5", "j": "1", "e": "1"}, {"n": "SIRPA MENDOZA CARLOS FERNANDO", "r": "200088691", "c": "14617473", "i": "5", "j": "1", "e": "0"}, {"n": "SORIA CHOQUE MICHEL ANGEL", "r": "200064664", "c": "9981476", "i": "5", "j": "0", "e": "0"}, {"n": "SUAREZ ACUÑA MIGUEL ANGEL", "r": "200088057", "c": "13342635", "i": "5", "j": "1", "e": "1"}, {"n": "SURCO GUACHALLA ROSMERY", "r": "10035042", "c": "6898255", "i": "5", "j": "0", "e": "0"}, {"n": "SURCO VELA MELANY NORKA", "r": "200075322", "c": "9086280", "i": "5", "j": "1", "e": "1"}, {"n": "SURCO HUALLPA DANIELA ANAHI", "r": "200076088", "c": "8218004", "i": "5", "j": "0", "e": "1"}, {"n": "SUXO MAYTA JHOEL JHAMIL", "r": "200075947", "c": "11060591", "i": "5", "j": "1", "e": "1"}, {"n": "TANCARA CHIPANA KAREN MICHELLE", "r": "200089211", "c": "10098486", "i": "5", "j": "0", "e": "1"}, {"n": "TAPIA CONDE LUIS ALBERTO", "r": "200037900", "c": "9972931", "i": "5", "j": "1", "e": "1"}, {"n": "TARQUI MAMANI YOLA TANIA", "r": "200076231", "c": "12450479", "i": "5", "j": "1", "e": "1"}, {"n": "TARQUI ROJAS LIZBETH", "r": "200065509", "c": "12575014", "i": "5", "j": "1", "e": "1"}, {"n": "TARQUINO PACO LIMBERT RICARDO", "r": "200088817", "c": "12734170", "i": "5", "j": "1", "e": "1"}, {"n": "TICONA ARUQUIPA CARLA BETZABE", "r": "200088866", "c": "6977360", "i": "5", "j": "1", "e": "1"}, {"n": "TICONA CONDORI RENE LUCIANO", "r": "200010022", "c": "9873420", "i": "5", "j": "0", "e": "0"}, {"n": "TINTA MAMANI DAVID", "r": "200088930", "c": "9169072", "i": "5", "j": "1", "e": "1"}, {"n": "TINTAYA MOLLEHUANCA AYDE", "r": "200088617", "c": "13116493", "i": "5", "j": "1", "e": "1"}, {"n": "TITO PACO ADRIAN", "r": "200064979", "c": "10099135", "i": "5", "j": "0", "e": "1"}, {"n": "TOLA FERNANDEZ ALEXANDRA PATRICIA", "r": "200087758", "c": "11140618", "i": "5", "j": "0", "e": "0"}, {"n": "TORREZ PACO ALISON", "r": "200075323", "c": "8358462", "i": "0", "j": "0", "e": "0"}, {"n": "TROCHE MALDONADO BRANDON ADRIAN", "r": "200088358", "c": "13753055", "i": "5", "j": "1", "e": "1"}, {"n": "TURPO PINTO CHRISTIAN", "r": "200077101", "c": "E-17355621", "i": "5", "j": "1", "e": "1"}, {"n": "UGARTE ARUQUIPA BEYMAR SIMON", "r": "200072181", "c": "15275199", "i": "5", "j": "1", "e": "0"}, {"n": "ULURI MAMANI ROSS MARY", "r": "200079518", "c": "11542503", "i": "5", "j": "1", "e": "0"}, {"n": "ULURI MAMANI JUAN GABRIEL", "r": "200076441", "c": "11542505", "i": "5", "j": "1", "e": "1"}, {"n": "URURI SANCHEZ WARA BELEN", "r": "200088001", "c": "11071358", "i": "5", "j": "1", "e": "1"}, {"n": "USNAYO CAYO NIURKA KAREN", "r": "200040776", "c": "9099900", "i": "5", "j": "0", "e": "0"}, {"n": "UTURUNCO PERALTA DEYSI  WARA", "r": "200088815", "c": "13797046", "i": "5", "j": "1", "e": "1"}, {"n": "VALENCIA CONDORI JHESSYKA HANA", "r": "200088846", "c": "9896192", "i": "5", "j": "1", "e": "1"}, {"n": "VALERO CALLE LIMBER ROLY", "r": "200088615", "c": "9889156", "i": "5", "j": "0", "e": "1"}, {"n": "VARGAS CARRILLO JORGE LUIS", "r": "200076676", "c": "9070281", "i": "0", "j": "0", "e": "0"}, {"n": "VARGAS MAMANI VANESSA", "r": "200088732", "c": "7037743", "i": "5", "j": "0", "e": "0"}, {"n": "VELASCO CHALLCO CATHERYN MISHEL", "r": "200076028", "c": "13438986", "i": "5", "j": "1", "e": "1"}, {"n": "VILLASANTI YANARICO CARLA YESICA", "r": "200075228", "c": "14199793", "i": "5", "j": "1", "e": "1"}, {"n": "VILLAZANTE SALGUERO NAYELI BELEN", "r": "200088139", "c": "8314940", "i": "5", "j": "1", "e": "1"}, {"n": "VILLCA CRUZ JHOSELIN CAROLINA", "r": "200064941", "c": "13741031", "i": "5", "j": "1", "e": "1"}, {"n": "YANA PACHAJAYA ARIEL", "r": "200087778", "c": "10074998", "i": "5", "j": "1", "e": "0"}, {"n": "YANA AVILE DAFNE AYELEN", "r": "200087893", "c": "13790868", "i": "5", "j": "0", "e": "1"}, {"n": "YAPO ARIAS JOEL DAVID", "r": "200088766", "c": "15180533", "i": "5", "j": "0", "e": "1"}, {"n": "YUJRA CHIPANA RUBEN", "r": "200088702", "c": "13847423", "i": "0", "j": "0", "e": "1"}, {"n": "YUJRA MAMANI LIZETH DANIELA", "r": "200076166", "c": "9870718", "i": "5", "j": "1", "e": "1"}, {"n": "YUJRA CHIPANA DAMARIS KEYLA", "r": "200088102", "c": "13212788", "i": "5", "j": "0", "e": "1"}, {"n": "YUJRA HUANCA ALEJANDRA", "r": "200086854", "c": "11074811", "i": "5", "j": "1", "e": "1"}, {"n": "YUJRA ULO CINTHIA ROCIO", "r": "200076185", "c": "12605991", "i": "5", "j": "1", "e": "0"}, {"n": "ZAPANA QUISPE JOEL EZEQUIEL", "r": "200088668", "c": "13552712", "i": "5", "j": "1", "e": "1"}, {"n": "ZEBALLOS ALANOCA SHIRLEY GABY", "r": "200077054", "c": "10020608", "i": "5", "j": "1", "e": "1"}];
-
-    function normalizarTexto(valor) {
-      return String(valor || "")
-        .trim()
-        .toUpperCase()
-        .replace(/\s+/g, "");
-    }
-
-    function normalizarCI(valor) {
-      return normalizarTexto(valor).replace(/-/g, "");
-    }
-
-    const form = document.getElementById("consultaForm");
-    const inputMatricula = document.getElementById("matricula");
-    const inputCI = document.getElementById("ci");
-    const resultadoBox = document.getElementById("resultado");
-    const btnLimpiar = document.getElementById("btnLimpiar");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const ruIngresado = normalizarTexto(inputMatricula.value);
-      const ciIngresado = normalizarCI(inputCI.value);
-
-      if (!ruIngresado || !ciIngresado) {
-        mostrarError("Por favor, completa ambos campos: Matrícula (R.U.) y Cédula de Identidad (C.I.).");
-        return;
-      }
-
-      const estudiante = ESTUDIANTES.find(function (est) {
-        return normalizarTexto(est.r) === ruIngresado && normalizarCI(est.c) === ciIngresado;
-      });
-
-      if (estudiante) {
-        mostrarResultado(estudiante);
-      } else {
-        mostrarError("No se encontró ningún registro que coincida con la Matrícula y el C.I. ingresados. Verifica tus datos e inténtalo nuevamente.");
-      }
-    });
-
-    btnLimpiar.addEventListener("click", function () {
-      form.reset();
-      resultadoBox.style.display = "none";
-      resultadoBox.innerHTML = "";
-      inputMatricula.focus();
-    });
-
-    function mostrarResultado(est) {
-      resultadoBox.className = "result-box result-success";
-      resultadoBox.innerHTML = `
-        <div class="student-label">Estudiante Verificado</div>
-        <div class="student-name">${escapeHTML(est.n)}</div>
-        <div class="meta-row">
-          <span><strong>Matrícula:</strong> ${escapeHTML(est.r)}</span>
-          <span><strong>C.I.:</strong> ${escapeHTML(est.c)}</span>
+    <div id="resultSection" class="result-section">
+        <div class="student-card">
+            <div class="student-name" id="resNombre"></div>
+            <div class="student-meta">
+                <span><strong>R.U.:</strong> <span id="resRu"></span></span>
+                <span><strong>C.I.:</strong> <span id="resCi"></span></span>
+            </div>
         </div>
-        <div class="scores-list">
-          <div class="score-item">
-            <div class="score-title">Investigación</div>
-            <div class="score-value">${escapeHTML(est.i)}</div>
-          </div>
-          <div class="score-item">
-            <div class="score-title">Seminario Departamental de Fisiopatología Gastro-Hepato-Renal</div>
-            <div class="score-value">${escapeHTML(est.j)}</div>
-          </div>
-          <div class="score-item">
-            <div class="score-title">Entrada Universitaria</div>
-            <div class="score-value">${escapeHTML(est.e)}</div>
-          </div>
-        </div>
-      `;
-      resultadoBox.style.display = "block";
+
+        <table class="grades-table">
+            <thead>
+                <tr>
+                    <th>Actividad Académica</th>
+                    <th>Nota</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="activity-title">INVESTIGACIÓN</td>
+                    <td class="score-cell"><span id="notaInv" class="badge"></span></td>
+                </tr>
+                <tr>
+                    <td class="activity-title">SEMINARIO DEPARTAMENTAL DE FISIOPATOLOGÍA GASTRO-HEPATO-RENAL</td>
+                    <td class="score-cell"><span id="notaJornadas" class="badge"></span></td>
+                </tr>
+                <tr>
+                    <td class="activity-title">ENTRADA UNIVERSITARIA</td>
+                    <td class="score-cell"><span id="notaEntrada" class="badge"></span></td>
+                </tr>
+                <tr>
+                    <td class="activity-title">1RA JORNADA INTERNACIONAL DE INVESTIGACIÓN CIENTÍFICA "LA SALUD CON PENSAMIENTO CRÍTICO BASADO EN EVIDENCIAS"</td>
+                    <td class="score-cell"><span id="notaAsomed1" class="badge"></span></td>
+                </tr>
+                <tr>
+                    <td class="activity-title">SIMPOSIO DEPARTAMENTAL DE ENFERMEDADES PREVALENTES DE LA MUJER</td>
+                    <td class="score-cell"><span id="notaAsomed2" class="badge"></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="footer">
+    Ingrese exactamente su Registro Universitario y número de Carnet de Identidad sin extensión departamental.
+</div>
+
+<script>
+    const ESTUDIANTES = [{"ru": "200075472", "ci": "13828562", "nombre": "FLORES AMILCAR JHONATAN", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200064965", "ci": "9027422", "nombre": "ABENDAÑO CALLISAYA ERIKA BRISA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200089610", "ci": "14479852", "nombre": "Achu Quispe Jose Armando", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200079567", "ci": "E-17389815", "nombre": "AGUILAR ESTAÑA YELKA ESMERALDA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200077333", "ci": "10084711", "nombre": "AJPE VASQUEZ WILLIAM SIMON", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200052685", "ci": "10913541", "nombre": "ALA PAHE KAREN EVELYN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088634", "ci": "13969870", "nombre": "ALANOCA CHOQUETARQUI ARIADNE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088277", "ci": "9161248", "nombre": "ALANOCA HUALLPARA RODRIGO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075510", "ci": "10093553", "nombre": "ALANOCA CALLA MARLENE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075319", "ci": "13676358", "nombre": "ALANOCA COCHE TATIANA AOREA", "inv": "0", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200077047", "ci": "14021507", "nombre": "ALANOCA QUISPE JHONATAN ISRAEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200089546", "ci": "13796763", "nombre": "ALANOCA QUISPE LEYZA IBETH", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200088233", "ci": "9955052", "nombre": "ALARCON CADENA ROSALIA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200088473", "ci": "12831208", "nombre": "ALBERTO QUISPE JOSE DAVID", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088372", "ci": "14157290", "nombre": "ALCON QUISPE YACSON CRISTOBAL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088664", "ci": "10025627", "nombre": "Alejo Gutierrez Jhon Americo", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088737", "ci": "13314561", "nombre": "ALEJO LIMACHI BERTHA ARACELY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075242", "ci": "12391890", "nombre": "Alvarez Sinche Doris Esther", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088686", "ci": "9257169", "nombre": "ALVAREZ QUISBERT ABEL", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200076165", "ci": "9915461", "nombre": "Ancasi Killa Maria Elizabeth", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075473", "ci": "9192785", "nombre": "APAZA CONDORI MARIELA BLANCA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "0"}, {"ru": "200088661", "ci": "13626392", "nombre": "APAZA LLANQUE NIRZA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064741", "ci": "7003691", "nombre": "APAZA QUISPE ALISON DANIELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076113", "ci": "9162633", "nombre": "APAZA TORREZ LICETH ERIKA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088605", "ci": "9189888", "nombre": "APAZA CALCINA CAROLINA", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "15000676", "ci": "9885258", "nombre": "APAZA CALCINA JUAN CARLOS", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088912", "ci": "12860524", "nombre": "apaza coronel jorge luis", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200076049", "ci": "13815204", "nombre": "APAZA HUASCO MERY YULIANA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076230", "ci": "11089560", "nombre": "APAZA MAYTA YASID ABIGAIL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076071", "ci": "10033176", "nombre": "APAZA QUISPE GLADYS", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200075282", "ci": "9976203", "nombre": "APAZA YANA IVAN DEYVID", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200089609", "ci": "10080222", "nombre": "Apaza Yujra Kennet Freddy", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088627", "ci": "13371697", "nombre": "ARAOZ COAQUIRA HASLY MELANY", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200042675", "ci": "9927606", "nombre": "ARNAO QUISPE RODRIGO", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088874", "ci": "9068546", "nombre": "ARO MAMANI CELIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088362", "ci": "14020835", "nombre": "AROATA PLATA MELANI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088638", "ci": "9168161", "nombre": "Aruquipa Limachi Orlando", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088344", "ci": "9169071", "nombre": "ARUQUIPA CONDORI JHOSSELYN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088655", "ci": "13276496", "nombre": "AVENDAÑO PEREZ MARY HELEN", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088819", "ci": "14677065", "nombre": "BARRETO SANTOS ISRAEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200092252", "ci": "9135268", "nombre": "BAUTISTA CONDE ANTONY SERGIO", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200065378", "ci": "10033994", "nombre": "BAUTISTA HUANQUIRI ELIZABETH", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200055361", "ci": "12991140", "nombre": "BLANCO CRUZ CAMILA  ARIANA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200064789", "ci": "12927884", "nombre": "BLANCO CRUZ JAIRO ARON", "inv": "0", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200076152", "ci": "9193856", "nombre": "bonifacio cochi sandy yasmin", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088938", "ci": "15092049", "nombre": "CABEZAS MAMANI YOBANI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075317", "ci": "13025018", "nombre": "CACHI COLQUE JHOSELIN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088666", "ci": "12928230", "nombre": "CAHUANA LOPEZ CONNY ROMINA", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076136", "ci": "12990205", "nombre": "CALCINA CONDORI RONALD", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088596", "ci": "14484758", "nombre": "CALDERON CHIPANA DILAN JULIO", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "0"}, {"ru": "200087917", "ci": "13630607", "nombre": "CALIZAYA BARRA KEVIN JHONNATAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075365", "ci": "9247123", "nombre": "Calla Ninaconde Mashiel", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200087915", "ci": "14629596", "nombre": "CALLE BENITO GABRIELA ALEJANDRA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200066503", "ci": "13992699", "nombre": "CALLE COARITE MARIELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088595", "ci": "13317762", "nombre": "Callisaya Condori Ronald", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088241", "ci": "14400392", "nombre": "CALLISAYA ACERO EDDY IVAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088164", "ci": "10071921", "nombre": "CALLISAYA VARGAS NAYDE", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076866", "ci": "12957048", "nombre": "CAMA CEREZO YUDITH VANESA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200095163", "ci": "E-17698374", "nombre": "CAMA MAMANI YENIFER MIRIAM", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088071", "ci": "13796826", "nombre": "CANAVIRI KALAMANI WILDER  JHOEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075381", "ci": "13630068", "nombre": "canaza yujra melany aracely", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088376", "ci": "9133311", "nombre": "CANAZA MAMANI ROBERT LUIGUI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088847", "ci": "E-17587521", "nombre": "CAÑAZACA CAÑAZACA MIJAEL SALVADOR", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200076070", "ci": "6765824", "nombre": "CARLO OCHOA NATALY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200092367", "ci": "7097600", "nombre": "CARRASCO CABALLERO MAYRA GUELY", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088660", "ci": "12422661", "nombre": "CASAS MOYA ANA LIZETH", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088478", "ci": "10920382", "nombre": "CAYLLAGUA ARENAS CIELO SILVIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064695", "ci": "10076723", "nombre": "CHACON CALLISAYA LELANY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200077102", "ci": "E-11653531", "nombre": "CHALCO QUISPE CRISTIAN FERNANDO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "12002730", "ci": "9987334", "nombre": "CHALLCO QUISPE VALERIANA", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200075271", "ci": "10070335", "nombre": "CHAMBI CHAVEZ JOEL EDSON", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088677", "ci": "12892563", "nombre": "CHAMPANI CONDORI JHOJAN IVER", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088433", "ci": "13732479", "nombre": "CHARCA VALENCIA ALISON CELENY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088650", "ci": "12768707", "nombre": "CHICHINCA CONDORI CRISTIAN", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088015", "ci": "9223581", "nombre": "CHOQUE ARENA ESTRELLA GRECIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088301", "ci": "10028884", "nombre": "choque barra hernan", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075970", "ci": "14451564", "nombre": "CHOQUE CALLISAYA JHANETT WENDY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200043245", "ci": "9118020", "nombre": "CHOQUE CALLE VIRGINIA SHARLIN", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200075386", "ci": "10062100", "nombre": "CHOQUE CUSIQUISPE RODRIGO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075387", "ci": "12703266", "nombre": "CHOQUE CUSIQUISPE ROYER", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076503", "ci": "7893049", "nombre": "CHOQUE FLORES MAYRA VANESSA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076172", "ci": "10080333", "nombre": "CHOQUEHUANCA LIZARAZU ROY ABEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088218", "ci": "13734224", "nombre": "CHOQUEHUANCA MAMANI SARAI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064924", "ci": "8330874", "nombre": "CHOQUEHUANCA SAIRE DENILSON FACUNDO", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088789", "ci": "9131470", "nombre": "CHOQUETARQUI MAMANI LUIS JOSE", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088740", "ci": "15940426", "nombre": "CHOQUETARQUI GOMEZ DIEGO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "5727", "ci": "6746649", "nombre": "CHUQUIMIA APAZA ZULEMA MARIOLA", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200077642", "ci": "10906894", "nombre": "chuquimia CANAZA jose miguel", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200092250", "ci": "9101130", "nombre": "Chuquimia Limachi Gabriela Isbieta", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200077507", "ci": "9168482", "nombre": "CHUQUIMIA CALLISAYA DARLYN MARIANA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076204", "ci": "13570948", "nombre": "CHURATA ALIAGA YESSICA", "inv": "0", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200088905", "ci": "E-17511570", "nombre": "COILA HUARICALLO DAYHAN KINVERLY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075243", "ci": "10096451", "nombre": "COLOMA GUTIERREZ NOEMI STEFANY", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200089155", "ci": "12797877", "nombre": "Colque Espejo Jhoel Eddy", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200075259", "ci": "9957157", "nombre": "COLQUE RAMIREZ JUDITH ANAHI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064707", "ci": "10075541", "nombre": "COLQUE CHAMBI ELMER", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200088630", "ci": "13149664", "nombre": "Colque Colque Jhoel", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200075731", "ci": "13961034", "nombre": "CONDE LAURA YESSICA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088181", "ci": "13872692", "nombre": "CONDE MAMANI VILMA RUFINA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200065325", "ci": "10032283", "nombre": "CONDORI CALLE AYLIN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075315", "ci": "13021929", "nombre": "CONDORI CONDORI DAYANA", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200044829", "ci": "10026598", "nombre": "CONDORI CONDORI WILMER", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200075289", "ci": "9929545", "nombre": "CONDORI HUAYCHO NATHALY KEILA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088472", "ci": "9100439", "nombre": "Condori Jurado Karen Vanessa", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200079437", "ci": "14124436", "nombre": "CONDORI MAMANI ANA ALEJANDRA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088308", "ci": "9950340", "nombre": "condori mamani elvira", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075283", "ci": "7015967", "nombre": "CONDORI MAMANI HENRY BRAYAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200077106", "ci": "10022719", "nombre": "CONDORI RAMOS MARITZA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200068727", "ci": "13409168", "nombre": "CONDORI TICONA OLIVER MAURICIO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088671", "ci": "14358579", "nombre": "CONDORI TORREZ EZEQUIEL", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "0"}, {"ru": "200087913", "ci": "14155479", "nombre": "CONDORI APAZA RODRIGO GERMAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075346", "ci": "14155327", "nombre": "CONDORI BAUTISTA ROCIO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088626", "ci": "13797451", "nombre": "CONDORI CHAVEZ RUTH FIMA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076107", "ci": "12636042", "nombre": "CONDORI CHOQUE CRISTIAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200029719", "ci": "10063218", "nombre": "CONDORI CONDORI ROSALINDA MELIZA", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088945", "ci": "6993182", "nombre": "CONDORI MAMANI JOSE LUIS", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075358", "ci": "14185798", "nombre": "CONDORI MAYTA DANER", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088901", "ci": "E-17589523", "nombre": "CONDORI OCHOA PILAR GABRIELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200089492", "ci": "12641366", "nombre": "Condori Tito Adalid Stanley", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200065323", "ci": "9247016", "nombre": "CONDORI YUJRA FIDELIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064700", "ci": "14449059", "nombre": "CONDORI YUJRA GLORIA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200075529", "ci": "10098555", "nombre": "CONTRERAS MACHACA EDITH", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200086291", "ci": "13848610", "nombre": "COPA CHOQUE JHESSICA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088717", "ci": "7013052", "nombre": "CORO CASSAS JASON ISRAEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075976", "ci": "13734613", "nombre": "CRUZ ALBIS MAYLI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200093651", "ci": "13992385", "nombre": "CRUZ FLORES ALEXANDER", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088978", "ci": "13499839", "nombre": "CRUZ QUISPE IVAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200089424", "ci": "11097965", "nombre": "CUBA LLUSCO DANIEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088625", "ci": "8677630", "nombre": "CUEVAS PEREZ ARIEL", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200075547", "ci": "14068150", "nombre": "Cutili Mamani Edgar Felipe", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200075309", "ci": "10030193", "nombre": "Daza Poma Flor karen", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088917", "ci": "6857179", "nombre": "Ergueta Cano Jhamil", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200088953", "ci": "10069169", "nombre": "Escobar Ichuta Miguel Franco", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200010728", "ci": "8337331", "nombre": "ESPEJO TORREZ EDITH CYNTHIA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088754", "ci": "9908734", "nombre": "Espinoza Rivas Manfred Roberto", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075298", "ci": "13813505", "nombre": "Espinoza Argollo Vanessa", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076114", "ci": "13873316", "nombre": "ESPINOZA COLQUE HELEN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088072", "ci": "9219798", "nombre": "Facio Jimenez Deymar Ronald", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088175", "ci": "14939861", "nombre": "FERNANDEZ PACSI NEIDA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200038693", "ci": "9242333", "nombre": "FERNANDEZ CACHI JENNY MARLENY", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076047", "ci": "12734283", "nombre": "FLORES CHOQUE FABIOLA CLAUDIA", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075973", "ci": "12956148", "nombre": "FLORES MAMANI LIZETH", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200092167", "ci": "14792977", "nombre": "FLORES PUCHO FABIANA PAOLA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088402", "ci": "14020821", "nombre": "FLORES QUISPE LUZ HELEN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088105", "ci": "9953238", "nombre": "FLORES VEGA ROLY AUSBERTO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088326", "ci": "9873955", "nombre": "Flores Challco Kelin Valentina", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200089788", "ci": "10922221", "nombre": "FLORES CHOQUEHUANCA WARA MAYERLIN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200070325", "ci": "14154717", "nombre": "FLORES CONDORI RODRIGO JAVIER", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088692", "ci": "11070724", "nombre": "FLORES COPA ARACELY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200092459", "ci": "10905327", "nombre": "FLORES QUISPE MARGOT MONICA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088958", "ci": "12637466", "nombre": "FLORES QUISPE WARA  ANAHI", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088658", "ci": "12830252", "nombre": "GOMEZ QUEQUEJANA ESTHER", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "10034998", "ci": "4298081", "nombre": "GONZA QUISPE JULIO CESAR", "inv": "0", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200076076", "ci": "9124550", "nombre": "GUERRA TAQUICHIRI BRISSA NATALY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200065517", "ci": "10076970", "nombre": "GUTIERREZ PAREDES ESTEFANNY", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064767", "ci": "9163319", "nombre": "GUTIERREZ QUISPE JHENRY", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088624", "ci": "12831901", "nombre": "Gutierrez Velasquez Luis Alfredo", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088845", "ci": "e-17599662", "nombre": "GUZMAN MAMANI LEONEL VIDAL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088745", "ci": "9997566", "nombre": "GUZMAN QUESO XIMENA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075313", "ci": "14417071", "nombre": "Hidalgo Mamani Ivan Gonzalo", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064998", "ci": "8302167", "nombre": "HUANACO FLORES JUAN CARLOS", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200075237", "ci": "13150899", "nombre": "HUANCA AJNO WARA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088747", "ci": "13851187", "nombre": "Huanca Huanaco Damaris Raquel", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088603", "ci": "10071259", "nombre": "Huanca Quispe Alan Daniel", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088635", "ci": "12365066", "nombre": "HUANCA SARCO YANELI SILVANA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076153", "ci": "10092611", "nombre": "HUANCA BAPTISTA ALDAIR YASMANY", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200064906", "ci": "9109730", "nombre": "HUANCA HUANCA RUBEN", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200079539", "ci": "E-11653122", "nombre": "HUARACHA CCALLO EDU JAERSINHO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088067", "ci": "12637406", "nombre": "HUAYHUA MAMANI MIRIAM", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088325", "ci": "14782591", "nombre": "HUITO CRUZ BELINDA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200087715", "ci": "13790877", "nombre": "JULIAN PAYE PAOLA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200019455", "ci": "9931536", "nombre": "JULIAN CHURATA PEDRO RONALD", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "0"}, {"ru": "200088734", "ci": "9916059", "nombre": "LAMPA LAURA NOEMI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088767", "ci": "12959031", "nombre": "Laruta Aruquipa Grover", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088941", "ci": "14738341", "nombre": "Lecoña Yujra Jhon Amilkar", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088653", "ci": "14483024", "nombre": "LIMACHI CHOQUE DIEGO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075506", "ci": "12926170", "nombre": "LIMACHI CALLISAYA JASMIN REYNA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200077465", "ci": "15437174", "nombre": "LIMACHI LAURA ANABELY", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200052640", "ci": "8426924", "nombre": "LIMACHI NINA KAROLAEN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200067926", "ci": "12577097", "nombre": "LIMACHI QUENALLATA DANY VEIMAR", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088117", "ci": "14822405", "nombre": "LIMACHI VELASCO JASMIN CRISTAL", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200087573", "ci": "10096482", "nombre": "LINARES CORDERO ADRIANA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088875", "ci": "E-17592388", "nombre": "LIPA MIRANDA JEHAMPIER JOHACIM", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075515", "ci": "9977757", "nombre": "LIPE CALLISAYA RUTH", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200064772", "ci": "10070520", "nombre": "LIPE RAMOS MARIA BELEN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200092208", "ci": "13626610", "nombre": "LLUYTO TARQUI ELIN JESSICA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088695", "ci": "13248022", "nombre": "LOZA DAZA ANGELA ARACELY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088316", "ci": "15151933", "nombre": "LOZA CONDORI MELANY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064694", "ci": "10630117", "nombre": "LOZA ISIDRO NAYRA CELESTE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088783", "ci": "13439785", "nombre": "LUIN LUCANA VIANNY", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200092228", "ci": "13249364", "nombre": "LUNA ESPINOZA JUAN DAVID", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088877", "ci": "7074564", "nombre": "luque espinal anahi", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200087902", "ci": "8376856", "nombre": "Luque Tancara Álvaro Willy", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088871", "ci": "E-17593888", "nombre": "MACHACA APAZA JOSE CARLOS", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075600", "ci": "6187722", "nombre": "MÁLAGA SOSA SHAIEL LINDSAY VIANNEY", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088393", "ci": "13696698", "nombre": "MAMANI ALARCON CRISTHIAN ALVARO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088621", "ci": "12924636", "nombre": "MAMANI APAZA ESMERALDA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076126", "ci": "13755160", "nombre": "MAMANI ARANA MASSIEL AKEMI", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088343", "ci": "15107236", "nombre": "MAMANI CAPO ANGELES", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076033", "ci": "15220463", "nombre": "mamani huanca daniel oliverth", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088646", "ci": "11070192", "nombre": "MAMANI MAMANI JUAN JOSE", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088395", "ci": "13381822", "nombre": "MAMANI MANUEL MARCO ANTONIO", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088066", "ci": "13644487", "nombre": "MAMANI MEDRANO KAREN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200001269", "ci": "12511223", "nombre": "MAMANI MENDOZA ERICK MOISES", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076064", "ci": "8404415", "nombre": "MAMANI RAMOS HENRY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076108", "ci": "11079166", "nombre": "MAMANI TONCONI ELIAZER ALEXIS", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "0"}, {"ru": "200094079", "ci": "E-11643740", "nombre": "MAMANI APAZA JOHN STEVEN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064651", "ci": "8651511", "nombre": "MAMANI BARRIENTOS JHOSELYN DARLA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088725", "ci": "9205047", "nombre": "MAMANI CALANI LUZ DANIELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075286", "ci": "13212302", "nombre": "MAMANI CONDORI XIMENA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088600", "ci": "16495500", "nombre": "MAMANI LAURA MIGUEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088080", "ci": "9244859", "nombre": "MAMANI LLIFUTA IVAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200053883", "ci": "10078283", "nombre": "MAMANI MAMANI ANA LIZBETH", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200077137", "ci": "13828296", "nombre": "Mamani Mamani Deyvis Juan", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200052696", "ci": "12635845", "nombre": "MAMANI MAYTA RAY ALFREDO", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "0"}, {"ru": "200088601", "ci": "6977278", "nombre": "MAMANI QUENALLATA ADALIT", "inv": "0", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200076117", "ci": "14423791", "nombre": "MAMANI QUISPE KAMILA KELLY", "inv": "0", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075272", "ci": "12957488", "nombre": "MAMANI SAMO XIMENA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088208", "ci": "12544258", "nombre": "MAMANI TINTAYA BERNABE JUNIOR", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200092253", "ci": "12891524", "nombre": "MAMANI YANA RACIEL ORIANA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200078522", "ci": "10077872", "nombre": "Maquera Oviedo Jonathan Saul", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088103", "ci": "6802841", "nombre": "MAQUERA TICONA MARLENY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200087757", "ci": "14529841", "nombre": "MARCA ZARATE YAMILEE ROSSIO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200092687", "ci": "7333941", "nombre": "MARTINEZ VEGA CLAUDIA ANDREA", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088999", "ci": "12896501", "nombre": "MASCO ARUQUIPA MAGDIEL NELSON", "inv": "0", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088248", "ci": "13696615", "nombre": "MAYTA ZAPANA YOJHAN REINER", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200052689", "ci": "13308327", "nombre": "MAYTA MAMANI EVER", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088731", "ci": "7056231", "nombre": "MEJIA GOMEZ ORLANDO APOLO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200090123", "ci": "8444918", "nombre": "MENDOZA PERALTA YULIANA CIELO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064808", "ci": "6887248", "nombre": "MOLINA FLORES MAGDALENA", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200028555", "ci": "6062604", "nombre": "Mollericona Laura Yarmila Lisseth", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "8002436", "ci": "2410748", "nombre": "MOLLO MARTINEZ VICTORIA", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088440", "ci": "14416897", "nombre": "MOLLO CHAVEZ JOSUE IGNACIO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200087587", "ci": "12865170", "nombre": "MONTIEL CONDORI VANESSA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200087659", "ci": "12511359", "nombre": "MULLISACA MAMANI MARCO ANTONIO", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200057862", "ci": "9177808", "nombre": "NATTE OYE JULIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076111", "ci": "14180391", "nombre": "NINA LECOÑA DAMARIS BELEN", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "0"}, {"ru": "200054212", "ci": "9911136", "nombre": "NINA APAZA MICHEL ASLIN", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200010479", "ci": "11545635", "nombre": "NINACHOQUE QUISPE RODRIGO", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200076467", "ci": "10087657", "nombre": "NINAJA LUQUE PAMELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088852", "ci": "14124153", "nombre": "NOGUERA MACHACA KEVIN  SAUL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200065316", "ci": "12571680", "nombre": "OJEDA MAMANI DAYANA JHESICA", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200075345", "ci": "9946702", "nombre": "OSKO MAMANI NAYLA GABRIELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200065302", "ci": "9968530", "nombre": "PACHECO CALLE NILDA ROXANA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075537", "ci": "11060458", "nombre": "PACO MAMANI ALEX JONATAN", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200089643", "ci": "9918129", "nombre": "PACO AVENDAÑO JOSE ALEJANDRO", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075281", "ci": "13212587", "nombre": "Paco Tarqui Silvia", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200087944", "ci": "12424668", "nombre": "PAILLO QUISPE JOSEPH ARIEL", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088763", "ci": "9960079", "nombre": "PAJSI CALLISAYA YESELY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076624", "ci": "10928758", "nombre": "PALOMINO ALVAREZ KEVIN ANDRE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200092689", "ci": "13603992", "nombre": "PAREDES COILLO ELMER", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064775", "ci": "8435938", "nombre": "PARRAGA LOPEZ GABRIELA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200087571", "ci": "10066604", "nombre": "PATTY CALLISAYA JHEANETH MARIBEL", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088631", "ci": "14738917", "nombre": "patzi guarachi alizon cadia", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076074", "ci": "9223012", "nombre": "PATZI LINO NICOL VANIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064781", "ci": "13147684", "nombre": "PAYLLO CALLE STEVEN MISAEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075333", "ci": "16288389", "nombre": "PERALES MOLLERICONA MARISOL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200076031", "ci": "9920128", "nombre": "Polo Marupa Israel Osvaldo", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200000462", "ci": "10934586", "nombre": "POMA MAMANI LUIS", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088823", "ci": "12701318", "nombre": "Poma Rodriguez Jhon Daniel", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088730", "ci": "11083127", "nombre": "QUENTA SUNTURA JUAN JOSE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200089001", "ci": "9938191", "nombre": "QUINO MAIDANA ANGELES ROXANA", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200087918", "ci": "10099078", "nombre": "quiñones coa alba ligia", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088657", "ci": "13084875", "nombre": "QUIRHUA QUISBERT MARILUZ", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200065297", "ci": "12542612", "nombre": "QUISBERT ARCE ODALIS BELEN", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088682", "ci": "10086435", "nombre": "Quispe Ajata Gisela", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088304", "ci": "13435607", "nombre": "QUISPE ALANOCA ALAN MAYCOL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200051993", "ci": "12988532", "nombre": "QUISPE COLQUEHUANCA MARCIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200076301", "ci": "9996794", "nombre": "Quispe Condori Dirza", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076179", "ci": "14555597", "nombre": "QUISPE CORNEJO GUADALUPE NIROSLAVA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088762", "ci": "10091424", "nombre": "QUISPE FLORES JUDITH FRANCINIA", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088081", "ci": "11090507", "nombre": "QUISPE MACHACA VICTOR ALVARO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088374", "ci": "10072234", "nombre": "QUISPE MAMANI JESSICA NATALY", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200076103", "ci": "11060536", "nombre": "QUISPE MORAN MASHIEL", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088608", "ci": "13631566", "nombre": "Quispe Quispe Ruben", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088768", "ci": "13797101", "nombre": "QUISPE VARGAS WILDER", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "0"}, {"ru": "200065584", "ci": "12638371", "nombre": "QUISPE ALANOCA BARBARA JASIEL", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076051", "ci": "9102116", "nombre": "Quispe Callisaya Silvia", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088735", "ci": "12539952", "nombre": "QUISPE CONDORI MARLENE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088811", "ci": "14042125", "nombre": "quispe illanes oliver rimer", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200065593", "ci": "13741003", "nombre": "QUISPE LIMACHI JUAN RODRIGO", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200087661", "ci": "10033682", "nombre": "QUISPE MAMANI CRISTHIAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200093836", "ci": "E-17643216", "nombre": "QUISPE QUISPE OMAR ESTEBAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200040729", "ci": "13605721", "nombre": "QUISPE TOLA JUDITH", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088078", "ci": "9218629", "nombre": "QUISPE VARGAS THAIS", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076157", "ci": "9886940", "nombre": "QUISPE YUJRA JHONZMAR", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200087590", "ci": "9998175", "nombre": "QUISPE YUJRA YOHEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088109", "ci": "11079703", "nombre": "RAMOS MAMANI NATHALY DAYANA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064886", "ci": "9154635", "nombre": "RODRIGUEZ CHUQUIMIA WENDY MARCELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200086771", "ci": "10032286", "nombre": "RODRIGUEZ FLORES JHEFERSON PIERO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200077007", "ci": "12988655", "nombre": "RODRIGUEZ ALANES JOSTEIN WILLIAM", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200076226", "ci": "11097349", "nombre": "ROMERO GUTIERREZ CENIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088640", "ci": "12894481", "nombre": "ROMERO CANAZA CRISTIAN", "inv": "0", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200052725", "ci": "11088229", "nombre": "SAAVEDRA LLANQUI NOEMI RAQUEL", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088623", "ci": "13493961", "nombre": "Salgado Cachi Sara Elizabeth", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200077996", "ci": "9062484", "nombre": "SANGA ALANOCA ALVARO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088619", "ci": "13083525", "nombre": "sea alvarado neyla abigail", "inv": "0", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076002", "ci": "15065381", "nombre": "silva pari rosymar", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088691", "ci": "14617473", "nombre": "Sirpa Mendoza Carlos Fernando", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200064664", "ci": "9981476", "nombre": "SORIA CHOQUE MICHEL ANGEL", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200088057", "ci": "13342635", "nombre": "SUAREZ ACUÑA MIGUEL ANGEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "10035042", "ci": "6898255", "nombre": "SURCO GUACHALLA ROSMERY", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200075322", "ci": "9086280", "nombre": "SURCO VELA MELANY NORKA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076088", "ci": "8218004", "nombre": "Surco Huallpa Daniela Anahi", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200075947", "ci": "11060591", "nombre": "SUXO MAYTA JHOEL JHAMIL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200089211", "ci": "10098486", "nombre": "TANCARA CHIPANA KAREN MICHELLE", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200037900", "ci": "9972931", "nombre": "TAPIA CONDE LUIS ALBERTO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076231", "ci": "12450479", "nombre": "TARQUI MAMANI YOLA TANIA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200065509", "ci": "12575014", "nombre": "TARQUI ROJAS LIZBETH", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088817", "ci": "12734170", "nombre": "TARQUINO PACO LIMBERT RICARDO", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088866", "ci": "6977360", "nombre": "TICONA ARUQUIPA CARLA BETZABE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200010022", "ci": "9873420", "nombre": "TICONA CONDORI RENE LUCIANO", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200088930", "ci": "9169072", "nombre": "TINTA MAMANI DAVID", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088617", "ci": "13116493", "nombre": "TINTAYA MOLLEHUANCA AYDE", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064979", "ci": "10099135", "nombre": "TITO PACO ADRIAN", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "0"}, {"ru": "200087758", "ci": "11140618", "nombre": "TOLA FERNANDEZ ALEXANDRA PATRICIA", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200075323", "ci": "8358462", "nombre": "TORREZ PACO ALISON", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088358", "ci": "13753055", "nombre": "TROCHE MALDONADO BRANDON ADRIAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200077101", "ci": "E-17355621", "nombre": "TURPO PINTO CHRISTIAN", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200072181", "ci": "15275199", "nombre": "UGARTE ARUQUIPA BEYMAR SIMON", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200079518", "ci": "11542503", "nombre": "ULURI MAMANI ROSS MARY", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076441", "ci": "11542505", "nombre": "ULURI MAMANI JUAN GABRIEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088001", "ci": "11071358", "nombre": "Ururi Sanchez Wara Belen", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200040776", "ci": "9099900", "nombre": "USNAYO CAYO NIURKA KAREN", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "0"}, {"ru": "200088815", "ci": "13797046", "nombre": "Uturunco Peralta Deysi  Wara", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088846", "ci": "9896192", "nombre": "Valencia Condori Jhessyka Hana", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "0", "asomed2": "0"}, {"ru": "200088615", "ci": "9889156", "nombre": "VALERO CALLE LIMBER ROLY", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "0"}, {"ru": "200076676", "ci": "9070281", "nombre": "Vargas Carrillo Jorge Luis", "inv": "0", "jornadas": "0", "entrada": "0", "asomed1": "0", "asomed2": "0"}, {"ru": "200088732", "ci": "7037743", "nombre": "VARGAS MAMANI VANESSA", "inv": "5", "jornadas": "0", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200076028", "ci": "13438986", "nombre": "VELASCO CHALLCO CATHERYN MISHEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200075228", "ci": "14199793", "nombre": "VILLASANTI YANARICO CARLA YESICA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088139", "ci": "8314940", "nombre": "Villazante Salguero Nayeli Belen", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200064941", "ci": "13741031", "nombre": "VILLCA CRUZ JHOSELIN CAROLINA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200087778", "ci": "10074998", "nombre": "YANA PACHAJAYA ARIEL", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "1", "asomed2": "1"}, {"ru": "200087893", "ci": "13790868", "nombre": "YANA AVILE DAFNE AYELEN", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088766", "ci": "15180533", "nombre": "YAPO ARIAS JOEL DAVID", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200088702", "ci": "13847423", "nombre": "YUJRA CHIPANA RUBEN", "inv": "0", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200076166", "ci": "9870718", "nombre": "YUJRA MAMANI LIZETH DANIELA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200088102", "ci": "13212788", "nombre": "YUJRA CHIPANA DAMARIS KEYLA", "inv": "5", "jornadas": "0", "entrada": "1", "asomed1": "0", "asomed2": "1"}, {"ru": "200086854", "ci": "11074811", "nombre": "YUJRA HUANCA ALEJANDRA", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200076185", "ci": "12605991", "nombre": "YUJRA ULO CINTHIA ROCIO", "inv": "5", "jornadas": "1", "entrada": "0", "asomed1": "0", "asomed2": "1"}, {"ru": "200088668", "ci": "13552712", "nombre": "ZAPANA QUISPE JOEL EZEQUIEL", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}, {"ru": "200077054", "ci": "10020608", "nombre": "ZEBALLOS ALANOCA SHIRLEY GABY", "inv": "5", "jornadas": "1", "entrada": "1", "asomed1": "1", "asomed2": "1"}];
+
+    function normalizarTexto(str) {
+        return String(str || '')
+            .trim()
+            .toUpperCase()
+            .replace(/\s+/g, '');
     }
 
-    function mostrarError(mensaje) {
-      resultadoBox.className = "result-box result-error";
-      resultadoBox.textContent = mensaje;
-      resultadoBox.style.display = "block";
+    function asignarBadge(elementId, valor) {
+        const el = document.getElementById(elementId);
+        const num = parseFloat(String(valor).replace(',', '.'));
+        el.textContent = valor;
+        el.className = 'badge ' + (!isNaN(num) && num > 0 ? 'badge-positive' : 'badge-zero');
     }
 
-    function escapeHTML(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
+    function buscarNotas(event) {
+        event.preventDefault();
+        const ruIngresado = normalizarTexto(document.getElementById('ruInput').value);
+        const ciIngresado = normalizarTexto(document.getElementById('ciInput').value);
+
+        const errorAlert = document.getElementById('errorAlert');
+        const resultSection = document.getElementById('resultSection');
+
+        const estudiante = ESTUDIANTES.find(est => {
+            const estRu = normalizarTexto(est.ru);
+            const estCi = normalizarTexto(est.ci);
+            return estRu === ruIngresado && estCi === ciIngresado;
+        });
+
+        if (!estudiante) {
+            resultSection.style.display = 'none';
+            errorAlert.style.display = 'block';
+            return;
+        }
+
+        errorAlert.style.display = 'none';
+        document.getElementById('resNombre').textContent = estudiante.nombre;
+        document.getElementById('resRu').textContent = estudiante.ru;
+        document.getElementById('resCi').textContent = estudiante.ci;
+
+        asignarBadge('notaInv', estudiante.inv);
+        asignarBadge('notaJornadas', estudiante.jornadas);
+        asignarBadge('notaEntrada', estudiante.entrada);
+        asignarBadge('notaAsomed1', estudiante.asomed1);
+        asignarBadge('notaAsomed2', estudiante.asomed2);
+
+        resultSection.style.display = 'block';
     }
-  </script>
+
+    function limpiarFormulario() {
+        document.getElementById('searchForm').reset();
+        document.getElementById('errorAlert').style.display = 'none';
+        document.getElementById('resultSection').style.display = 'none';
+        document.getElementById('ruInput').focus();
+    }
+</script>
+
 </body>
 </html>
