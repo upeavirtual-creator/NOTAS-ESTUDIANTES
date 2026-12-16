@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Nota Final - Fisiopatología</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a355c;
+      --accent: #1d70b8;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 76, 129, 0.12), 0 8px 10px -6px rgba(15, 76, 129, 0.08);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+    }
+
+    .header p {
+      font-size: 0.875rem;
+      color: #cbd5e1;
+    }
+
+    .body {
+      padding: 1.75rem 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      background-color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 112, 184, 0.15);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      flex: 2;
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    .result-box {
+      margin-top: 1.5rem;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    .result-error {
+      background-color: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .result-card {
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .student-meta {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .student-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .student-ids {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .metric-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .grade-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .obs-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .obs-aprobado {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .obs-2turno {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .obs-inhabilitado {
+      background-color: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 0 1.5rem 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 400px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-badge">Cátedra de Fisiopatología</div>
+      <h1>Consulta de Nota Final</h1>
+      <p>Ingrese su Matrícula (R.U.) y Carnet de Identidad</p>
+    </header>
+
+    <section class="body">
+      <form id="consultaForm" novalidate>
+        <div class="form-group">
+          <label for="matricula">Matrícula Universitaria (R.U.)</label>
+          <input
+            type="text"
+            id="matricula"
+            name="matricula"
+            placeholder="Ej. 200075472"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="ci">Carnet de Identidad (C.I.)</label>
+          <input
+            type="text"
+            id="ci"
+            name="ci"
+            placeholder="Ej. 13828562 o E-17389815"
+            autocomplete="off"
+            required
+          />
+          <div class="hint">Ingrese su número de C.I. tal como figura en su registro (sin extensión departamental, salvo prefijo E- si corresponde).</div>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn-primary">Consultar Nota</button>
+          <button type="button" id="btnLimpiar" class="btn-secondary">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="resultado" class="result-box" role="region" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      Verifique que ambos datos coincidan con su inscripción oficial.
+    </footer>
+  </main>
+
+  <script>
+    const REGISTROS = {"200075472|13828562":{"n":"FLORES AMILCAR JHONATAN","ru":"200075472","ci":"13828562","f":"63","o":"APROBADO"},"200064965|9027422":{"n":"ABENDAÑO CALLISAYA ERIKA BRISA","ru":"200064965","ci":"9027422","f":"59","o":"APROBADO"},"200089610|14479852":{"n":"Achu Quispe Jose Armando","ru":"200089610","ci":"14479852","f":"58","o":"APROBADO"},"200079567|E-17389815":{"n":"AGUILAR ESTAÑA YELKA ESMERALDA","ru":"200079567","ci":"E-17389815","f":"78","o":"APROBADO"},"200077333|10084711":{"n":"AJPE VASQUEZ WILLIAM SIMON","ru":"200077333","ci":"10084711","f":"71","o":"APROBADO"},"200052685|10913541":{"n":"ALA PAHE KAREN EVELYN","ru":"200052685","ci":"10913541","f":"71","o":"APROBADO"},"200088634|13969870":{"n":"ALANOCA CHOQUETARQUI ARIADNE","ru":"200088634","ci":"13969870","f":"80","o":"APROBADO"},"200088277|9161248":{"n":"ALANOCA HUALLPARA RODRIGO","ru":"200088277","ci":"9161248","f":"76","o":"APROBADO"},"200075510|10093553":{"n":"ALANOCA CALLA MARLENE","ru":"200075510","ci":"10093553","f":"71","o":"APROBADO"},"200075319|13676358":{"n":"ALANOCA COCHE TATIANA AOREA","ru":"200075319","ci":"13676358","f":"63","o":"APROBADO"},"200077047|14021507":{"n":"ALANOCA QUISPE JHONATAN ISRAEL","ru":"200077047","ci":"14021507","f":"74","o":"APROBADO"},"200089546|13796763":{"n":"ALANOCA QUISPE LEYZA IBETH","ru":"200089546","ci":"13796763","f":"66","o":"APROBADO"},"200088233|9955052":{"n":"ALARCON CADENA ROSALIA","ru":"200088233","ci":"9955052","f":"83","o":"APROBADO"},"200088473|12831208":{"n":"ALBERTO QUISPE JOSE DAVID","ru":"200088473","ci":"12831208","f":"68","o":"APROBADO"},"200088372|14157290":{"n":"ALCON QUISPE YACSON CRISTOBAL","ru":"200088372","ci":"14157290","f":"71","o":"APROBADO"},"200088664|10025627":{"n":"Alejo Gutierrez Jhon Americo","ru":"200088664","ci":"10025627","f":"77","o":"APROBADO"},"200088737|13314561":{"n":"ALEJO LIMACHI BERTHA ARACELY","ru":"200088737","ci":"13314561","f":"75","o":"APROBADO"},"200075242|12391890":{"n":"Alvarez Sinche Doris Esther","ru":"200075242","ci":"12391890","f":"83","o":"APROBADO"},"200088686|9257169":{"n":"ALVAREZ QUISBERT ABEL","ru":"200088686","ci":"9257169","f":"81","o":"APROBADO"},"200076165|9915461":{"n":"Ancasi Killa Maria Elizabeth","ru":"200076165","ci":"9915461","f":"76","o":"APROBADO"},"200075473|9192785":{"n":"APAZA CONDORI MARIELA BLANCA","ru":"200075473","ci":"9192785","f":"78","o":"APROBADO"},"200088661|13626392":{"n":"APAZA LLANQUE NIRZA","ru":"200088661","ci":"13626392","f":"80","o":"APROBADO"},"200064741|7003691":{"n":"APAZA QUISPE ALISON DANIELA","ru":"200064741","ci":"7003691","f":"64","o":"APROBADO"},"200076113|9162633":{"n":"APAZA TORREZ LICETH ERIKA","ru":"200076113","ci":"9162633","f":"76","o":"APROBADO"},"200088605|9189888":{"n":"APAZA CALCINA CAROLINA","ru":"200088605","ci":"9189888","f":"65","o":"APROBADO"},"15000676|9885258":{"n":"APAZA CALCINA JUAN CARLOS","ru":"15000676","ci":"9885258","f":"0","o":"INHABILITADO"},"200088912|12860524":{"n":"apaza coronel jorge luis","ru":"200088912","ci":"12860524","f":"76","o":"APROBADO"},"200076049|13815204":{"n":"APAZA HUASCO MERY YULIANA","ru":"200076049","ci":"13815204","f":"76","o":"APROBADO"},"200076230|11089560":{"n":"APAZA MAYTA YASID ABIGAIL","ru":"200076230","ci":"11089560","f":"78","o":"APROBADO"},"200076071|10033176":{"n":"APAZA QUISPE GLADYS","ru":"200076071","ci":"10033176","f":"0","o":"INHABILITADO"},"200075282|9976203":{"n":"APAZA YANA IVAN DEYVID","ru":"200075282","ci":"9976203","f":"76","o":"APROBADO"},"200089609|10080222":{"n":"Apaza Yujra Kennet Freddy","ru":"200089609","ci":"10080222","f":"80","o":"APROBADO"},"200088627|13371697":{"n":"ARAOZ COAQUIRA HASLY MELANY","ru":"200088627","ci":"13371697","f":"73","o":"APROBADO"},"200042675|9927606":{"n":"ARNAO QUISPE RODRIGO","ru":"200042675","ci":"9927606","f":"71","o":"APROBADO"},"200088874|9068546":{"n":"ARO MAMANI CELIA","ru":"200088874","ci":"9068546","f":"71","o":"APROBADO"},"200088362|14020835":{"n":"AROATA PLATA MELANI","ru":"200088362","ci":"14020835","f":"76","o":"APROBADO"},"200088638|9168161":{"n":"Aruquipa Limachi Orlando","ru":"200088638","ci":"9168161","f":"70","o":"APROBADO"},"200088344|9169071":{"n":"ARUQUIPA CONDORI JHOSSELYN","ru":"200088344","ci":"9169071","f":"75","o":"APROBADO"},"200088655|13276496":{"n":"AVENDAÑO PEREZ MARY HELEN","ru":"200088655","ci":"13276496","f":"78","o":"APROBADO"},"200088819|14677065":{"n":"BARRETO SANTOS ISRAEL","ru":"200088819","ci":"14677065","f":"70","o":"APROBADO"},"200092252|9135268":{"n":"BAUTISTA CONDE ANTONY SERGIO","ru":"200092252","ci":"9135268","f":"0","o":"INHABILITADO"},"200065378|10033994":{"n":"BAUTISTA HUANQUIRI ELIZABETH","ru":"200065378","ci":"10033994","f":"71","o":"APROBADO"},"200055361|12991140":{"n":"BLANCO CRUZ CAMILA  ARIANA","ru":"200055361","ci":"12991140","f":"69","o":"APROBADO"},"200064789|12927884":{"n":"BLANCO CRUZ JAIRO ARON","ru":"200064789","ci":"12927884","f":"60","o":"APROBADO"},"200076152|9193856":{"n":"bonifacio cochi sandy yasmin","ru":"200076152","ci":"9193856","f":"77","o":"APROBADO"},"200088938|15092049":{"n":"CABEZAS MAMANI YOBANI","ru":"200088938","ci":"15092049","f":"81","o":"APROBADO"},"200075317|13025018":{"n":"CACHI COLQUE JHOSELIN","ru":"200075317","ci":"13025018","f":"80","o":"APROBADO"},"200088666|12928230":{"n":"CAHUANA LOPEZ CONNY ROMINA","ru":"200088666","ci":"12928230","f":"76","o":"APROBADO"},"200076136|12990205":{"n":"CALCINA CONDORI RONALD","ru":"200076136","ci":"12990205","f":"72","o":"APROBADO"},"200088596|14484758":{"n":"CALDERON CHIPANA DILAN JULIO","ru":"200088596","ci":"14484758","f":"87","o":"APROBADO"},"200087917|13630607":{"n":"CALIZAYA BARRA KEVIN JHONNATAN","ru":"200087917","ci":"13630607","f":"70","o":"APROBADO"},"200075365|9247123":{"n":"Calla Ninaconde Mashiel","ru":"200075365","ci":"9247123","f":"64","o":"APROBADO"},"200087915|14629596":{"n":"CALLE BENITO GABRIELA ALEJANDRA","ru":"200087915","ci":"14629596","f":"65","o":"APROBADO"},"200066503|13992699":{"n":"CALLE COARITE MARIELA","ru":"200066503","ci":"13992699","f":"79","o":"APROBADO"},"200088595|13317762":{"n":"Callisaya Condori Ronald","ru":"200088595","ci":"13317762","f":"83","o":"APROBADO"},"200088241|14400392":{"n":"CALLISAYA ACERO EDDY IVAN","ru":"200088241","ci":"14400392","f":"81","o":"APROBADO"},"200088164|10071921":{"n":"CALLISAYA VARGAS NAYDE","ru":"200088164","ci":"10071921","f":"77","o":"APROBADO"},"200076866|12957048":{"n":"CAMA CEREZO YUDITH VANESA","ru":"200076866","ci":"12957048","f":"76","o":"APROBADO"},"200095163|E-17698374":{"n":"CAMA MAMANI YENIFER MIRIAM","ru":"200095163","ci":"E-17698374","f":"61","o":"APROBADO"},"200088071|13796826":{"n":"CANAVIRI KALAMANI WILDER  JHOEL","ru":"200088071","ci":"13796826","f":"78","o":"APROBADO"},"200075381|13630068":{"n":"canaza yujra melany aracely","ru":"200075381","ci":"13630068","f":"70","o":"APROBADO"},"200088376|9133311":{"n":"CANAZA MAMANI ROBERT LUIGUI","ru":"200088376","ci":"9133311","f":"79","o":"APROBADO"},"200088847|E-17587521":{"n":"CAÑAZACA CAÑAZACA MIJAEL SALVADOR","ru":"200088847","ci":"E-17587521","f":"84","o":"APROBADO"},"200076070|6765824":{"n":"CARLO OCHOA NATALY","ru":"200076070","ci":"6765824","f":"77","o":"APROBADO"},"200092367|7097600":{"n":"CARRASCO CABALLERO MAYRA GUELY","ru":"200092367","ci":"7097600","f":"77","o":"APROBADO"},"200088660|12422661":{"n":"CASAS MOYA ANA LIZETH","ru":"200088660","ci":"12422661","f":"74","o":"APROBADO"},"200088478|10920382":{"n":"CAYLLAGUA ARENAS CIELO SILVIA","ru":"200088478","ci":"10920382","f":"64","o":"APROBADO"},"200064695|10076723":{"n":"CHACON CALLISAYA LELANY","ru":"200064695","ci":"10076723","f":"75","o":"APROBADO"},"200077102|E-11653531":{"n":"CHALCO QUISPE CRISTIAN FERNANDO","ru":"200077102","ci":"E-11653531","f":"78","o":"APROBADO"},"12002730|9987334":{"n":"CHALLCO QUISPE VALERIANA","ru":"12002730","ci":"9987334","f":"0","o":"INHABILITADO"},"200075271|10070335":{"n":"CHAMBI CHAVEZ JOEL EDSON","ru":"200075271","ci":"10070335","f":"72","o":"APROBADO"},"200088677|12892563":{"n":"CHAMPANI CONDORI JHOJAN IVER","ru":"200088677","ci":"12892563","f":"79","o":"APROBADO"},"200088433|13732479":{"n":"CHARCA VALENCIA ALISON CELENY","ru":"200088433","ci":"13732479","f":"72","o":"APROBADO"},"200088650|12768707":{"n":"CHICHINCA CONDORI CRISTIAN","ru":"200088650","ci":"12768707","f":"81","o":"APROBADO"},"200088015|9223581":{"n":"CHOQUE ARENA ESTRELLA GRECIA","ru":"200088015","ci":"9223581","f":"70","o":"APROBADO"},"200088301|10028884":{"n":"choque barra hernan","ru":"200088301","ci":"10028884","f":"67","o":"APROBADO"},"200075970|14451564":{"n":"CHOQUE CALLISAYA JHANETT WENDY","ru":"200075970","ci":"14451564","f":"76","o":"APROBADO"},"200043245|9118020":{"n":"CHOQUE CALLE VIRGINIA SHARLIN","ru":"200043245","ci":"9118020","f":"67","o":"APROBADO"},"200075386|10062100":{"n":"CHOQUE CUSIQUISPE RODRIGO","ru":"200075386","ci":"10062100","f":"82","o":"APROBADO"},"200075387|12703266":{"n":"CHOQUE CUSIQUISPE ROYER","ru":"200075387","ci":"12703266","f":"68","o":"APROBADO"},"200076503|7893049":{"n":"CHOQUE FLORES MAYRA VANESSA","ru":"200076503","ci":"7893049","f":"74","o":"APROBADO"},"200076172|10080333":{"n":"CHOQUEHUANCA LIZARAZU ROY ABEL","ru":"200076172","ci":"10080333","f":"76","o":"APROBADO"},"200088218|13734224":{"n":"CHOQUEHUANCA MAMANI SARAI","ru":"200088218","ci":"13734224","f":"68","o":"APROBADO"},"200064924|8330874":{"n":"CHOQUEHUANCA SAIRE DENILSON FACUNDO","ru":"200064924","ci":"8330874","f":"78","o":"APROBADO"},"200088789|9131470":{"n":"CHOQUETARQUI MAMANI LUIS JOSE","ru":"200088789","ci":"9131470","f":"72","o":"APROBADO"},"200088740|15940426":{"n":"CHOQUETARQUI GOMEZ DIEGO","ru":"200088740","ci":"15940426","f":"78","o":"APROBADO"},"5727|6746649":{"n":"CHUQUIMIA APAZA ZULEMA MARIOLA","ru":"5727","ci":"6746649","f":"75","o":"APROBADO"},"200077642|10906894":{"n":"chuquimia CANAZA jose miguel","ru":"200077642","ci":"10906894","f":"77","o":"APROBADO"},"200092250|9101130":{"n":"Chuquimia Limachi Gabriela Isbieta","ru":"200092250","ci":"9101130","f":"75","o":"APROBADO"},"200077507|9168482":{"n":"CHUQUIMIA CALLISAYA DARLYN MARIANA","ru":"200077507","ci":"9168482","f":"81","o":"APROBADO"},"200076204|13570948":{"n":"CHURATA ALIAGA YESSICA","ru":"200076204","ci":"13570948","f":"71","o":"APROBADO"},"200088905|E-17511570":{"n":"COILA HUARICALLO DAYHAN KINVERLY","ru":"200088905","ci":"E-17511570","f":"75","o":"APROBADO"},"200075243|10096451":{"n":"COLOMA GUTIERREZ NOEMI STEFANY","ru":"200075243","ci":"10096451","f":"68","o":"APROBADO"},"200089155|12797877":{"n":"Colque Espejo Jhoel Eddy","ru":"200089155","ci":"12797877","f":"78","o":"APROBADO"},"200075259|9957157":{"n":"COLQUE RAMIREZ JUDITH ANAHI","ru":"200075259","ci":"9957157","f":"74","o":"APROBADO"},"200064707|10075541":{"n":"COLQUE CHAMBI ELMER","ru":"200064707","ci":"10075541","f":"58","o":"APROBADO"},"200088630|13149664":{"n":"Colque Colque Jhoel","ru":"200088630","ci":"13149664","f":"95","o":"APROBADO"},"200075731|13961034":{"n":"CONDE LAURA YESSICA","ru":"200075731","ci":"13961034","f":"86","o":"APROBADO"},"200088181|13872692":{"n":"CONDE MAMANI VILMA RUFINA","ru":"200088181","ci":"13872692","f":"86","o":"APROBADO"},"200065325|10032283":{"n":"CONDORI CALLE AYLIN","ru":"200065325","ci":"10032283","f":"77","o":"APROBADO"},"200075315|13021929":{"n":"CONDORI CONDORI DAYANA","ru":"200075315","ci":"13021929","f":"84","o":"APROBADO"},"200044829|10026598":{"n":"CONDORI CONDORI WILMER","ru":"200044829","ci":"10026598","f":"70","o":"APROBADO"},"200075289|9929545":{"n":"CONDORI HUAYCHO NATHALY KEILA","ru":"200075289","ci":"9929545","f":"72","o":"APROBADO"},"200088472|9100439":{"n":"Condori Jurado Karen Vanessa","ru":"200088472","ci":"9100439","f":"78","o":"APROBADO"},"200079437|14124436":{"n":"CONDORI MAMANI ANA ALEJANDRA","ru":"200079437","ci":"14124436","f":"80","o":"APROBADO"},"200088308|9950340":{"n":"condori mamani elvira","ru":"200088308","ci":"9950340","f":"75","o":"APROBADO"},"200075283|7015967":{"n":"CONDORI MAMANI HENRY BRAYAN","ru":"200075283","ci":"7015967","f":"69","o":"APROBADO"},"200077106|10022719":{"n":"CONDORI RAMOS MARITZA","ru":"200077106","ci":"10022719","f":"71","o":"APROBADO"},"200068727|13409168":{"n":"CONDORI TICONA OLIVER MAURICIO","ru":"200068727","ci":"13409168","f":"57","o":"APROBADO"},"200088671|14358579":{"n":"CONDORI TORREZ EZEQUIEL","ru":"200088671","ci":"14358579","f":"81","o":"APROBADO"},"200087913|14155479":{"n":"CONDORI APAZA RODRIGO GERMAN","ru":"200087913","ci":"14155479","f":"84","o":"APROBADO"},"200075346|14155327":{"n":"CONDORI BAUTISTA ROCIO","ru":"200075346","ci":"14155327","f":"81","o":"APROBADO"},"200088626|13797451":{"n":"CONDORI CHAVEZ RUTH FIMA","ru":"200088626","ci":"13797451","f":"67","o":"APROBADO"},"200076107|12636042":{"n":"CONDORI CHOQUE CRISTIAN","ru":"200076107","ci":"12636042","f":"77","o":"APROBADO"},"200029719|10063218":{"n":"CONDORI CONDORI ROSALINDA MELIZA","ru":"200029719","ci":"10063218","f":"63","o":"APROBADO"},"200088945|6993182":{"n":"CONDORI MAMANI JOSE LUIS","ru":"200088945","ci":"6993182","f":"78","o":"APROBADO"},"200075358|14185798":{"n":"CONDORI MAYTA DANER","ru":"200075358","ci":"14185798","f":"80","o":"APROBADO"},"200088901|E-17589523":{"n":"CONDORI OCHOA PILAR GABRIELA","ru":"200088901","ci":"E-17589523","f":"88","o":"APROBADO"},"200089492|12641366":{"n":"Condori Tito Adalid Stanley","ru":"200089492","ci":"12641366","f":"85","o":"APROBADO"},"200065323|9247016":{"n":"CONDORI YUJRA FIDELIA","ru":"200065323","ci":"9247016","f":"73","o":"APROBADO"},"200064700|14449059":{"n":"CONDORI YUJRA GLORIA","ru":"200064700","ci":"14449059","f":"80","o":"APROBADO"},"200075529|10098555":{"n":"CONTRERAS MACHACA EDITH","ru":"200075529","ci":"10098555","f":"68","o":"APROBADO"},"200086291|13848610":{"n":"COPA CHOQUE JHESSICA","ru":"200086291","ci":"13848610","f":"71","o":"APROBADO"},"200088717|7013052":{"n":"CORO CASSAS JASON ISRAEL","ru":"200088717","ci":"7013052","f":"64","o":"APROBADO"},"200075976|13734613":{"n":"CRUZ ALBIS MAYLI","ru":"200075976","ci":"13734613","f":"78","o":"APROBADO"},"200093651|13992385":{"n":"CRUZ FLORES ALEXANDER","ru":"200093651","ci":"13992385","f":"66","o":"APROBADO"},"200088978|13499839":{"n":"CRUZ QUISPE IVAN","ru":"200088978","ci":"13499839","f":"67","o":"APROBADO"},"200089424|11097965":{"n":"CUBA LLUSCO DANIEL","ru":"200089424","ci":"11097965","f":"68","o":"APROBADO"},"200088625|8677630":{"n":"CUEVAS PEREZ ARIEL","ru":"200088625","ci":"8677630","f":"76","o":"APROBADO"},"200075547|14068150":{"n":"Cutili Mamani Edgar Felipe","ru":"200075547","ci":"14068150","f":"0","o":"INHABILITADO"},"200075309|10030193":{"n":"Daza Poma Flor karen","ru":"200075309","ci":"10030193","f":"68","o":"APROBADO"},"200088917|6857179":{"n":"Ergueta Cano Jhamil","ru":"200088917","ci":"6857179","f":"76","o":"APROBADO"},"200088953|10069169":{"n":"Escobar Ichuta Miguel Franco","ru":"200088953","ci":"10069169","f":"69","o":"APROBADO"},"200010728|8337331":{"n":"ESPEJO TORREZ EDITH CYNTHIA","ru":"200010728","ci":"8337331","f":"67","o":"APROBADO"},"200088754|9908734":{"n":"Espinoza Rivas Manfred Roberto","ru":"200088754","ci":"9908734","f":"78","o":"APROBADO"},"200075298|13813505":{"n":"Espinoza Argollo Vanessa","ru":"200075298","ci":"13813505","f":"0","o":"INHABILITADO"},"200076114|13873316":{"n":"ESPINOZA COLQUE HELEN","ru":"200076114","ci":"13873316","f":"78","o":"APROBADO"},"200088072|9219798":{"n":"Facio Jimenez Deymar Ronald","ru":"200088072","ci":"9219798","f":"82","o":"APROBADO"},"200088175|14939861":{"n":"FERNANDEZ PACSI NEIDA","ru":"200088175","ci":"14939861","f":"75","o":"APROBADO"},"200038693|9242333":{"n":"FERNANDEZ CACHI JENNY MARLENY","ru":"200038693","ci":"9242333","f":"72","o":"APROBADO"},"200076047|12734283":{"n":"FLORES CHOQUE FABIOLA CLAUDIA","ru":"200076047","ci":"12734283","f":"81","o":"APROBADO"},"200075973|12956148":{"n":"FLORES MAMANI LIZETH","ru":"200075973","ci":"12956148","f":"64","o":"APROBADO"},"200092167|14792977":{"n":"FLORES PUCHO FABIANA PAOLA","ru":"200092167","ci":"14792977","f":"75","o":"APROBADO"},"200088402|14020821":{"n":"FLORES QUISPE LUZ HELEN","ru":"200088402","ci":"14020821","f":"72","o":"APROBADO"},"200088105|9953238":{"n":"FLORES VEGA ROLY AUSBERTO","ru":"200088105","ci":"9953238","f":"63","o":"APROBADO"},"200088326|9873955":{"n":"Flores Challco Kelin Valentina","ru":"200088326","ci":"9873955","f":"74","o":"APROBADO"},"200089788|10922221":{"n":"FLORES CHOQUEHUANCA WARA MAYERLIN","ru":"200089788","ci":"10922221","f":"74","o":"APROBADO"},"200070325|14154717":{"n":"FLORES CONDORI RODRIGO JAVIER","ru":"200070325","ci":"14154717","f":"76","o":"APROBADO"},"200088692|11070724":{"n":"FLORES COPA ARACELY","ru":"200088692","ci":"11070724","f":"82","o":"APROBADO"},"200092459|10905327":{"n":"FLORES QUISPE MARGOT MONICA","ru":"200092459","ci":"10905327","f":"83","o":"APROBADO"},"200088958|12637466":{"n":"FLORES QUISPE WARA  ANAHI","ru":"200088958","ci":"12637466","f":"82","o":"APROBADO"},"200088658|12830252":{"n":"GOMEZ QUEQUEJANA ESTHER","ru":"200088658","ci":"12830252","f":"79","o":"APROBADO"},"10034998|4298081":{"n":"GONZA QUISPE JULIO CESAR","ru":"10034998","ci":"4298081","f":"0","o":"INHABILITADO"},"200076076|9124550":{"n":"GUERRA TAQUICHIRI BRISSA NATALY","ru":"200076076","ci":"9124550","f":"68","o":"APROBADO"},"200065517|10076970":{"n":"GUTIERREZ PAREDES ESTEFANNY","ru":"200065517","ci":"10076970","f":"71","o":"APROBADO"},"200064767|9163319":{"n":"GUTIERREZ QUISPE JHENRY","ru":"200064767","ci":"9163319","f":"72","o":"APROBADO"},"200088624|12831901":{"n":"Gutierrez Velasquez Luis Alfredo","ru":"200088624","ci":"12831901","f":"76","o":"APROBADO"},"200088845|E-17599662":{"n":"GUZMAN MAMANI LEONEL VIDAL","ru":"200088845","ci":"e-17599662","f":"83","o":"APROBADO"},"200088745|9997566":{"n":"GUZMAN QUESO XIMENA","ru":"200088745","ci":"9997566","f":"70","o":"APROBADO"},"200075313|14417071":{"n":"Hidalgo Mamani Ivan Gonzalo","ru":"200075313","ci":"14417071","f":"63","o":"APROBADO"},"200064998|8302167":{"n":"HUANACO FLORES JUAN CARLOS","ru":"200064998","ci":"8302167","f":"0","o":"INHABILITADO"},"200075237|13150899":{"n":"HUANCA AJNO WARA","ru":"200075237","ci":"13150899","f":"80","o":"APROBADO"},"200088747|13851187":{"n":"Huanca Huanaco Damaris Raquel","ru":"200088747","ci":"13851187","f":"63","o":"APROBADO"},"200088603|10071259":{"n":"Huanca Quispe Alan Daniel","ru":"200088603","ci":"10071259","f":"70","o":"APROBADO"},"200088635|12365066":{"n":"HUANCA SARCO YANELI SILVANA","ru":"200088635","ci":"12365066","f":"74","o":"APROBADO"},"200076153|10092611":{"n":"HUANCA BAPTISTA ALDAIR YASMANY","ru":"200076153","ci":"10092611","f":"81","o":"APROBADO"},"200064906|9109730":{"n":"HUANCA HUANCA RUBEN","ru":"200064906","ci":"9109730","f":"0","o":"INHABILITADO"},"200079539|E-11653122":{"n":"HUARACHA CCALLO EDU JAERSINHO","ru":"200079539","ci":"E-11653122","f":"74","o":"APROBADO"},"200088067|12637406":{"n":"HUAYHUA MAMANI MIRIAM","ru":"200088067","ci":"12637406","f":"78","o":"APROBADO"},"200088325|14782591":{"n":"HUITO CRUZ BELINDA","ru":"200088325","ci":"14782591","f":"81","o":"APROBADO"},"200087715|13790877":{"n":"JULIAN PAYE PAOLA","ru":"200087715","ci":"13790877","f":"74","o":"APROBADO"},"200019455|9931536":{"n":"JULIAN CHURATA PEDRO RONALD","ru":"200019455","ci":"9931536","f":"72","o":"APROBADO"},"200088734|9916059":{"n":"LAMPA LAURA NOEMI","ru":"200088734","ci":"9916059","f":"78","o":"APROBADO"},"200088767|12959031":{"n":"Laruta Aruquipa Grover","ru":"200088767","ci":"12959031","f":"79","o":"APROBADO"},"200088941|14738341":{"n":"Lecoña Yujra Jhon Amilkar","ru":"200088941","ci":"14738341","f":"77","o":"APROBADO"},"200088653|14483024":{"n":"LIMACHI CHOQUE DIEGO","ru":"200088653","ci":"14483024","f":"79","o":"APROBADO"},"200075506|12926170":{"n":"LIMACHI CALLISAYA JASMIN REYNA","ru":"200075506","ci":"12926170","f":"75","o":"APROBADO"},"200077465|15437174":{"n":"LIMACHI LAURA ANABELY","ru":"200077465","ci":"15437174","f":"75","o":"APROBADO"},"200052640|8426924":{"n":"LIMACHI NINA KAROLAEN","ru":"200052640","ci":"8426924","f":"66","o":"APROBADO"},"200067926|12577097":{"n":"LIMACHI QUENALLATA DANY VEIMAR","ru":"200067926","ci":"12577097","f":"70","o":"APROBADO"},"200088117|14822405":{"n":"LIMACHI VELASCO JASMIN CRISTAL","ru":"200088117","ci":"14822405","f":"71","o":"APROBADO"},"200087573|10096482":{"n":"LINARES CORDERO ADRIANA","ru":"200087573","ci":"10096482","f":"85","o":"APROBADO"},"200088875|E-17592388":{"n":"LIPA MIRANDA JEHAMPIER JOHACIM","ru":"200088875","ci":"E-17592388","f":"78","o":"APROBADO"},"200075515|9977757":{"n":"LIPE CALLISAYA RUTH","ru":"200075515","ci":"9977757","f":"86","o":"APROBADO"},"200064772|10070520":{"n":"LIPE RAMOS MARIA BELEN","ru":"200064772","ci":"10070520","f":"81","o":"APROBADO"},"200092208|13626610":{"n":"LLUYTO TARQUI ELIN JESSICA","ru":"200092208","ci":"13626610","f":"73","o":"APROBADO"},"200088695|13248022":{"n":"LOZA DAZA ANGELA ARACELY","ru":"200088695","ci":"13248022","f":"77","o":"APROBADO"},"200088316|15151933":{"n":"LOZA CONDORI MELANY","ru":"200088316","ci":"15151933","f":"80","o":"APROBADO"},"200064694|10630117":{"n":"LOZA ISIDRO NAYRA CELESTE","ru":"200064694","ci":"10630117","f":"82","o":"APROBADO"},"200088783|13439785":{"n":"LUIN LUCANA VIANNY","ru":"200088783","ci":"13439785","f":"0","o":"INHABILITADO"},"200092228|13249364":{"n":"LUNA ESPINOZA JUAN DAVID","ru":"200092228","ci":"13249364","f":"71","o":"APROBADO"},"200088877|7074564":{"n":"luque espinal anahi","ru":"200088877","ci":"7074564","f":"75","o":"APROBADO"},"200087902|8376856":{"n":"Luque Tancara Álvaro Willy","ru":"200087902","ci":"8376856","f":"79","o":"APROBADO"},"200088871|E-17593888":{"n":"MACHACA APAZA JOSE CARLOS","ru":"200088871","ci":"E-17593888","f":"66","o":"APROBADO"},"200075600|6187722":{"n":"MÁLAGA SOSA SHAIEL LINDSAY VIANNEY","ru":"200075600","ci":"6187722","f":"63","o":"APROBADO"},"200088393|13696698":{"n":"MAMANI ALARCON CRISTHIAN ALVARO","ru":"200088393","ci":"13696698","f":"80","o":"APROBADO"},"200088621|12924636":{"n":"MAMANI APAZA ESMERALDA","ru":"200088621","ci":"12924636","f":"80","o":"APROBADO"},"200076126|13755160":{"n":"MAMANI ARANA MASSIEL AKEMI","ru":"200076126","ci":"13755160","f":"79","o":"APROBADO"},"200088343|15107236":{"n":"MAMANI CAPO ANGELES","ru":"200088343","ci":"15107236","f":"83","o":"APROBADO"},"200076033|15220463":{"n":"mamani huanca daniel oliverth","ru":"200076033","ci":"15220463","f":"67","o":"APROBADO"},"200088646|11070192":{"n":"MAMANI MAMANI JUAN JOSE","ru":"200088646","ci":"11070192","f":"78","o":"APROBADO"},"200088395|13381822":{"n":"MAMANI MANUEL MARCO ANTONIO","ru":"200088395","ci":"13381822","f":"78","o":"APROBADO"},"200088066|13644487":{"n":"MAMANI MEDRANO KAREN","ru":"200088066","ci":"13644487","f":"79","o":"APROBADO"},"200001269|12511223":{"n":"MAMANI MENDOZA ERICK MOISES","ru":"200001269","ci":"12511223","f":"70","o":"APROBADO"},"200076064|8404415":{"n":"MAMANI RAMOS HENRY","ru":"200076064","ci":"8404415","f":"73","o":"APROBADO"},"200076108|11079166":{"n":"MAMANI TONCONI ELIAZER ALEXIS","ru":"200076108","ci":"11079166","f":"70","o":"APROBADO"},"200094079|E-11643740":{"n":"MAMANI APAZA JOHN STEVEN","ru":"200094079","ci":"E-11643740","f":"76","o":"APROBADO"},"200064651|8651511":{"n":"MAMANI BARRIENTOS JHOSELYN DARLA","ru":"200064651","ci":"8651511","f":"86","o":"APROBADO"},"200088725|9205047":{"n":"MAMANI CALANI LUZ DANIELA","ru":"200088725","ci":"9205047","f":"64","o":"APROBADO"},"200075286|13212302":{"n":"MAMANI CONDORI XIMENA","ru":"200075286","ci":"13212302","f":"86","o":"APROBADO"},"200088600|16495500":{"n":"MAMANI LAURA MIGUEL","ru":"200088600","ci":"16495500","f":"79","o":"APROBADO"},"200088080|9244859":{"n":"MAMANI LLIFUTA IVAN","ru":"200088080","ci":"9244859","f":"85","o":"APROBADO"},"200053883|10078283":{"n":"MAMANI MAMANI ANA LIZBETH","ru":"200053883","ci":"10078283","f":"79","o":"APROBADO"},"200077137|13828296":{"n":"Mamani Mamani Deyvis Juan","ru":"200077137","ci":"13828296","f":"71","o":"APROBADO"},"200052696|12635845":{"n":"MAMANI MAYTA RAY ALFREDO","ru":"200052696","ci":"12635845","f":"46","o":"2º TURNO"},"200088601|6977278":{"n":"MAMANI QUENALLATA ADALIT","ru":"200088601","ci":"6977278","f":"68","o":"APROBADO"},"200076117|14423791":{"n":"MAMANI QUISPE KAMILA KELLY","ru":"200076117","ci":"14423791","f":"69","o":"APROBADO"},"200075272|12957488":{"n":"MAMANI SAMO XIMENA","ru":"200075272","ci":"12957488","f":"68","o":"APROBADO"},"200088208|12544258":{"n":"MAMANI TINTAYA BERNABE JUNIOR","ru":"200088208","ci":"12544258","f":"83","o":"APROBADO"},"200092253|12891524":{"n":"MAMANI YANA RACIEL ORIANA","ru":"200092253","ci":"12891524","f":"79","o":"APROBADO"},"200078522|10077872":{"n":"Maquera Oviedo Jonathan Saul","ru":"200078522","ci":"10077872","f":"71","o":"APROBADO"},"200088103|6802841":{"n":"MAQUERA TICONA MARLENY","ru":"200088103","ci":"6802841","f":"74","o":"APROBADO"},"200087757|14529841":{"n":"MARCA ZARATE YAMILEE ROSSIO","ru":"200087757","ci":"14529841","f":"71","o":"APROBADO"},"200092687|7333941":{"n":"MARTINEZ VEGA CLAUDIA ANDREA","ru":"200092687","ci":"7333941","f":"76","o":"APROBADO"},"200088999|12896501":{"n":"MASCO ARUQUIPA MAGDIEL NELSON","ru":"200088999","ci":"12896501","f":"64","o":"APROBADO"},"200088248|13696615":{"n":"MAYTA ZAPANA YOJHAN REINER","ru":"200088248","ci":"13696615","f":"77","o":"APROBADO"},"200052689|13308327":{"n":"MAYTA MAMANI EVER","ru":"200052689","ci":"13308327","f":"68","o":"APROBADO"},"200088731|7056231":{"n":"MEJIA GOMEZ ORLANDO APOLO","ru":"200088731","ci":"7056231","f":"72","o":"APROBADO"},"200090123|8444918":{"n":"MENDOZA PERALTA YULIANA CIELO","ru":"200090123","ci":"8444918","f":"80","o":"APROBADO"},"200064808|6887248":{"n":"MOLINA FLORES MAGDALENA","ru":"200064808","ci":"6887248","f":"0","o":"INHABILITADO"},"200028555|6062604":{"n":"Mollericona Laura Yarmila Lisseth","ru":"200028555","ci":"6062604","f":"68","o":"APROBADO"},"8002436|2410748":{"n":"MOLLO MARTINEZ VICTORIA","ru":"8002436","ci":"2410748","f":"55","o":"APROBADO"},"200088440|14416897":{"n":"MOLLO CHAVEZ JOSUE IGNACIO","ru":"200088440","ci":"14416897","f":"71","o":"APROBADO"},"200087587|12865170":{"n":"MONTIEL CONDORI VANESSA","ru":"200087587","ci":"12865170","f":"69","o":"APROBADO"},"200087659|12511359":{"n":"MULLISACA MAMANI MARCO ANTONIO","ru":"200087659","ci":"12511359","f":"65","o":"APROBADO"},"200057862|9177808":{"n":"NATTE OYE JULIA","ru":"200057862","ci":"9177808","f":"67","o":"APROBADO"},"200076111|14180391":{"n":"NINA LECOÑA DAMARIS BELEN","ru":"200076111","ci":"14180391","f":"61","o":"APROBADO"},"200054212|9911136":{"n":"NINA APAZA MICHEL ASLIN","ru":"200054212","ci":"9911136","f":"0","o":"INHABILITADO"},"200010479|11545635":{"n":"NINACHOQUE QUISPE RODRIGO","ru":"200010479","ci":"11545635","f":"0","o":"INHABILITADO"},"200076467|10087657":{"n":"NINAJA LUQUE PAMELA","ru":"200076467","ci":"10087657","f":"68","o":"APROBADO"},"200088852|14124153":{"n":"NOGUERA MACHACA KEVIN  SAUL","ru":"200088852","ci":"14124153","f":"76","o":"APROBADO"},"200065316|12571680":{"n":"OJEDA MAMANI DAYANA JHESICA","ru":"200065316","ci":"12571680","f":"0","o":"INHABILITADO"},"200075345|9946702":{"n":"OSKO MAMANI NAYLA GABRIELA","ru":"200075345","ci":"9946702","f":"82","o":"APROBADO"},"200065302|9968530":{"n":"PACHECO CALLE NILDA ROXANA","ru":"200065302","ci":"9968530","f":"82","o":"APROBADO"},"200075537|11060458":{"n":"PACO MAMANI ALEX JONATAN","ru":"200075537","ci":"11060458","f":"74","o":"APROBADO"},"200089643|9918129":{"n":"PACO AVENDAÑO JOSE ALEJANDRO","ru":"200089643","ci":"9918129","f":"69","o":"APROBADO"},"200075281|13212587":{"n":"Paco Tarqui Silvia","ru":"200075281","ci":"13212587","f":"82","o":"APROBADO"},"200087944|12424668":{"n":"PAILLO QUISPE JOSEPH ARIEL","ru":"200087944","ci":"12424668","f":"75","o":"APROBADO"},"200088763|9960079":{"n":"PAJSI CALLISAYA YESELY","ru":"200088763","ci":"9960079","f":"78","o":"APROBADO"},"200076624|10928758":{"n":"PALOMINO ALVAREZ KEVIN ANDRE","ru":"200076624","ci":"10928758","f":"80","o":"APROBADO"},"200092689|13603992":{"n":"PAREDES COILLO ELMER","ru":"200092689","ci":"13603992","f":"69","o":"APROBADO"},"200064775|8435938":{"n":"PARRAGA LOPEZ GABRIELA","ru":"200064775","ci":"8435938","f":"76","o":"APROBADO"},"200087571|10066604":{"n":"PATTY CALLISAYA JHEANETH MARIBEL","ru":"200087571","ci":"10066604","f":"70","o":"APROBADO"},"200088631|14738917":{"n":"patzi guarachi alizon cadia","ru":"200088631","ci":"14738917","f":"75","o":"APROBADO"},"200076074|9223012":{"n":"PATZI LINO NICOL VANIA","ru":"200076074","ci":"9223012","f":"77","o":"APROBADO"},"200064781|13147684":{"n":"PAYLLO CALLE STEVEN MISAEL","ru":"200064781","ci":"13147684","f":"81","o":"APROBADO"},"200075333|16288389":{"n":"PERALES MOLLERICONA MARISOL","ru":"200075333","ci":"16288389","f":"73","o":"APROBADO"},"200076031|9920128":{"n":"Polo Marupa Israel Osvaldo","ru":"200076031","ci":"9920128","f":"68","o":"APROBADO"},"200000462|10934586":{"n":"POMA MAMANI LUIS","ru":"200000462","ci":"10934586","f":"74","o":"APROBADO"},"200088823|12701318":{"n":"Poma Rodriguez Jhon Daniel","ru":"200088823","ci":"12701318","f":"67","o":"APROBADO"},"200088730|11083127":{"n":"QUENTA SUNTURA JUAN JOSE","ru":"200088730","ci":"11083127","f":"77","o":"APROBADO"},"200089001|9938191":{"n":"QUINO MAIDANA ANGELES ROXANA","ru":"200089001","ci":"9938191","f":"79","o":"APROBADO"},"200087918|10099078":{"n":"quiñones coa alba ligia","ru":"200087918","ci":"10099078","f":"79","o":"APROBADO"},"200088657|13084875":{"n":"QUIRHUA QUISBERT MARILUZ","ru":"200088657","ci":"13084875","f":"76","o":"APROBADO"},"200065297|12542612":{"n":"QUISBERT ARCE ODALIS BELEN","ru":"200065297","ci":"12542612","f":"67","o":"APROBADO"},"200088682|10086435":{"n":"Quispe Ajata Gisela","ru":"200088682","ci":"10086435","f":"77","o":"APROBADO"},"200088304|13435607":{"n":"QUISPE ALANOCA ALAN MAYCOL","ru":"200088304","ci":"13435607","f":"70","o":"APROBADO"},"200051993|12988532":{"n":"QUISPE COLQUEHUANCA MARCIA","ru":"200051993","ci":"12988532","f":"76","o":"APROBADO"},"200076301|9996794":{"n":"Quispe Condori Dirza","ru":"200076301","ci":"9996794","f":"75","o":"APROBADO"},"200076179|14555597":{"n":"QUISPE CORNEJO GUADALUPE NIROSLAVA","ru":"200076179","ci":"14555597","f":"72","o":"APROBADO"},"200088762|10091424":{"n":"QUISPE FLORES JUDITH FRANCINIA","ru":"200088762","ci":"10091424","f":"77","o":"APROBADO"},"200088081|11090507":{"n":"QUISPE MACHACA VICTOR ALVARO","ru":"200088081","ci":"11090507","f":"72","o":"APROBADO"},"200088374|10072234":{"n":"QUISPE MAMANI JESSICA NATALY","ru":"200088374","ci":"10072234","f":"78","o":"APROBADO"},"200076103|11060536":{"n":"QUISPE MORAN MASHIEL","ru":"200076103","ci":"11060536","f":"68","o":"APROBADO"},"200088608|13631566":{"n":"Quispe Quispe Ruben","ru":"200088608","ci":"13631566","f":"78","o":"APROBADO"},"200088768|13797101":{"n":"QUISPE VARGAS WILDER","ru":"200088768","ci":"13797101","f":"65","o":"APROBADO"},"200065584|12638371":{"n":"QUISPE ALANOCA BARBARA JASIEL","ru":"200065584","ci":"12638371","f":"73","o":"APROBADO"},"200076051|9102116":{"n":"Quispe Callisaya Silvia","ru":"200076051","ci":"9102116","f":"73","o":"APROBADO"},"200088735|12539952":{"n":"QUISPE CONDORI MARLENE","ru":"200088735","ci":"12539952","f":"84","o":"APROBADO"},"200088811|14042125":{"n":"quispe illanes oliver rimer","ru":"200088811","ci":"14042125","f":"77","o":"APROBADO"},"200065593|13741003":{"n":"QUISPE LIMACHI JUAN RODRIGO","ru":"200065593","ci":"13741003","f":"69","o":"APROBADO"},"200087661|10033682":{"n":"QUISPE MAMANI CRISTHIAN","ru":"200087661","ci":"10033682","f":"86","o":"APROBADO"},"200093836|E-17643216":{"n":"QUISPE QUISPE OMAR ESTEBAN","ru":"200093836","ci":"E-17643216","f":"86","o":"APROBADO"},"200040729|13605721":{"n":"QUISPE TOLA JUDITH","ru":"200040729","ci":"13605721","f":"0","o":"INHABILITADO"},"200088078|9218629":{"n":"QUISPE VARGAS THAIS","ru":"200088078","ci":"9218629","f":"79","o":"APROBADO"},"200076157|9886940":{"n":"QUISPE YUJRA JHONZMAR","ru":"200076157","ci":"9886940","f":"80","o":"APROBADO"},"200087590|9998175":{"n":"QUISPE YUJRA YOHEL","ru":"200087590","ci":"9998175","f":"82","o":"APROBADO"},"200088109|11079703":{"n":"RAMOS MAMANI NATHALY DAYANA","ru":"200088109","ci":"11079703","f":"76","o":"APROBADO"},"200064886|9154635":{"n":"RODRIGUEZ CHUQUIMIA WENDY MARCELA","ru":"200064886","ci":"9154635","f":"70","o":"APROBADO"},"200086771|10032286":{"n":"RODRIGUEZ FLORES JHEFERSON PIERO","ru":"200086771","ci":"10032286","f":"77","o":"APROBADO"},"200077007|12988655":{"n":"RODRIGUEZ ALANES JOSTEIN WILLIAM","ru":"200077007","ci":"12988655","f":"64","o":"APROBADO"},"200076226|11097349":{"n":"ROMERO GUTIERREZ CENIA","ru":"200076226","ci":"11097349","f":"62","o":"APROBADO"},"200088640|12894481":{"n":"ROMERO CANAZA CRISTIAN","ru":"200088640","ci":"12894481","f":"73","o":"APROBADO"},"200052725|11088229":{"n":"SAAVEDRA LLANQUI NOEMI RAQUEL","ru":"200052725","ci":"11088229","f":"64","o":"APROBADO"},"200088623|13493961":{"n":"Salgado Cachi Sara Elizabeth","ru":"200088623","ci":"13493961","f":"80","o":"APROBADO"},"200077996|9062484":{"n":"SANGA ALANOCA ALVARO","ru":"200077996","ci":"9062484","f":"71","o":"APROBADO"},"200088619|13083525":{"n":"sea alvarado neyla abigail","ru":"200088619","ci":"13083525","f":"77","o":"APROBADO"},"200076002|15065381":{"n":"silva pari rosymar","ru":"200076002","ci":"15065381","f":"81","o":"APROBADO"},"200088691|14617473":{"n":"Sirpa Mendoza Carlos Fernando","ru":"200088691","ci":"14617473","f":"72","o":"APROBADO"},"200064664|9981476":{"n":"SORIA CHOQUE MICHEL ANGEL","ru":"200064664","ci":"9981476","f":"0","o":"INHABILITADO"},"200088057|13342635":{"n":"SUAREZ ACUÑA MIGUEL ANGEL","ru":"200088057","ci":"13342635","f":"77","o":"APROBADO"},"10035042|6898255":{"n":"SURCO GUACHALLA ROSMERY","ru":"10035042","ci":"6898255","f":"0","o":"INHABILITADO"},"200075322|9086280":{"n":"SURCO VELA MELANY NORKA","ru":"200075322","ci":"9086280","f":"62","o":"APROBADO"},"200076088|8218004":{"n":"Surco Huallpa Daniela Anahi","ru":"200076088","ci":"8218004","f":"81","o":"APROBADO"},"200075947|11060591":{"n":"SUXO MAYTA JHOEL JHAMIL","ru":"200075947","ci":"11060591","f":"64","o":"APROBADO"},"200089211|10098486":{"n":"TANCARA CHIPANA KAREN MICHELLE","ru":"200089211","ci":"10098486","f":"74","o":"APROBADO"},"200037900|9972931":{"n":"TAPIA CONDE LUIS ALBERTO","ru":"200037900","ci":"9972931","f":"79","o":"APROBADO"},"200076231|12450479":{"n":"TARQUI MAMANI YOLA TANIA","ru":"200076231","ci":"12450479","f":"67","o":"APROBADO"},"200065509|12575014":{"n":"TARQUI ROJAS LIZBETH","ru":"200065509","ci":"12575014","f":"76","o":"APROBADO"},"200088817|12734170":{"n":"TARQUINO PACO LIMBERT RICARDO","ru":"200088817","ci":"12734170","f":"66","o":"APROBADO"},"200088866|6977360":{"n":"TICONA ARUQUIPA CARLA BETZABE","ru":"200088866","ci":"6977360","f":"75","o":"APROBADO"},"200010022|9873420":{"n":"TICONA CONDORI RENE LUCIANO","ru":"200010022","ci":"9873420","f":"71","o":"APROBADO"},"200088930|9169072":{"n":"TINTA MAMANI DAVID","ru":"200088930","ci":"9169072","f":"88","o":"APROBADO"},"200088617|13116493":{"n":"TINTAYA MOLLEHUANCA AYDE","ru":"200088617","ci":"13116493","f":"80","o":"APROBADO"},"200064979|10099135":{"n":"TITO PACO ADRIAN","ru":"200064979","ci":"10099135","f":"73","o":"APROBADO"},"200087758|11140618":{"n":"TOLA FERNANDEZ ALEXANDRA PATRICIA","ru":"200087758","ci":"11140618","f":"68","o":"APROBADO"},"200075323|8358462":{"n":"TORREZ PACO ALISON","ru":"200075323","ci":"8358462","f":"0","o":"INHABILITADO"},"200088358|13753055":{"n":"TROCHE MALDONADO BRANDON ADRIAN","ru":"200088358","ci":"13753055","f":"73","o":"APROBADO"},"200077101|E-17355621":{"n":"TURPO PINTO CHRISTIAN","ru":"200077101","ci":"E-17355621","f":"58","o":"APROBADO"},"200072181|15275199":{"n":"UGARTE ARUQUIPA BEYMAR SIMON","ru":"200072181","ci":"15275199","f":"79","o":"APROBADO"},"200079518|11542503":{"n":"ULURI MAMANI ROSS MARY","ru":"200079518","ci":"11542503","f":"64","o":"APROBADO"},"200076441|11542505":{"n":"ULURI MAMANI JUAN GABRIEL","ru":"200076441","ci":"11542505","f":"70","o":"APROBADO"},"200088001|11071358":{"n":"Ururi Sanchez Wara Belen","ru":"200088001","ci":"11071358","f":"73","o":"APROBADO"},"200040776|9099900":{"n":"USNAYO CAYO NIURKA KAREN","ru":"200040776","ci":"9099900","f":"61","o":"APROBADO"},"200088815|13797046":{"n":"Uturunco Peralta Deysi  Wara","ru":"200088815","ci":"13797046","f":"73","o":"APROBADO"},"200088846|9896192":{"n":"Valencia Condori Jhessyka Hana","ru":"200088846","ci":"9896192","f":"77","o":"APROBADO"},"200088615|9889156":{"n":"VALERO CALLE LIMBER ROLY","ru":"200088615","ci":"9889156","f":"65","o":"APROBADO"},"200076676|9070281":{"n":"Vargas Carrillo Jorge Luis","ru":"200076676","ci":"9070281","f":"43","o":"2º TURNO"},"200088732|7037743":{"n":"VARGAS MAMANI VANESSA","ru":"200088732","ci":"7037743","f":"80","o":"APROBADO"},"200076028|13438986":{"n":"VELASCO CHALLCO CATHERYN MISHEL","ru":"200076028","ci":"13438986","f":"84","o":"APROBADO"},"200075228|14199793":{"n":"VILLASANTI YANARICO CARLA YESICA","ru":"200075228","ci":"14199793","f":"62","o":"APROBADO"},"200088139|8314940":{"n":"Villazante Salguero Nayeli Belen","ru":"200088139","ci":"8314940","f":"77","o":"APROBADO"},"200064941|13741031":{"n":"VILLCA CRUZ JHOSELIN CAROLINA","ru":"200064941","ci":"13741031","f":"77","o":"APROBADO"},"200087778|10074998":{"n":"YANA PACHAJAYA ARIEL","ru":"200087778","ci":"10074998","f":"73","o":"APROBADO"},"200087893|13790868":{"n":"YANA AVILE DAFNE AYELEN","ru":"200087893","ci":"13790868","f":"82","o":"APROBADO"},"200088766|15180533":{"n":"YAPO ARIAS JOEL DAVID","ru":"200088766","ci":"15180533","f":"71","o":"APROBADO"},"200088702|13847423":{"n":"YUJRA CHIPANA RUBEN","ru":"200088702","ci":"13847423","f":"75","o":"APROBADO"},"200076166|9870718":{"n":"YUJRA MAMANI LIZETH DANIELA","ru":"200076166","ci":"9870718","f":"80","o":"APROBADO"},"200088102|13212788":{"n":"YUJRA CHIPANA DAMARIS KEYLA","ru":"200088102","ci":"13212788","f":"0","o":"INHABILITADO"},"200086854|11074811":{"n":"YUJRA HUANCA ALEJANDRA","ru":"200086854","ci":"11074811","f":"69","o":"APROBADO"},"200076185|12605991":{"n":"YUJRA ULO CINTHIA ROCIO","ru":"200076185","ci":"12605991","f":"85","o":"APROBADO"},"200088668|13552712":{"n":"ZAPANA QUISPE JOEL EZEQUIEL","ru":"200088668","ci":"13552712","f":"72","o":"APROBADO"},"200077054|10020608":{"n":"ZEBALLOS ALANOCA SHIRLEY GABY","ru":"200077054","ci":"10020608","f":"91","o":"APROBADO"}};
+
+    const form = document.getElementById('consultaForm');
+    const inputMatricula = document.getElementById('matricula');
+    const inputCi = document.getElementById('ci');
+    const btnLimpiar = document.getElementById('btnLimpiar');
+    const resultadoDiv = document.getElementById('resultado');
+
+    function normalizarTexto(valor) {
+      return (valor || '').toString().trim().toUpperCase().replace(/\s+/g, '');
+    }
+
+    function obtenerClaseObservacion(obs) {
+      const texto = obs.toUpperCase();
+      if (texto.includes('APROBADO')) return 'obs-aprobado';
+      if (texto.includes('TURNO')) return 'obs-2turno';
+      return 'obs-inhabilitado';
+    }
+
+    function escaparHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const ru = normalizarTexto(inputMatricula.value);
+      const ci = normalizarTexto(inputCi.value);
+
+      if (!ru || !ci) {
+        resultadoDiv.className = 'result-box result-error visible';
+        resultadoDiv.innerHTML = '<strong>Datos incompletos:</strong> Por favor, ingrese tanto su Matrícula (R.U.) como su Carnet de Identidad (C.I.).';
+        return;
+      }
+
+      let estudiante = REGISTROS[ru + '|' + ci];
+
+      // Búsqueda flexible en caso de C.I. extranjero con o sin guion (ej. E17389815 vs E-17389815)
+      if (!estudiante && ci.startsWith('E') && !ci.startsWith('E-')) {
+        const ciConGuion = 'E-' + ci.slice(1);
+        estudiante = REGISTROS[ru + '|' + ciConGuion];
+      }
+
+      if (!estudiante) {
+        resultadoDiv.className = 'result-box result-error visible';
+        resultadoDiv.innerHTML = '<strong>Registro no encontrado:</strong> La combinación de Matrícula (R.U.) y Carnet de Identidad (C.I.) no coincide con ningún estudiante registrado. Verifique ambos datos e intente nuevamente.';
+        return;
+      }
+
+      const claseObs = obtenerClaseObservacion(estudiante.o);
+
+      resultadoDiv.className = 'result-box result-card visible';
+      resultadoDiv.innerHTML = `
+        <div class="student-meta">
+          <div class="student-name">${escaparHtml(estudiante.n)}</div>
+          <div class="student-ids">Matrícula (R.U.): <strong>${escaparHtml(estudiante.ru)}</strong> &bull; C.I.: <strong>${escaparHtml(estudiante.ci)}</strong></div>
+        </div>
+        <div class="metrics">
+          <div class="metric-item">
+            <span class="metric-label">Nota Final de Fisiopatología</span>
+            <span class="grade-value">${escaparHtml(estudiante.f)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Observación</span>
+            <span class="obs-badge ${claseObs}">${escaparHtml(estudiante.o)}</span>
+          </div>
+        </div>
+      `;
+    });
+
+    btnLimpiar.addEventListener('click', function () {
+      inputMatricula.value = '';
+      inputCi.value = '';
+      resultadoDiv.className = 'result-box';
+      resultadoDiv.innerHTML = '';
+      inputMatricula.focus();
+    });
+  </script>
+</body>
+</html>
