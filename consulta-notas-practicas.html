@@ -3,122 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta de Notas de Prácticas y ECOE</title>
+  <title>Consulta de Notas de Práctica - Fisiopatología</title>
   <style>
     :root {
       --primary: #0f4c81;
-      --primary-hover: #0b3a63;
-      --bg: #f3f6f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --primary-dark: #0a355c;
+      --accent: #1d70b8;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
       --border: #cbd5e1;
-      --success-bg: #f0fdf4;
-      --success-border: #bbf7d0;
-      --accent: #0284c7;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
+      --highlight-bg: #eff6ff;
+      --highlight-border: #bfdbfe;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --err-border: #fca5a5;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 1.25rem;
     }
 
     .container {
       width: 100%;
       max-width: 520px;
-      background: var(--card);
+      background: var(--card-bg);
       border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.08);
+      box-shadow: 0 10px 25px -5px rgba(15, 76, 129, 0.12), 0 8px 10px -6px rgba(15, 76, 129, 0.08);
       overflow: hidden;
       border: 1px solid #e2e8f0;
     }
 
     .header {
-      background: linear-gradient(135deg, var(--primary), #1d6fa5);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #ffffff;
-      padding: 28px 24px;
+      padding: 1.75rem 1.5rem;
       text-align: center;
     }
 
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
     .header h1 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
     }
 
     .header p {
-      font-size: 0.9rem;
-      opacity: 0.9;
+      font-size: 0.875rem;
+      color: #cbd5e1;
     }
 
     .body {
-      padding: 24px;
+      padding: 1.75rem 1.5rem;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 1.15rem;
     }
 
     label {
       display: block;
       font-size: 0.875rem;
       font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
     }
 
-    input {
+    input[type="text"] {
       width: 100%;
-      padding: 12px 14px;
+      padding: 0.75rem 0.9rem;
       font-size: 1rem;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
+      color: var(--text-main);
+      background-color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
-    input:focus {
+    input[type="text"]:focus {
+      outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 112, 184, 0.15);
     }
 
     .hint {
       font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
     }
 
-    .actions {
+    .btn-group {
       display: flex;
-      gap: 10px;
-      margin-top: 20px;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
     }
 
     button {
-      flex: 1;
-      padding: 12px 16px;
-      font-size: 1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
       font-weight: 600;
       border: none;
       border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.05s;
+      padding: 0.8rem 1rem;
+      transition: background-color 0.2s, transform 0.1s;
     }
 
     button:active {
@@ -126,42 +141,30 @@
     }
 
     .btn-primary {
+      flex: 2;
       background-color: var(--primary);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background-color: var(--primary-hover);
+      background-color: var(--primary-dark);
     }
 
     .btn-secondary {
+      flex: 1;
       background-color: #e2e8f0;
-      color: #334155;
-      flex: 0.45;
+      color: var(--text-main);
     }
 
     .btn-secondary:hover {
       background-color: #cbd5e1;
     }
 
-    .alert-error {
+    .result-box {
+      margin-top: 1.5rem;
+      border-radius: 12px;
+      padding: 1.25rem;
       display: none;
-      margin-top: 18px;
-      padding: 12px 14px;
-      background-color: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    .result-card {
-      display: none;
-      margin-top: 22px;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 20px;
       animation: fadeIn 0.25s ease-out;
     }
 
@@ -170,217 +173,236 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .student-info {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 16px;
+    .result-box.visible {
+      display: block;
     }
 
-    .student-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
+    .result-error {
+      background-color: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .result-card {
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
     }
 
     .student-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
     }
 
-    .grades-grid {
+    .student-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .student-ids {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 0.75rem;
     }
 
-    .grade-box {
-      background: #f8fafc;
+    .metric-item {
+      background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 10px;
+      border-radius: 10px;
+      padding: 0.85rem 0.6rem;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
 
-    .grade-box.total {
-      background: var(--success-bg);
-      border-color: var(--success-border);
+    .metric-item.total {
+      background: var(--highlight-bg);
+      border: 1.5px solid var(--highlight-border);
     }
 
-    .grade-label {
-      font-size: 0.72rem;
+    .metric-label {
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
     }
 
-    .grade-box.total .grade-label {
-      color: #15803d;
+    .metric-item.total .metric-label {
+      color: var(--primary-dark);
     }
 
     .grade-value {
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      color: var(--text);
+      color: var(--text-main);
+      line-height: 1.15;
     }
 
-    .grade-box.total .grade-value {
-      color: #166534;
+    .metric-item.total .grade-value {
+      font-size: 1.85rem;
+      color: var(--primary);
     }
 
-    .grade-value.text-status {
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding-top: 4px;
+    .grade-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      font-weight: 600;
     }
 
     .footer {
-      margin-top: 16px;
-      font-size: 0.78rem;
-      color: var(--muted);
       text-align: center;
+      padding: 0 1.5rem 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     @media (max-width: 440px) {
-      .grades-grid {
+      .metrics {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Consulta de Notas</h1>
-      <p>Prácticas, ECOE y Total sobre 40 puntos</p>
-    </div>
+  <main class="container">
+    <header class="header">
+      <div class="header-badge">Cátedra de Fisiopatología</div>
+      <h1>Consulta de Notas de Práctica</h1>
+      <p>Ingrese su Matrícula (R.U.) y Carnet de Identidad</p>
+    </header>
 
-    <div class="body">
-      <form id="consultaForm" autocomplete="off">
+    <section class="body">
+      <form id="consultaForm" novalidate>
         <div class="form-group">
-          <label for="matricula">Matrícula / Registro Universitario (R.U.)</label>
-          <input type="text" id="matricula" placeholder="Ej. 200075472" required />
+          <label for="matricula">Matrícula Universitaria (R.U.)</label>
+          <input
+            type="text"
+            id="matricula"
+            name="matricula"
+            placeholder="Ej. 200075472"
+            autocomplete="off"
+            required
+          />
         </div>
 
         <div class="form-group">
           <label for="ci">Carnet de Identidad (C.I.)</label>
-          <input type="text" id="ci" placeholder="Ej. 13828562 o E-17389815" required />
-          <div class="hint">Ingrese su número de carnet tal como figura en su registro (sin extensión de departamento).</div>
+          <input
+            type="text"
+            id="ci"
+            name="ci"
+            placeholder="Ej. 13828562 o E-17389815"
+            autocomplete="off"
+            required
+          />
+          <div class="hint">Ingrese su número de C.I. tal como figura en su registro (sin extensión departamental, salvo prefijo E- si corresponde).</div>
         </div>
 
-        <div class="actions">
+        <div class="btn-group">
           <button type="submit" class="btn-primary">Consultar Notas</button>
           <button type="button" id="btnLimpiar" class="btn-secondary">Limpiar</button>
         </div>
       </form>
 
-      <div id="errorMsg" class="alert-error">
-        No se encontró ningún estudiante con esa combinación de Matrícula (R.U.) y Carnet de Identidad. Verifique sus datos e intente nuevamente.
-      </div>
+      <div id="resultado" class="result-box" role="region" aria-live="polite"></div>
+    </section>
 
-      <div id="resultCard" class="result-card">
-        <div class="student-info">
-          <div class="student-name" id="resNombre"></div>
-          <div class="student-meta">
-            <span><strong>R.U.:</strong> <span id="resRu"></span></span>
-            <span><strong>C.I.:</strong> <span id="resCi"></span></span>
-            <span><strong>Grupo:</strong> <span id="resGrupo"></span></span>
-          </div>
-        </div>
-
-        <div class="grades-grid">
-          <div class="grade-box">
-            <div class="grade-label">Nota de Práctica</div>
-            <div class="grade-value" id="resPractica"></div>
-          </div>
-          <div class="grade-box">
-            <div class="grade-label">Nota del ECOE</div>
-            <div class="grade-value" id="resEcoe"></div>
-          </div>
-          <div class="grade-box total">
-            <div class="grade-label">Total Prácticas (T/40)</div>
-            <div class="grade-value" id="resTotal"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer">
-    Sistema de consulta individual de calificaciones
-  </div>
+    <footer class="footer">
+      Verifique que ambos datos coincidan con su inscripción oficial.
+    </footer>
+  </main>
 
   <script>
-    const ESTUDIANTES = [{"ru": "200075472", "ci": "13828562", "nombre": "FLORES AMILCAR JHONATAN", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200064965", "ci": "9027422", "nombre": "ABENDAÑO CALLISAYA ERIKA BRISA", "grupo": "B5", "practica": "23", "ecoe": "7", "total": "30"}, {"ru": "200089610", "ci": "14479852", "nombre": "Achu Quispe Jose Armando", "grupo": "B4", "practica": "20,1", "ecoe": "5", "total": "24,6"}, {"ru": "200079567", "ci": "E-17389815", "nombre": "AGUILAR ESTAÑA YELKA ESMERALDA", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200077333", "ci": "10084711", "nombre": "AJPE VASQUEZ WILLIAM SIMON", "grupo": "A3", "practica": "17,6", "ecoe": "10", "total": "27,6"}, {"ru": "200052685", "ci": "10913541", "nombre": "ALA PAHE KAREN EVELYN", "grupo": "B5", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200088634", "ci": "13969870", "nombre": "ALANOCA CHOQUETARQUI ARIADNE", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088277", "ci": "9161248", "nombre": "ALANOCA HUALLPARA RODRIGO", "grupo": "A2", "practica": "24", "ecoe": "7", "total": "31"}, {"ru": "200075510", "ci": "10093553", "nombre": "ALANOCA CALLA MARLENE", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200075319", "ci": "13676358", "nombre": "ALANOCA COCHE TATIANA AOREA", "grupo": "B4", "practica": "29,2", "ecoe": "5", "total": "31,7"}, {"ru": "200077047", "ci": "14021507", "nombre": "ALANOCA QUISPE JHONATAN ISRAEL", "grupo": "B5", "practica": "22", "ecoe": "6", "total": "28"}, {"ru": "200089546", "ci": "13796763", "nombre": "ALANOCA QUISPE LEYZA IBETH", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200088233", "ci": "9955052", "nombre": "ALARCON CADENA ROSALIA", "grupo": "B6", "practica": "27", "ecoe": "9", "total": "36"}, {"ru": "200088473", "ci": "12831208", "nombre": "ALBERTO QUISPE JOSE DAVID", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200088372", "ci": "14157290", "nombre": "ALCON QUISPE YACSON CRISTOBAL", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088664", "ci": "10025627", "nombre": "Alejo Gutierrez Jhon Americo", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088737", "ci": "13314561", "nombre": "ALEJO LIMACHI BERTHA ARACELY", "grupo": "B4", "practica": "28,9", "ecoe": "5", "total": "32,4"}, {"ru": "200075242", "ci": "12391890", "nombre": "Alvarez Sinche Doris Esther", "grupo": "A3", "practica": "23,1", "ecoe": "9", "total": "32,1"}, {"ru": "200088686", "ci": "9257169", "nombre": "ALVAREZ QUISBERT ABEL", "grupo": "B4", "practica": "28,6", "ecoe": "8", "total": "36,6"}, {"ru": "200076165", "ci": "9915461", "nombre": "Ancasi Killa Maria Elizabeth", "grupo": "B5", "practica": "24", "ecoe": "7", "total": "31"}, {"ru": "200075473", "ci": "9192785", "nombre": "APAZA CONDORI MARIELA BLANCA", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088661", "ci": "13626392", "nombre": "APAZA LLANQUE NIRZA", "grupo": "A2", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200064741", "ci": "7003691", "nombre": "APAZA QUISPE ALISON DANIELA", "grupo": "A3", "practica": "14", "ecoe": "7,5", "total": "21,5"}, {"ru": "200076113", "ci": "9162633", "nombre": "APAZA TORREZ LICETH ERIKA", "grupo": "A3", "practica": "16,6", "ecoe": "7,5", "total": "24,1"}, {"ru": "200088605", "ci": "9189888", "nombre": "APAZA CALCINA CAROLINA", "grupo": "B4", "practica": "22,6", "ecoe": "5", "total": "23,1"}, {"ru": "15000676", "ci": "9885258", "nombre": "APAZA CALCINA JUAN CARLOS", "grupo": "B5", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200088912", "ci": "12860524", "nombre": "apaza coronel jorge luis", "grupo": "B5", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200076049", "ci": "13815204", "nombre": "APAZA HUASCO MERY YULIANA", "grupo": "B5", "practica": "24", "ecoe": "7", "total": "31"}, {"ru": "200076230", "ci": "11089560", "nombre": "APAZA MAYTA YASID ABIGAIL", "grupo": "B6", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200076071", "ci": "10033176", "nombre": "APAZA QUISPE GLADYS", "grupo": "B4", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200075282", "ci": "9976203", "nombre": "APAZA YANA IVAN DEYVID", "grupo": "B4", "practica": "28,2", "ecoe": "5", "total": "31,7"}, {"ru": "200089609", "ci": "10080222", "nombre": "Apaza Yujra Kennet Freddy", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200088627", "ci": "13371697", "nombre": "ARAOZ COAQUIRA HASLY MELANY", "grupo": "A1", "practica": "27", "ecoe": "8", "total": "35"}, {"ru": "200042675", "ci": "9927606", "nombre": "ARNAO QUISPE RODRIGO", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200088874", "ci": "9068546", "nombre": "ARO MAMANI CELIA", "grupo": "B4", "practica": "27,4", "ecoe": "5", "total": "30,9"}, {"ru": "200088362", "ci": "14020835", "nombre": "AROATA PLATA MELANI", "grupo": "B5", "practica": "25", "ecoe": "5", "total": "30"}, {"ru": "200088638", "ci": "9168161", "nombre": "Aruquipa Limachi Orlando", "grupo": "A2", "practica": "22", "ecoe": "7", "total": "29"}, {"ru": "200088344", "ci": "9169071", "nombre": "ARUQUIPA CONDORI JHOSSELYN", "grupo": "B5", "practica": "26", "ecoe": "4", "total": "30"}, {"ru": "200088655", "ci": "13276496", "nombre": "AVENDAÑO PEREZ MARY HELEN", "grupo": "B5", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200088819", "ci": "14677065", "nombre": "BARRETO SANTOS ISRAEL", "grupo": "A2", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200092252", "ci": "9135268", "nombre": "BAUTISTA CONDE ANTONY SERGIO", "grupo": "A1", "practica": "25", "ecoe": "Sin nota", "total": "25"}, {"ru": "200065378", "ci": "10033994", "nombre": "BAUTISTA HUANQUIRI ELIZABETH", "grupo": "B4", "practica": "26,3", "ecoe": "5", "total": "27,3"}, {"ru": "200055361", "ci": "12991140", "nombre": "BLANCO CRUZ CAMILA  ARIANA", "grupo": "B4", "practica": "27,6", "ecoe": "5", "total": "29,6"}, {"ru": "200064789", "ci": "12927884", "nombre": "BLANCO CRUZ JAIRO ARON", "grupo": "B4", "practica": "24,5", "ecoe": "5", "total": "25,5"}, {"ru": "200076152", "ci": "9193856", "nombre": "bonifacio cochi sandy yasmin", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088938", "ci": "15092049", "nombre": "CABEZAS MAMANI YOBANI", "grupo": "A2", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200075317", "ci": "13025018", "nombre": "CACHI COLQUE JHOSELIN", "grupo": "B5", "practica": "24", "ecoe": "4", "total": "28"}, {"ru": "200088666", "ci": "12928230", "nombre": "CAHUANA LOPEZ CONNY ROMINA", "grupo": "A2", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200076136", "ci": "12990205", "nombre": "CALCINA CONDORI RONALD", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200088596", "ci": "14484758", "nombre": "CALDERON CHIPANA DILAN JULIO", "grupo": "B4", "practica": "28,2", "ecoe": "8,5", "total": "36,7"}, {"ru": "200087917", "ci": "13630607", "nombre": "CALIZAYA BARRA KEVIN JHONNATAN", "grupo": "B5", "practica": "25", "ecoe": "4", "total": "29"}, {"ru": "200075365", "ci": "9247123", "nombre": "Calla Ninaconde Mashiel", "grupo": "B5", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200087915", "ci": "14629596", "nombre": "CALLE BENITO GABRIELA ALEJANDRA", "grupo": "A3", "practica": "14,6", "ecoe": "6", "total": "20,6"}, {"ru": "200066503", "ci": "13992699", "nombre": "CALLE COARITE MARIELA", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200088595", "ci": "13317762", "nombre": "Callisaya Condori Ronald", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088241", "ci": "14400392", "nombre": "CALLISAYA ACERO EDDY IVAN", "grupo": "B6", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200088164", "ci": "10071921", "nombre": "CALLISAYA VARGAS NAYDE", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200076866", "ci": "12957048", "nombre": "CAMA CEREZO YUDITH VANESA", "grupo": "B6", "practica": "26", "ecoe": "7", "total": "33"}, {"ru": "200095163", "ci": "E-17698374", "nombre": "CAMA MAMANI YENIFER MIRIAM", "grupo": "B6", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088071", "ci": "13796826", "nombre": "CANAVIRI KALAMANI WILDER  JHOEL", "grupo": "B6", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200075381", "ci": "13630068", "nombre": "canaza yujra melany aracely", "grupo": "A3", "practica": "20", "ecoe": "7,5", "total": "27,5"}, {"ru": "200088376", "ci": "9133311", "nombre": "CANAZA MAMANI ROBERT LUIGUI", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "35"}, {"ru": "200088847", "ci": "E-17587521", "nombre": "CAÑAZACA CAÑAZACA MIJAEL SALVADOR", "grupo": "A1", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200076070", "ci": "6765824", "nombre": "CARLO OCHOA NATALY", "grupo": "A2", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200092367", "ci": "7097600", "nombre": "CARRASCO CABALLERO MAYRA GUELY", "grupo": "B6", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200088660", "ci": "12422661", "nombre": "CASAS MOYA ANA LIZETH", "grupo": "A2", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200088478", "ci": "10920382", "nombre": "CAYLLAGUA ARENAS CIELO SILVIA", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200064695", "ci": "10076723", "nombre": "CHACON CALLISAYA LELANY", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200077102", "ci": "E-11653531", "nombre": "CHALCO QUISPE CRISTIAN FERNANDO", "grupo": "B4", "practica": "29,1", "ecoe": "5", "total": "34,1"}, {"ru": "12002730", "ci": "9987334", "nombre": "CHALLCO QUISPE VALERIANA", "grupo": "A3", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200075271", "ci": "10070335", "nombre": "CHAMBI CHAVEZ JOEL EDSON", "grupo": "A1", "practica": "26", "ecoe": "7", "total": "33"}, {"ru": "200088677", "ci": "12892563", "nombre": "CHAMPANI CONDORI JHOJAN IVER", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088433", "ci": "13732479", "nombre": "CHARCA VALENCIA ALISON CELENY", "grupo": "A3", "practica": "20,5", "ecoe": "7,5", "total": "28"}, {"ru": "200088650", "ci": "12768707", "nombre": "CHICHINCA CONDORI CRISTIAN", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088015", "ci": "9223581", "nombre": "CHOQUE ARENA ESTRELLA GRECIA", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200088301", "ci": "10028884", "nombre": "choque barra hernan", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200075970", "ci": "14451564", "nombre": "CHOQUE CALLISAYA JHANETT WENDY", "grupo": "A1", "practica": "27", "ecoe": "8", "total": "35"}, {"ru": "200043245", "ci": "9118020", "nombre": "CHOQUE CALLE VIRGINIA SHARLIN", "grupo": "B6", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200075386", "ci": "10062100", "nombre": "CHOQUE CUSIQUISPE RODRIGO", "grupo": "B6", "practica": "27", "ecoe": "8", "total": "35"}, {"ru": "200075387", "ci": "12703266", "nombre": "CHOQUE CUSIQUISPE ROYER", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200076503", "ci": "7893049", "nombre": "CHOQUE FLORES MAYRA VANESSA", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200076172", "ci": "10080333", "nombre": "CHOQUEHUANCA LIZARAZU ROY ABEL", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200088218", "ci": "13734224", "nombre": "CHOQUEHUANCA MAMANI SARAI", "grupo": "B5", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200064924", "ci": "8330874", "nombre": "CHOQUEHUANCA SAIRE DENILSON FACUNDO", "grupo": "B4", "practica": "29,7", "ecoe": "8,5", "total": "38,2"}, {"ru": "200088789", "ci": "9131470", "nombre": "CHOQUETARQUI MAMANI LUIS JOSE", "grupo": "A2", "practica": "21", "ecoe": "5", "total": "26"}, {"ru": "200088740", "ci": "15940426", "nombre": "CHOQUETARQUI GOMEZ DIEGO", "grupo": "B4", "practica": "28,9", "ecoe": "8,5", "total": "37,4"}, {"ru": "5727", "ci": "6746649", "nombre": "CHUQUIMIA APAZA ZULEMA MARIOLA", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200077642", "ci": "10906894", "nombre": "chuquimia CANAZA jose miguel", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200092250", "ci": "9101130", "nombre": "Chuquimia Limachi Gabriela Isbieta", "grupo": "A2", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200077507", "ci": "9168482", "nombre": "CHUQUIMIA CALLISAYA DARLYN MARIANA", "grupo": "B4", "practica": "29,4", "ecoe": "5", "total": "32,4"}, {"ru": "200076204", "ci": "13570948", "nombre": "CHURATA ALIAGA YESSICA", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200088905", "ci": "E-17511570", "nombre": "COILA HUARICALLO DAYHAN KINVERLY", "grupo": "A2", "practica": "21", "ecoe": "5", "total": "26"}, {"ru": "200075243", "ci": "10096451", "nombre": "COLOMA GUTIERREZ NOEMI STEFANY", "grupo": "A2", "practica": "21", "ecoe": "5", "total": "26"}, {"ru": "200089155", "ci": "12797877", "nombre": "Colque Espejo Jhoel Eddy", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200075259", "ci": "9957157", "nombre": "COLQUE RAMIREZ JUDITH ANAHI", "grupo": "A3", "practica": "20,6", "ecoe": "8,5", "total": "29,1"}, {"ru": "200064707", "ci": "10075541", "nombre": "COLQUE CHAMBI ELMER", "grupo": "B4", "practica": "23,9", "ecoe": "5", "total": "26,4"}, {"ru": "200088630", "ci": "13149664", "nombre": "Colque Colque Jhoel", "grupo": "B4", "practica": "29", "ecoe": "8,5", "total": "37,5"}, {"ru": "200075731", "ci": "13961034", "nombre": "CONDE LAURA YESSICA", "grupo": "B6", "practica": "28", "ecoe": "6", "total": "34"}, {"ru": "200088181", "ci": "13872692", "nombre": "CONDE MAMANI VILMA RUFINA", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200065325", "ci": "10032283", "nombre": "CONDORI CALLE AYLIN", "grupo": "A1", "practica": "27", "ecoe": "8", "total": "35"}, {"ru": "200075315", "ci": "13021929", "nombre": "CONDORI CONDORI DAYANA", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200044829", "ci": "10026598", "nombre": "CONDORI CONDORI WILMER", "grupo": "A1", "practica": "26", "ecoe": "7", "total": "33"}, {"ru": "200075289", "ci": "9929545", "nombre": "CONDORI HUAYCHO NATHALY KEILA", "grupo": "A2", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200088472", "ci": "9100439", "nombre": "Condori Jurado Karen Vanessa", "grupo": "A2", "practica": "25", "ecoe": "4", "total": "29"}, {"ru": "200079437", "ci": "14124436", "nombre": "CONDORI MAMANI ANA ALEJANDRA", "grupo": "A2", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200088308", "ci": "9950340", "nombre": "condori mamani elvira", "grupo": "A2", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200075283", "ci": "7015967", "nombre": "CONDORI MAMANI HENRY BRAYAN", "grupo": "A2", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200077106", "ci": "10022719", "nombre": "CONDORI RAMOS MARITZA", "grupo": "A3", "practica": "21,8", "ecoe": "6,5", "total": "28,3"}, {"ru": "200068727", "ci": "13409168", "nombre": "CONDORI TICONA OLIVER MAURICIO", "grupo": "A3", "practica": "15,4", "ecoe": "6", "total": "21,4"}, {"ru": "200088671", "ci": "14358579", "nombre": "CONDORI TORREZ EZEQUIEL", "grupo": "A3", "practica": "21", "ecoe": "8", "total": "29"}, {"ru": "200087913", "ci": "14155479", "nombre": "CONDORI APAZA RODRIGO GERMAN", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200075346", "ci": "14155327", "nombre": "CONDORI BAUTISTA ROCIO", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088626", "ci": "13797451", "nombre": "CONDORI CHAVEZ RUTH FIMA", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200076107", "ci": "12636042", "nombre": "CONDORI CHOQUE CRISTIAN", "grupo": "B4", "practica": "27,7", "ecoe": "7", "total": "34,7"}, {"ru": "200029719", "ci": "10063218", "nombre": "CONDORI CONDORI ROSALINDA MELIZA", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200088945", "ci": "6993182", "nombre": "CONDORI MAMANI JOSE LUIS", "grupo": "B4", "practica": "29,5", "ecoe": "6", "total": "35,5"}, {"ru": "200075358", "ci": "14185798", "nombre": "CONDORI MAYTA DANER", "grupo": "B4", "practica": "26,8", "ecoe": "5", "total": "31,8"}, {"ru": "200088901", "ci": "E-17589523", "nombre": "CONDORI OCHOA PILAR GABRIELA", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200089492", "ci": "12641366", "nombre": "Condori Tito Adalid Stanley", "grupo": "B4", "practica": "29,7", "ecoe": "9", "total": "38,7"}, {"ru": "200065323", "ci": "9247016", "nombre": "CONDORI YUJRA FIDELIA", "grupo": "B4", "practica": "26,5", "ecoe": "5", "total": "28,5"}, {"ru": "200064700", "ci": "14449059", "nombre": "CONDORI YUJRA GLORIA", "grupo": "B4", "practica": "29,2", "ecoe": "8", "total": "37,2"}, {"ru": "200075529", "ci": "10098555", "nombre": "CONTRERAS MACHACA EDITH", "grupo": "A2", "practica": "19", "ecoe": "5", "total": "24"}, {"ru": "200086291", "ci": "13848610", "nombre": "COPA CHOQUE JHESSICA", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088717", "ci": "7013052", "nombre": "CORO CASSAS JASON ISRAEL", "grupo": "B5", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200075976", "ci": "13734613", "nombre": "CRUZ ALBIS MAYLI", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200093651", "ci": "13992385", "nombre": "CRUZ FLORES ALEXANDER", "grupo": "B5", "practica": "25", "ecoe": "5", "total": "30"}, {"ru": "200088978", "ci": "13499839", "nombre": "CRUZ QUISPE IVAN", "grupo": "B5", "practica": "21", "ecoe": "4", "total": "25"}, {"ru": "200089424", "ci": "11097965", "nombre": "CUBA LLUSCO DANIEL", "grupo": "A2", "practica": "20", "ecoe": "4", "total": "24"}, {"ru": "200088625", "ci": "8677630", "nombre": "CUEVAS PEREZ ARIEL", "grupo": "B4", "practica": "28,6", "ecoe": "5", "total": "33,1"}, {"ru": "200075547", "ci": "14068150", "nombre": "Cutili Mamani Edgar Felipe", "grupo": "Sin grupo", "practica": "Sin nota", "ecoe": "Sin nota", "total": "Sin nota"}, {"ru": "200075309", "ci": "10030193", "nombre": "Daza Poma Flor karen", "grupo": "A3", "practica": "17,9", "ecoe": "8", "total": "25,9"}, {"ru": "200088917", "ci": "6857179", "nombre": "Ergueta Cano Jhamil", "grupo": "B5", "practica": "22", "ecoe": "6", "total": "28"}, {"ru": "200088953", "ci": "10069169", "nombre": "Escobar Ichuta Miguel Franco", "grupo": "A2", "practica": "21", "ecoe": "4", "total": "25"}, {"ru": "200010728", "ci": "8337331", "nombre": "ESPEJO TORREZ EDITH CYNTHIA", "grupo": "B4", "practica": "24", "ecoe": "5", "total": "26"}, {"ru": "200088754", "ci": "9908734", "nombre": "Espinoza Rivas Manfred Roberto", "grupo": "A3", "practica": "18,9", "ecoe": "9,5", "total": "28,4"}, {"ru": "200075298", "ci": "13813505", "nombre": "Espinoza Argollo Vanessa", "grupo": "Sin grupo", "practica": "Sin nota", "ecoe": "Sin nota", "total": "Sin nota"}, {"ru": "200076114", "ci": "13873316", "nombre": "ESPINOZA COLQUE HELEN", "grupo": "B4", "practica": "29,2", "ecoe": "5", "total": "33,7"}, {"ru": "200088072", "ci": "9219798", "nombre": "Facio Jimenez Deymar Ronald", "grupo": "A2", "practica": "25", "ecoe": "5", "total": "30"}, {"ru": "200088175", "ci": "14939861", "nombre": "FERNANDEZ PACSI NEIDA", "grupo": "A3", "practica": "16,6", "ecoe": "8,5", "total": "25,1"}, {"ru": "200038693", "ci": "9242333", "nombre": "FERNANDEZ CACHI JENNY MARLENY", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200076047", "ci": "12734283", "nombre": "FLORES CHOQUE FABIOLA CLAUDIA", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200075973", "ci": "12956148", "nombre": "FLORES MAMANI LIZETH", "grupo": "A2", "practica": "22", "ecoe": "4", "total": "26"}, {"ru": "200092167", "ci": "14792977", "nombre": "FLORES PUCHO FABIANA PAOLA", "grupo": "A3", "practica": "19,9", "ecoe": "7,5", "total": "27,4"}, {"ru": "200088402", "ci": "14020821", "nombre": "FLORES QUISPE LUZ HELEN", "grupo": "A3", "practica": "19,5", "ecoe": "8,5", "total": "28"}, {"ru": "200088105", "ci": "9953238", "nombre": "FLORES VEGA ROLY AUSBERTO", "grupo": "A3", "practica": "20,3", "ecoe": "9", "total": "29,3"}, {"ru": "200088326", "ci": "9873955", "nombre": "Flores Challco Kelin Valentina", "grupo": "B5", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200089788", "ci": "10922221", "nombre": "FLORES CHOQUEHUANCA WARA MAYERLIN", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200070325", "ci": "14154717", "nombre": "FLORES CONDORI RODRIGO JAVIER", "grupo": "B4", "practica": "27,4", "ecoe": "6", "total": "33,4"}, {"ru": "200088692", "ci": "11070724", "nombre": "FLORES COPA ARACELY", "grupo": "B4", "practica": "29,6", "ecoe": "5", "total": "31,1"}, {"ru": "200092459", "ci": "10905327", "nombre": "FLORES QUISPE MARGOT MONICA", "grupo": "B5", "practica": "26", "ecoe": "7", "total": "33"}, {"ru": "200088958", "ci": "12637466", "nombre": "FLORES QUISPE WARA  ANAHI", "grupo": "B6", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088658", "ci": "12830252", "nombre": "GOMEZ QUEQUEJANA ESTHER", "grupo": "A3", "practica": "22", "ecoe": "7,5", "total": "29,5"}, {"ru": "10034998", "ci": "4298081", "nombre": "GONZA QUISPE JULIO CESAR", "grupo": "B5", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200076076", "ci": "9124550", "nombre": "GUERRA TAQUICHIRI BRISSA NATALY", "grupo": "A3", "practica": "19,5", "ecoe": "7", "total": "26,5"}, {"ru": "200065517", "ci": "10076970", "nombre": "GUTIERREZ PAREDES ESTEFANNY", "grupo": "A2", "practica": "22", "ecoe": "4", "total": "26"}, {"ru": "200064767", "ci": "9163319", "nombre": "GUTIERREZ QUISPE JHENRY", "grupo": "A3", "practica": "16,8", "ecoe": "6", "total": "22,8"}, {"ru": "200088624", "ci": "12831901", "nombre": "Gutierrez Velasquez Luis Alfredo", "grupo": "A3", "practica": "18,3", "ecoe": "7", "total": "25,3"}, {"ru": "200088845", "ci": "e-17599662", "nombre": "GUZMAN MAMANI LEONEL VIDAL", "grupo": "A2", "practica": "24", "ecoe": "7", "total": "31"}, {"ru": "200088745", "ci": "9997566", "nombre": "GUZMAN QUESO XIMENA", "grupo": "A3", "practica": "19,8", "ecoe": "7", "total": "26,8"}, {"ru": "200075313", "ci": "14417071", "nombre": "Hidalgo Mamani Ivan Gonzalo", "grupo": "A3", "practica": "18,5", "ecoe": "6,5", "total": "25"}, {"ru": "200064998", "ci": "8302167", "nombre": "HUANACO FLORES JUAN CARLOS", "grupo": "A2", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200075237", "ci": "13150899", "nombre": "HUANCA AJNO WARA", "grupo": "A1", "practica": "28", "ecoe": "8", "total": "36"}, {"ru": "200088747", "ci": "13851187", "nombre": "Huanca Huanaco Damaris Raquel", "grupo": "A2", "practica": "23", "ecoe": "4", "total": "27"}, {"ru": "200088603", "ci": "10071259", "nombre": "Huanca Quispe Alan Daniel", "grupo": "A3", "practica": "20,1", "ecoe": "8", "total": "28,1"}, {"ru": "200088635", "ci": "12365066", "nombre": "HUANCA SARCO YANELI SILVANA", "grupo": "A3", "practica": "21,6", "ecoe": "7,5", "total": "29,1"}, {"ru": "200076153", "ci": "10092611", "nombre": "HUANCA BAPTISTA ALDAIR YASMANY", "grupo": "B4", "practica": "29,5", "ecoe": "6", "total": "35,5"}, {"ru": "200064906", "ci": "9109730", "nombre": "HUANCA HUANCA RUBEN", "grupo": "Sin grupo", "practica": "Sin nota", "ecoe": "Sin nota", "total": "Sin nota"}, {"ru": "200079539", "ci": "E-11653122", "nombre": "HUARACHA CCALLO EDU JAERSINHO", "grupo": "A2", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200088067", "ci": "12637406", "nombre": "HUAYHUA MAMANI MIRIAM", "grupo": "A2", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200088325", "ci": "14782591", "nombre": "HUITO CRUZ BELINDA", "grupo": "B4", "practica": "29", "ecoe": "7", "total": "36"}, {"ru": "200087715", "ci": "13790877", "nombre": "JULIAN PAYE PAOLA", "grupo": "A3", "practica": "21", "ecoe": "7,5", "total": "28,5"}, {"ru": "200019455", "ci": "9931536", "nombre": "JULIAN CHURATA PEDRO RONALD", "grupo": "B6", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088734", "ci": "9916059", "nombre": "LAMPA LAURA NOEMI", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200088767", "ci": "12959031", "nombre": "Laruta Aruquipa Grover", "grupo": "A1", "practica": "26", "ecoe": "7", "total": "33"}, {"ru": "200088941", "ci": "14738341", "nombre": "Lecoña Yujra Jhon Amilkar", "grupo": "A3", "practica": "22,1", "ecoe": "8,5", "total": "30,6"}, {"ru": "200088653", "ci": "14483024", "nombre": "LIMACHI CHOQUE DIEGO", "grupo": "A2", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200075506", "ci": "12926170", "nombre": "LIMACHI CALLISAYA JASMIN REYNA", "grupo": "B5", "practica": "25", "ecoe": "5", "total": "30"}, {"ru": "200077465", "ci": "15437174", "nombre": "LIMACHI LAURA ANABELY", "grupo": "B4", "practica": "26,8", "ecoe": "7", "total": "33,8"}, {"ru": "200052640", "ci": "8426924", "nombre": "LIMACHI NINA KAROLAEN", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200067926", "ci": "12577097", "nombre": "LIMACHI QUENALLATA DANY VEIMAR", "grupo": "B4", "practica": "25", "ecoe": "5", "total": "28,5"}, {"ru": "200088117", "ci": "14822405", "nombre": "LIMACHI VELASCO JASMIN CRISTAL", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200087573", "ci": "10096482", "nombre": "LINARES CORDERO ADRIANA", "grupo": "A1", "practica": "27", "ecoe": "8", "total": "35"}, {"ru": "200088875", "ci": "E-17592388", "nombre": "LIPA MIRANDA JEHAMPIER JOHACIM", "grupo": "B4", "practica": "29,4", "ecoe": "6", "total": "35,4"}, {"ru": "200075515", "ci": "9977757", "nombre": "LIPE CALLISAYA RUTH", "grupo": "A1", "practica": "28", "ecoe": "8", "total": "36"}, {"ru": "200064772", "ci": "10070520", "nombre": "LIPE RAMOS MARIA BELEN", "grupo": "B5", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200092208", "ci": "13626610", "nombre": "LLUYTO TARQUI ELIN JESSICA", "grupo": "B4", "practica": "25,7", "ecoe": "5", "total": "30,7"}, {"ru": "200088695", "ci": "13248022", "nombre": "LOZA DAZA ANGELA ARACELY", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088316", "ci": "15151933", "nombre": "LOZA CONDORI MELANY", "grupo": "B5", "practica": "25", "ecoe": "6", "total": "31"}, {"ru": "200064694", "ci": "10630117", "nombre": "LOZA ISIDRO NAYRA CELESTE", "grupo": "B6", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200088783", "ci": "13439785", "nombre": "LUIN LUCANA VIANNY", "grupo": "Sin grupo", "practica": "Sin nota", "ecoe": "Sin nota", "total": "Sin nota"}, {"ru": "200092228", "ci": "13249364", "nombre": "LUNA ESPINOZA JUAN DAVID", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200088877", "ci": "7074564", "nombre": "luque espinal anahi", "grupo": "B4", "practica": "28,5", "ecoe": "6", "total": "34,5"}, {"ru": "200087902", "ci": "8376856", "nombre": "Luque Tancara Álvaro Willy", "grupo": "B4", "practica": "28,7", "ecoe": "5", "total": "31,7"}, {"ru": "200088871", "ci": "E-17593888", "nombre": "MACHACA APAZA JOSE CARLOS", "grupo": "B5", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200075600", "ci": "6187722", "nombre": "MÁLAGA SOSA SHAIEL LINDSAY VIANNEY", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088393", "ci": "13696698", "nombre": "MAMANI ALARCON CRISTHIAN ALVARO", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088621", "ci": "12924636", "nombre": "MAMANI APAZA ESMERALDA", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200076126", "ci": "13755160", "nombre": "MAMANI ARANA MASSIEL AKEMI", "grupo": "A1", "practica": "27", "ecoe": "8", "total": "35"}, {"ru": "200088343", "ci": "15107236", "nombre": "MAMANI CAPO ANGELES", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200076033", "ci": "15220463", "nombre": "mamani huanca daniel oliverth", "grupo": "A2", "practica": "22", "ecoe": "4", "total": "26"}, {"ru": "200088646", "ci": "11070192", "nombre": "MAMANI MAMANI JUAN JOSE", "grupo": "A2", "practica": "23", "ecoe": "4", "total": "27"}, {"ru": "200088395", "ci": "13381822", "nombre": "MAMANI MANUEL MARCO ANTONIO", "grupo": "A2", "practica": "24", "ecoe": "3", "total": "27"}, {"ru": "200088066", "ci": "13644487", "nombre": "MAMANI MEDRANO KAREN", "grupo": "A1", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200001269", "ci": "12511223", "nombre": "MAMANI MENDOZA ERICK MOISES", "grupo": "A2", "practica": "23", "ecoe": "3", "total": "26"}, {"ru": "200076064", "ci": "8404415", "nombre": "MAMANI RAMOS HENRY", "grupo": "A3", "practica": "19,4", "ecoe": "6,5", "total": "25,9"}, {"ru": "200076108", "ci": "11079166", "nombre": "MAMANI TONCONI ELIAZER ALEXIS", "grupo": "A3", "practica": "13,8", "ecoe": "6", "total": "19,8"}, {"ru": "200094079", "ci": "E-11643740", "nombre": "MAMANI APAZA JOHN STEVEN", "grupo": "B5", "practica": "25", "ecoe": "5", "total": "30"}, {"ru": "200064651", "ci": "8651511", "nombre": "MAMANI BARRIENTOS JHOSELYN DARLA", "grupo": "B4", "practica": "28,1", "ecoe": "8", "total": "36,1"}, {"ru": "200088725", "ci": "9205047", "nombre": "MAMANI CALANI LUZ DANIELA", "grupo": "B5", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200075286", "ci": "13212302", "nombre": "MAMANI CONDORI XIMENA", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088600", "ci": "16495500", "nombre": "MAMANI LAURA MIGUEL", "grupo": "B5", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200088080", "ci": "9244859", "nombre": "MAMANI LLIFUTA IVAN", "grupo": "B4", "practica": "29,1", "ecoe": "10", "total": "39,1"}, {"ru": "200053883", "ci": "10078283", "nombre": "MAMANI MAMANI ANA LIZBETH", "grupo": "B4", "practica": "28,1", "ecoe": "5", "total": "32,1"}, {"ru": "200077137", "ci": "13828296", "nombre": "Mamani Mamani Deyvis Juan", "grupo": "B5", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200052696", "ci": "12635845", "nombre": "MAMANI MAYTA RAY ALFREDO", "grupo": "A3", "practica": "9,4", "ecoe": "7", "total": "16,4"}, {"ru": "200088601", "ci": "6977278", "nombre": "MAMANI QUENALLATA ADALIT", "grupo": "B4", "practica": "27,6", "ecoe": "5", "total": "30,6"}, {"ru": "200076117", "ci": "14423791", "nombre": "MAMANI QUISPE KAMILA KELLY", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200075272", "ci": "12957488", "nombre": "MAMANI SAMO XIMENA", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200088208", "ci": "12544258", "nombre": "MAMANI TINTAYA BERNABE JUNIOR", "grupo": "B4", "practica": "29,7", "ecoe": "5", "total": "34,7"}, {"ru": "200092253", "ci": "12891524", "nombre": "MAMANI YANA RACIEL ORIANA", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200078522", "ci": "10077872", "nombre": "Maquera Oviedo Jonathan Saul", "grupo": "A2", "practica": "20", "ecoe": "5", "total": "25"}, {"ru": "200088103", "ci": "6802841", "nombre": "MAQUERA TICONA MARLENY", "grupo": "A3", "practica": "21,6", "ecoe": "8,5", "total": "30,1"}, {"ru": "200087757", "ci": "14529841", "nombre": "MARCA ZARATE YAMILEE ROSSIO", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200092687", "ci": "7333941", "nombre": "MARTINEZ VEGA CLAUDIA ANDREA", "grupo": "A3", "practica": "16,4", "ecoe": "10", "total": "26,4"}, {"ru": "200088999", "ci": "12896501", "nombre": "MASCO ARUQUIPA MAGDIEL NELSON", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088248", "ci": "13696615", "nombre": "MAYTA ZAPANA YOJHAN REINER", "grupo": "A3", "practica": "20,6", "ecoe": "8", "total": "28,6"}, {"ru": "200052689", "ci": "13308327", "nombre": "MAYTA MAMANI EVER", "grupo": "B4", "practica": "26,4", "ecoe": "5", "total": "29,9"}, {"ru": "200088731", "ci": "7056231", "nombre": "MEJIA GOMEZ ORLANDO APOLO", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200090123", "ci": "8444918", "nombre": "MENDOZA PERALTA YULIANA CIELO", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200064808", "ci": "6887248", "nombre": "MOLINA FLORES MAGDALENA", "grupo": "A2", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200028555", "ci": "6062604", "nombre": "Mollericona Laura Yarmila Lisseth", "grupo": "A2", "practica": "24", "ecoe": "4", "total": "28"}, {"ru": "8002436", "ci": "2410748", "nombre": "MOLLO MARTINEZ VICTORIA", "grupo": "A2", "practica": "20", "ecoe": "4", "total": "24"}, {"ru": "200088440", "ci": "14416897", "nombre": "MOLLO CHAVEZ JOSUE IGNACIO", "grupo": "B5", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200087587", "ci": "12865170", "nombre": "MONTIEL CONDORI VANESSA", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200087659", "ci": "12511359", "nombre": "MULLISACA MAMANI MARCO ANTONIO", "grupo": "A2", "practica": "17", "ecoe": "4", "total": "21"}, {"ru": "200057862", "ci": "9177808", "nombre": "NATTE OYE JULIA", "grupo": "A2", "practica": "21", "ecoe": "5", "total": "26"}, {"ru": "200076111", "ci": "14180391", "nombre": "NINA LECOÑA DAMARIS BELEN", "grupo": "A2", "practica": "23", "ecoe": "4", "total": "27"}, {"ru": "200054212", "ci": "9911136", "nombre": "NINA APAZA MICHEL ASLIN", "grupo": "B5", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200010479", "ci": "11545635", "nombre": "NINACHOQUE QUISPE RODRIGO", "grupo": "Sin grupo", "practica": "Sin nota", "ecoe": "Sin nota", "total": "Sin nota"}, {"ru": "200076467", "ci": "10087657", "nombre": "NINAJA LUQUE PAMELA", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200088852", "ci": "14124153", "nombre": "NOGUERA MACHACA KEVIN  SAUL", "grupo": "B5", "practica": "25", "ecoe": "5", "total": "30"}, {"ru": "200065316", "ci": "12571680", "nombre": "OJEDA MAMANI DAYANA JHESICA", "grupo": "B4", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200075345", "ci": "9946702", "nombre": "OSKO MAMANI NAYLA GABRIELA", "grupo": "B6", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200065302", "ci": "9968530", "nombre": "PACHECO CALLE NILDA ROXANA", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200075537", "ci": "11060458", "nombre": "PACO MAMANI ALEX JONATAN", "grupo": "A2", "practica": "20", "ecoe": "5", "total": "25"}, {"ru": "200089643", "ci": "9918129", "nombre": "PACO AVENDAÑO JOSE ALEJANDRO", "grupo": "B6", "practica": "26", "ecoe": "9", "total": "35"}, {"ru": "200075281", "ci": "13212587", "nombre": "Paco Tarqui Silvia", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200087944", "ci": "12424668", "nombre": "PAILLO QUISPE JOSEPH ARIEL", "grupo": "A3", "practica": "20,3", "ecoe": "8,5", "total": "28,8"}, {"ru": "200088763", "ci": "9960079", "nombre": "PAJSI CALLISAYA YESELY", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200076624", "ci": "10928758", "nombre": "PALOMINO ALVAREZ KEVIN ANDRE", "grupo": "A1", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200092689", "ci": "13603992", "nombre": "PAREDES COILLO ELMER", "grupo": "B4", "practica": "26,3", "ecoe": "5", "total": "27,3"}, {"ru": "200064775", "ci": "8435938", "nombre": "PARRAGA LOPEZ GABRIELA", "grupo": "A2", "practica": "23", "ecoe": "4", "total": "27"}, {"ru": "200087571", "ci": "10066604", "nombre": "PATTY CALLISAYA JHEANETH MARIBEL", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088631", "ci": "14738917", "nombre": "patzi guarachi alizon cadia", "grupo": "A2", "practica": "23", "ecoe": "4", "total": "27"}, {"ru": "200076074", "ci": "9223012", "nombre": "PATZI LINO NICOL VANIA", "grupo": "B6", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200064781", "ci": "13147684", "nombre": "PAYLLO CALLE STEVEN MISAEL", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200075333", "ci": "16288389", "nombre": "PERALES MOLLERICONA MARISOL", "grupo": "A2", "practica": "22", "ecoe": "4", "total": "26"}, {"ru": "200076031", "ci": "9920128", "nombre": "Polo Marupa Israel Osvaldo", "grupo": "A2", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200000462", "ci": "10934586", "nombre": "POMA MAMANI LUIS", "grupo": "A2", "practica": "21", "ecoe": "6", "total": "27"}, {"ru": "200088823", "ci": "12701318", "nombre": "Poma Rodriguez Jhon Daniel", "grupo": "B5", "practica": "21", "ecoe": "5", "total": "26"}, {"ru": "200088730", "ci": "11083127", "nombre": "QUENTA SUNTURA JUAN JOSE", "grupo": "A3", "practica": "21,3", "ecoe": "8,5", "total": "29,8"}, {"ru": "200089001", "ci": "9938191", "nombre": "QUINO MAIDANA ANGELES ROXANA", "grupo": "B4", "practica": "27", "ecoe": "6", "total": "33"}, {"ru": "200087918", "ci": "10099078", "nombre": "quiñones coa alba ligia", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200088657", "ci": "13084875", "nombre": "QUIRHUA QUISBERT MARILUZ", "grupo": "B5", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200065297", "ci": "12542612", "nombre": "QUISBERT ARCE ODALIS BELEN", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088682", "ci": "10086435", "nombre": "Quispe Ajata Gisela", "grupo": "A1", "practica": "28", "ecoe": "8", "total": "36"}, {"ru": "200088304", "ci": "13435607", "nombre": "QUISPE ALANOCA ALAN MAYCOL", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200051993", "ci": "12988532", "nombre": "QUISPE COLQUEHUANCA MARCIA", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200076301", "ci": "9996794", "nombre": "Quispe Condori Dirza", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200076179", "ci": "14555597", "nombre": "QUISPE CORNEJO GUADALUPE NIROSLAVA", "grupo": "A1", "practica": "26", "ecoe": "7", "total": "33"}, {"ru": "200088762", "ci": "10091424", "nombre": "QUISPE FLORES JUDITH FRANCINIA", "grupo": "A2", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200088081", "ci": "11090507", "nombre": "QUISPE MACHACA VICTOR ALVARO", "grupo": "A2", "practica": "23", "ecoe": "4", "total": "27"}, {"ru": "200088374", "ci": "10072234", "nombre": "QUISPE MAMANI JESSICA NATALY", "grupo": "A2", "practica": "23", "ecoe": "7", "total": "30"}, {"ru": "200076103", "ci": "11060536", "nombre": "QUISPE MORAN MASHIEL", "grupo": "A2", "practica": "20", "ecoe": "4", "total": "24"}, {"ru": "200088608", "ci": "13631566", "nombre": "Quispe Quispe Ruben", "grupo": "A3", "practica": "21", "ecoe": "9", "total": "30"}, {"ru": "200088768", "ci": "13797101", "nombre": "QUISPE VARGAS WILDER", "grupo": "A3", "practica": "20,8", "ecoe": "8,5", "total": "29,3"}, {"ru": "200065584", "ci": "12638371", "nombre": "QUISPE ALANOCA BARBARA JASIEL", "grupo": "B4", "practica": "29,3", "ecoe": "5", "total": "31,3"}, {"ru": "200076051", "ci": "9102116", "nombre": "Quispe Callisaya Silvia", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200088735", "ci": "12539952", "nombre": "QUISPE CONDORI MARLENE", "grupo": "B5", "practica": "24", "ecoe": "7", "total": "31"}, {"ru": "200088811", "ci": "14042125", "nombre": "quispe illanes oliver rimer", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200065593", "ci": "13741003", "nombre": "QUISPE LIMACHI JUAN RODRIGO", "grupo": "B5", "practica": "22", "ecoe": "5", "total": "27"}, {"ru": "200087661", "ci": "10033682", "nombre": "QUISPE MAMANI CRISTHIAN", "grupo": "B4", "practica": "29,4", "ecoe": "7", "total": "36,4"}, {"ru": "200093836", "ci": "E-17643216", "nombre": "QUISPE QUISPE OMAR ESTEBAN", "grupo": "B6", "practica": "27", "ecoe": "9", "total": "36"}, {"ru": "200040729", "ci": "13605721", "nombre": "QUISPE TOLA JUDITH", "grupo": "B5", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200088078", "ci": "9218629", "nombre": "QUISPE VARGAS THAIS", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200076157", "ci": "9886940", "nombre": "QUISPE YUJRA JHONZMAR", "grupo": "B5", "practica": "25", "ecoe": "6", "total": "31"}, {"ru": "200087590", "ci": "9998175", "nombre": "QUISPE YUJRA YOHEL", "grupo": "B6", "practica": "28", "ecoe": "9", "total": "37"}, {"ru": "200088109", "ci": "11079703", "nombre": "RAMOS MAMANI NATHALY DAYANA", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200064886", "ci": "9154635", "nombre": "RODRIGUEZ CHUQUIMIA WENDY MARCELA", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200086771", "ci": "10032286", "nombre": "RODRIGUEZ FLORES JHEFERSON PIERO", "grupo": "A1", "practica": "25", "ecoe": "7", "total": "32"}, {"ru": "200077007", "ci": "12988655", "nombre": "RODRIGUEZ ALANES JOSTEIN WILLIAM", "grupo": "B5", "practica": "23", "ecoe": "5", "total": "28"}, {"ru": "200076226", "ci": "11097349", "nombre": "ROMERO GUTIERREZ CENIA", "grupo": "A2", "practica": "20", "ecoe": "5", "total": "25"}, {"ru": "200088640", "ci": "12894481", "nombre": "ROMERO CANAZA CRISTIAN", "grupo": "B4", "practica": "27,9", "ecoe": "6,5", "total": "34,4"}, {"ru": "200052725", "ci": "11088229", "nombre": "SAAVEDRA LLANQUI NOEMI RAQUEL", "grupo": "A2", "practica": "20", "ecoe": "5", "total": "25"}, {"ru": "200088623", "ci": "13493961", "nombre": "Salgado Cachi Sara Elizabeth", "grupo": "B6", "practica": "25", "ecoe": "9", "total": "34"}, {"ru": "200077996", "ci": "9062484", "nombre": "SANGA ALANOCA ALVARO", "grupo": "A1", "practica": "26", "ecoe": "7", "total": "33"}, {"ru": "200088619", "ci": "13083525", "nombre": "sea alvarado neyla abigail", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200076002", "ci": "15065381", "nombre": "silva pari rosymar", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088691", "ci": "14617473", "nombre": "Sirpa Mendoza Carlos Fernando", "grupo": "B4", "practica": "29,4", "ecoe": "5,5", "total": "34,9"}, {"ru": "200064664", "ci": "9981476", "nombre": "SORIA CHOQUE MICHEL ANGEL", "grupo": "Sin grupo", "practica": "Sin nota", "ecoe": "Sin nota", "total": "Sin nota"}, {"ru": "200088057", "ci": "13342635", "nombre": "SUAREZ ACUÑA MIGUEL ANGEL", "grupo": "B4", "practica": "28,4", "ecoe": "5", "total": "31,4"}, {"ru": "10035042", "ci": "6898255", "nombre": "SURCO GUACHALLA ROSMERY", "grupo": "A2", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200075322", "ci": "9086280", "nombre": "SURCO VELA MELANY NORKA", "grupo": "A3", "practica": "19,8", "ecoe": "6", "total": "25,8"}, {"ru": "200076088", "ci": "8218004", "nombre": "Surco Huallpa Daniela Anahi", "grupo": "B4", "practica": "27,5", "ecoe": "5", "total": "31,5"}, {"ru": "200075947", "ci": "11060591", "nombre": "SUXO MAYTA JHOEL JHAMIL", "grupo": "A2", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200089211", "ci": "10098486", "nombre": "TANCARA CHIPANA KAREN MICHELLE", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200037900", "ci": "9972931", "nombre": "TAPIA CONDE LUIS ALBERTO", "grupo": "A1", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200076231", "ci": "12450479", "nombre": "TARQUI MAMANI YOLA TANIA", "grupo": "A2", "practica": "20", "ecoe": "5", "total": "25"}, {"ru": "200065509", "ci": "12575014", "nombre": "TARQUI ROJAS LIZBETH", "grupo": "A3", "practica": "17", "ecoe": "8", "total": "25"}, {"ru": "200088817", "ci": "12734170", "nombre": "TARQUINO PACO LIMBERT RICARDO", "grupo": "A2", "practica": "17", "ecoe": "6", "total": "23"}, {"ru": "200088866", "ci": "6977360", "nombre": "TICONA ARUQUIPA CARLA BETZABE", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200010022", "ci": "9873420", "nombre": "TICONA CONDORI RENE LUCIANO", "grupo": "A1", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088930", "ci": "9169072", "nombre": "TINTA MAMANI DAVID", "grupo": "B4", "practica": "29,7", "ecoe": "8", "total": "37,7"}, {"ru": "200088617", "ci": "13116493", "nombre": "TINTAYA MOLLEHUANCA AYDE", "grupo": "A2", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200064979", "ci": "10099135", "nombre": "TITO PACO ADRIAN", "grupo": "A2", "practica": "24", "ecoe": "7", "total": "31"}, {"ru": "200087758", "ci": "11140618", "nombre": "TOLA FERNANDEZ ALEXANDRA PATRICIA", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200075323", "ci": "8358462", "nombre": "TORREZ PACO ALISON", "grupo": "A3", "practica": "ABANDONO", "ecoe": "ABANDONO", "total": "ABANDONO"}, {"ru": "200088358", "ci": "13753055", "nombre": "TROCHE MALDONADO BRANDON ADRIAN", "grupo": "A2", "practica": "24", "ecoe": "5", "total": "29"}, {"ru": "200077101", "ci": "E-17355621", "nombre": "TURPO PINTO CHRISTIAN", "grupo": "A3", "practica": "10,7", "ecoe": "8", "total": "18,7"}, {"ru": "200072181", "ci": "15275199", "nombre": "UGARTE ARUQUIPA BEYMAR SIMON", "grupo": "A1", "practica": "25", "ecoe": "8", "total": "33"}, {"ru": "200079518", "ci": "11542503", "nombre": "ULURI MAMANI ROSS MARY", "grupo": "A2", "practica": "20", "ecoe": "6", "total": "26"}, {"ru": "200076441", "ci": "11542505", "nombre": "ULURI MAMANI JUAN GABRIEL", "grupo": "B5", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200088001", "ci": "11071358", "nombre": "Ururi Sanchez Wara Belen", "grupo": "A3", "practica": "16,7", "ecoe": "7,5", "total": "24,2"}, {"ru": "200040776", "ci": "9099900", "nombre": "USNAYO CAYO NIURKA KAREN", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200088815", "ci": "13797046", "nombre": "Uturunco Peralta Deysi  Wara", "grupo": "A3", "practica": "16,3", "ecoe": "7", "total": "23,3"}, {"ru": "200088846", "ci": "9896192", "nombre": "Valencia Condori Jhessyka Hana", "grupo": "A1", "practica": "27", "ecoe": "7", "total": "34"}, {"ru": "200088615", "ci": "9889156", "nombre": "VALERO CALLE LIMBER ROLY", "grupo": "B5", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200076676", "ci": "9070281", "nombre": "Vargas Carrillo Jorge Luis", "grupo": "B4", "practica": "21,3", "ecoe": "5", "total": "22,3"}, {"ru": "200088732", "ci": "7037743", "nombre": "VARGAS MAMANI VANESSA", "grupo": "B6", "practica": "26", "ecoe": "8", "total": "34"}, {"ru": "200076028", "ci": "13438986", "nombre": "VELASCO CHALLCO CATHERYN MISHEL", "grupo": "B4", "practica": "29", "ecoe": "8,5", "total": "37,5"}, {"ru": "200075228", "ci": "14199793", "nombre": "VILLASANTI YANARICO CARLA YESICA", "grupo": "A3", "practica": "15,7", "ecoe": "7", "total": "22,7"}, {"ru": "200088139", "ci": "8314940", "nombre": "Villazante Salguero Nayeli Belen", "grupo": "A3", "practica": "21,8", "ecoe": "8", "total": "29,8"}, {"ru": "200064941", "ci": "13741031", "nombre": "VILLCA CRUZ JHOSELIN CAROLINA", "grupo": "B5", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200087778", "ci": "10074998", "nombre": "YANA PACHAJAYA ARIEL", "grupo": "A2", "practica": "16", "ecoe": "8", "total": "24"}, {"ru": "200087893", "ci": "13790868", "nombre": "YANA AVILE DAFNE AYELEN", "grupo": "B4", "practica": "29,5", "ecoe": "6", "total": "34,5"}, {"ru": "200088766", "ci": "15180533", "nombre": "YAPO ARIAS JOEL DAVID", "grupo": "B5", "practica": "24", "ecoe": "6", "total": "30"}, {"ru": "200088702", "ci": "13847423", "nombre": "YUJRA CHIPANA RUBEN", "grupo": "A1", "practica": "27", "ecoe": "8", "total": "35"}, {"ru": "200076166", "ci": "9870718", "nombre": "YUJRA MAMANI LIZETH DANIELA", "grupo": "A2", "practica": "23", "ecoe": "6", "total": "29"}, {"ru": "200088102", "ci": "13212788", "nombre": "YUJRA CHIPANA DAMARIS KEYLA", "grupo": "B4", "practica": "15", "ecoe": "0", "total": "15"}, {"ru": "200086854", "ci": "11074811", "nombre": "YUJRA HUANCA ALEJANDRA", "grupo": "B4", "practica": "29,2", "ecoe": "5", "total": "30,2"}, {"ru": "200076185", "ci": "12605991", "nombre": "YUJRA ULO CINTHIA ROCIO", "grupo": "B4", "practica": "28,5", "ecoe": "7", "total": "35,5"}, {"ru": "200088668", "ci": "13552712", "nombre": "ZAPANA QUISPE JOEL EZEQUIEL", "grupo": "A3", "practica": "15,3", "ecoe": "8", "total": "23,3"}, {"ru": "200077054", "ci": "10020608", "nombre": "ZEBALLOS ALANOCA SHIRLEY GABY", "grupo": "B6", "practica": "27", "ecoe": "9", "total": "36"}];
-
-    function normalizarTexto(valor) {
-      return String(valor || '')
-        .trim()
-        .toUpperCase()
-        .replace(/\s+/g, '');
-    }
-
-    function normalizarCI(valor) {
-      return normalizarTexto(valor).replace(/[^A-Z0-9]/g, '');
-    }
+    const REGISTROS = {"200075472|13828562":{"n":"FLORES AMILCAR JHONATAN","ru":"200075472","ci":"13828562","g":"A1","p":"25","e":"8","t":"33"},"200064965|9027422":{"n":"ABENDAÑO CALLISAYA ERIKA BRISA","ru":"200064965","ci":"9027422","g":"B5","p":"23","e":"7","t":"30"},"200089610|14479852":{"n":"Achu Quispe Jose Armando","ru":"200089610","ci":"14479852","g":"B4","p":"20,1","e":"5","t":"25,1"},"200079567|E-17389815":{"n":"AGUILAR ESTAÑA YELKA ESMERALDA","ru":"200079567","ci":"E-17389815","g":"B6","p":"26","e":"9","t":"35"},"200077333|10084711":{"n":"AJPE VASQUEZ WILLIAM SIMON","ru":"200077333","ci":"10084711","g":"A3","p":"17,6","e":"10","t":"27,6"},"200052685|10913541":{"n":"ALA PAHE KAREN EVELYN","ru":"200052685","ci":"10913541","g":"B5","p":"23","e":"6","t":"29"},"200088634|13969870":{"n":"ALANOCA CHOQUETARQUI ARIADNE","ru":"200088634","ci":"13969870","g":"A1","p":"26","e":"8","t":"34"},"200088277|9161248":{"n":"ALANOCA HUALLPARA RODRIGO","ru":"200088277","ci":"9161248","g":"A2","p":"24","e":"7","t":"31"},"200075510|10093553":{"n":"ALANOCA CALLA MARLENE","ru":"200075510","ci":"10093553","g":"B5","p":"24","e":"6","t":"30"},"200075319|13676358":{"n":"ALANOCA COCHE TATIANA AOREA","ru":"200075319","ci":"13676358","g":"B4","p":"29,2","e":"5","t":"34,2"},"200077047|14021507":{"n":"ALANOCA QUISPE JHONATAN ISRAEL","ru":"200077047","ci":"14021507","g":"B5","p":"22","e":"6","t":"28"},"200089546|13796763":{"n":"ALANOCA QUISPE LEYZA IBETH","ru":"200089546","ci":"13796763","g":"B5","p":"23","e":"5","t":"28"},"200088233|9955052":{"n":"ALARCON CADENA ROSALIA","ru":"200088233","ci":"9955052","g":"B6","p":"27","e":"9","t":"36"},"200088473|12831208":{"n":"ALBERTO QUISPE JOSE DAVID","ru":"200088473","ci":"12831208","g":"B5","p":"24","e":"6","t":"30"},"200088372|14157290":{"n":"ALCON QUISPE YACSON CRISTOBAL","ru":"200088372","ci":"14157290","g":"B6","p":"26","e":"8","t":"34"},"200088664|10025627":{"n":"Alejo Gutierrez Jhon Americo","ru":"200088664","ci":"10025627","g":"A1","p":"26","e":"8","t":"34"},"200088737|13314561":{"n":"ALEJO LIMACHI BERTHA ARACELY","ru":"200088737","ci":"13314561","g":"B4","p":"28,9","e":"5","t":"33,9"},"200075242|12391890":{"n":"Alvarez Sinche Doris Esther","ru":"200075242","ci":"12391890","g":"A3","p":"23,1","e":"9","t":"32,1"},"200088686|9257169":{"n":"ALVAREZ QUISBERT ABEL","ru":"200088686","ci":"9257169","g":"B4","p":"28,6","e":"8","t":"36,6"},"200076165|9915461":{"n":"Ancasi Killa Maria Elizabeth","ru":"200076165","ci":"9915461","g":"B5","p":"24","e":"7","t":"31"},"200075473|9192785":{"n":"APAZA CONDORI MARIELA BLANCA","ru":"200075473","ci":"9192785","g":"A1","p":"26","e":"8","t":"34"},"200088661|13626392":{"n":"APAZA LLANQUE NIRZA","ru":"200088661","ci":"13626392","g":"A2","p":"24","e":"6","t":"30"},"200064741|7003691":{"n":"APAZA QUISPE ALISON DANIELA","ru":"200064741","ci":"7003691","g":"A3","p":"14","e":"7,5","t":"21,5"},"200076113|9162633":{"n":"APAZA TORREZ LICETH ERIKA","ru":"200076113","ci":"9162633","g":"A3","p":"16,6","e":"7,5","t":"24,1"},"200088605|9189888":{"n":"APAZA CALCINA CAROLINA","ru":"200088605","ci":"9189888","g":"B4","p":"22,6","e":"5","t":"27,6"},"15000676|9885258":{"n":"APAZA CALCINA JUAN CARLOS","ru":"15000676","ci":"9885258","g":"B5","p":"","e":"","t":""},"200088912|12860524":{"n":"apaza coronel jorge luis","ru":"200088912","ci":"12860524","g":"B5","p":"22","e":"5","t":"27"},"200076049|13815204":{"n":"APAZA HUASCO MERY YULIANA","ru":"200076049","ci":"13815204","g":"B5","p":"24","e":"7","t":"31"},"200076230|11089560":{"n":"APAZA MAYTA YASID ABIGAIL","ru":"200076230","ci":"11089560","g":"B6","p":"27","e":"7","t":"34"},"200076071|10033176":{"n":"APAZA QUISPE GLADYS","ru":"200076071","ci":"10033176","g":"B4","p":"","e":"","t":""},"200075282|9976203":{"n":"APAZA YANA IVAN DEYVID","ru":"200075282","ci":"9976203","g":"B4","p":"28,2","e":"5","t":"33,2"},"200089609|10080222":{"n":"Apaza Yujra Kennet Freddy","ru":"200089609","ci":"10080222","g":"B5","p":"24","e":"6","t":"30"},"200088627|13371697":{"n":"ARAOZ COAQUIRA HASLY MELANY","ru":"200088627","ci":"13371697","g":"A1","p":"27","e":"8","t":"35"},"200042675|9927606":{"n":"ARNAO QUISPE RODRIGO","ru":"200042675","ci":"9927606","g":"B6","p":"25","e":"9","t":"34"},"200088874|9068546":{"n":"ARO MAMANI CELIA","ru":"200088874","ci":"9068546","g":"B4","p":"27,4","e":"5","t":"32,4"},"200088362|14020835":{"n":"AROATA PLATA MELANI","ru":"200088362","ci":"14020835","g":"B5","p":"25","e":"5","t":"30"},"200088638|9168161":{"n":"Aruquipa Limachi Orlando","ru":"200088638","ci":"9168161","g":"A2","p":"22","e":"7","t":"29"},"200088344|9169071":{"n":"ARUQUIPA CONDORI JHOSSELYN","ru":"200088344","ci":"9169071","g":"B5","p":"26","e":"4","t":"30"},"200088655|13276496":{"n":"AVENDAÑO PEREZ MARY HELEN","ru":"200088655","ci":"13276496","g":"B5","p":"24","e":"5","t":"29"},"200088819|14677065":{"n":"BARRETO SANTOS ISRAEL","ru":"200088819","ci":"14677065","g":"A2","p":"23","e":"6","t":"29"},"200092252|9135268":{"n":"BAUTISTA CONDE ANTONY SERGIO","ru":"200092252","ci":"9135268","g":"A1","p":"25","e":"","t":"25"},"200065378|10033994":{"n":"BAUTISTA HUANQUIRI ELIZABETH","ru":"200065378","ci":"10033994","g":"B4","p":"26,3","e":"5","t":"31,3"},"200055361|12991140":{"n":"BLANCO CRUZ CAMILA  ARIANA","ru":"200055361","ci":"12991140","g":"B4","p":"27,6","e":"5","t":"32,6"},"200064789|12927884":{"n":"BLANCO CRUZ JAIRO ARON","ru":"200064789","ci":"12927884","g":"B4","p":"24,5","e":"5","t":"29,5"},"200076152|9193856":{"n":"bonifacio cochi sandy yasmin","ru":"200076152","ci":"9193856","g":"A1","p":"25","e":"8","t":"33"},"200088938|15092049":{"n":"CABEZAS MAMANI YOBANI","ru":"200088938","ci":"15092049","g":"A2","p":"23","e":"6","t":"29"},"200075317|13025018":{"n":"CACHI COLQUE JHOSELIN","ru":"200075317","ci":"13025018","g":"B5","p":"24","e":"4","t":"28"},"200088666|12928230":{"n":"CAHUANA LOPEZ CONNY ROMINA","ru":"200088666","ci":"12928230","g":"A2","p":"22","e":"5","t":"27"},"200076136|12990205":{"n":"CALCINA CONDORI RONALD","ru":"200076136","ci":"12990205","g":"A1","p":"25","e":"7","t":"32"},"200088596|14484758":{"n":"CALDERON CHIPANA DILAN JULIO","ru":"200088596","ci":"14484758","g":"B4","p":"28,2","e":"8,5","t":"36,7"},"200087917|13630607":{"n":"CALIZAYA BARRA KEVIN JHONNATAN","ru":"200087917","ci":"13630607","g":"B5","p":"25","e":"4","t":"29"},"200075365|9247123":{"n":"Calla Ninaconde Mashiel","ru":"200075365","ci":"9247123","g":"B5","p":"24","e":"5","t":"29"},"200087915|14629596":{"n":"CALLE BENITO GABRIELA ALEJANDRA","ru":"200087915","ci":"14629596","g":"A3","p":"14,6","e":"6","t":"20,6"},"200066503|13992699":{"n":"CALLE COARITE MARIELA","ru":"200066503","ci":"13992699","g":"B5","p":"24","e":"6","t":"30"},"200088595|13317762":{"n":"Callisaya Condori Ronald","ru":"200088595","ci":"13317762","g":"A1","p":"25","e":"8","t":"33"},"200088241|14400392":{"n":"CALLISAYA ACERO EDDY IVAN","ru":"200088241","ci":"14400392","g":"B6","p":"27","e":"7","t":"34"},"200088164|10071921":{"n":"CALLISAYA VARGAS NAYDE","ru":"200088164","ci":"10071921","g":"B6","p":"26","e":"9","t":"35"},"200076866|12957048":{"n":"CAMA CEREZO YUDITH VANESA","ru":"200076866","ci":"12957048","g":"B6","p":"26","e":"7","t":"33"},"200095163|E-17698374":{"n":"CAMA MAMANI YENIFER MIRIAM","ru":"200095163","ci":"E-17698374","g":"B6","p":"25","e":"8","t":"33"},"200088071|13796826":{"n":"CANAVIRI KALAMANI WILDER  JHOEL","ru":"200088071","ci":"13796826","g":"B6","p":"27","e":"7","t":"34"},"200075381|13630068":{"n":"canaza yujra melany aracely","ru":"200075381","ci":"13630068","g":"A3","p":"20","e":"7,5","t":"27,5"},"200088376|9133311":{"n":"CANAZA MAMANI ROBERT LUIGUI","ru":"200088376","ci":"9133311","g":"B6","p":"25","e":"9","t":"35"},"200088847|E-17587521":{"n":"CAÑAZACA CAÑAZACA MIJAEL SALVADOR","ru":"200088847","ci":"E-17587521","g":"A1","p":"27","e":"7","t":"34"},"200076070|6765824":{"n":"CARLO OCHOA NATALY","ru":"200076070","ci":"6765824","g":"A2","p":"24","e":"5","t":"29"},"200092367|7097600":{"n":"CARRASCO CABALLERO MAYRA GUELY","ru":"200092367","ci":"7097600","g":"B6","p":"27","e":"7","t":"34"},"200088660|12422661":{"n":"CASAS MOYA ANA LIZETH","ru":"200088660","ci":"12422661","g":"A2","p":"23","e":"5","t":"28"},"200088478|10920382":{"n":"CAYLLAGUA ARENAS CIELO SILVIA","ru":"200088478","ci":"10920382","g":"A1","p":"25","e":"7","t":"32"},"200064695|10076723":{"n":"CHACON CALLISAYA LELANY","ru":"200064695","ci":"10076723","g":"B5","p":"23","e":"5","t":"28"},"200077102|E-11653531":{"n":"CHALCO QUISPE CRISTIAN FERNANDO","ru":"200077102","ci":"E-11653531","g":"B4","p":"29,1","e":"5","t":"34,1"},"12002730|9987334":{"n":"CHALLCO QUISPE VALERIANA","ru":"12002730","ci":"9987334","g":"A3","p":"","e":"","t":""},"200075271|10070335":{"n":"CHAMBI CHAVEZ JOEL EDSON","ru":"200075271","ci":"10070335","g":"A1","p":"26","e":"7","t":"33"},"200088677|12892563":{"n":"CHAMPANI CONDORI JHOJAN IVER","ru":"200088677","ci":"12892563","g":"A1","p":"26","e":"8","t":"34"},"200088433|13732479":{"n":"CHARCA VALENCIA ALISON CELENY","ru":"200088433","ci":"13732479","g":"A3","p":"20,5","e":"7,5","t":"28"},"200088650|12768707":{"n":"CHICHINCA CONDORI CRISTIAN","ru":"200088650","ci":"12768707","g":"A1","p":"25","e":"8","t":"33"},"200088015|9223581":{"n":"CHOQUE ARENA ESTRELLA GRECIA","ru":"200088015","ci":"9223581","g":"A1","p":"25","e":"7","t":"32"},"200088301|10028884":{"n":"choque barra hernan","ru":"200088301","ci":"10028884","g":"A1","p":"25","e":"7","t":"32"},"200075970|14451564":{"n":"CHOQUE CALLISAYA JHANETT WENDY","ru":"200075970","ci":"14451564","g":"A1","p":"27","e":"8","t":"35"},"200043245|9118020":{"n":"CHOQUE CALLE VIRGINIA SHARLIN","ru":"200043245","ci":"9118020","g":"B6","p":"25","e":"8","t":"33"},"200075386|10062100":{"n":"CHOQUE CUSIQUISPE RODRIGO","ru":"200075386","ci":"10062100","g":"B6","p":"27","e":"8","t":"35"},"200075387|12703266":{"n":"CHOQUE CUSIQUISPE ROYER","ru":"200075387","ci":"12703266","g":"B6","p":"26","e":"9","t":"35"},"200076503|7893049":{"n":"CHOQUE FLORES MAYRA VANESSA","ru":"200076503","ci":"7893049","g":"B5","p":"23","e":"5","t":"28"},"200076172|10080333":{"n":"CHOQUEHUANCA LIZARAZU ROY ABEL","ru":"200076172","ci":"10080333","g":"B6","p":"25","e":"9","t":"34"},"200088218|13734224":{"n":"CHOQUEHUANCA MAMANI SARAI","ru":"200088218","ci":"13734224","g":"B5","p":"22","e":"5","t":"27"},"200064924|8330874":{"n":"CHOQUEHUANCA SAIRE DENILSON FACUNDO","ru":"200064924","ci":"8330874","g":"B4","p":"29,7","e":"8,5","t":"38,2"},"200088789|9131470":{"n":"CHOQUETARQUI MAMANI LUIS JOSE","ru":"200088789","ci":"9131470","g":"A2","p":"21","e":"5","t":"26"},"200088740|15940426":{"n":"CHOQUETARQUI GOMEZ DIEGO","ru":"200088740","ci":"15940426","g":"B4","p":"28,9","e":"8,5","t":"37,4"},"5727|6746649":{"n":"CHUQUIMIA APAZA ZULEMA MARIOLA","ru":"5727","ci":"6746649","g":"A1","p":"25","e":"8","t":"33"},"200077642|10906894":{"n":"chuquimia CANAZA jose miguel","ru":"200077642","ci":"10906894","g":"A1","p":"26","e":"8","t":"34"},"200092250|9101130":{"n":"Chuquimia Limachi Gabriela Isbieta","ru":"200092250","ci":"9101130","g":"A2","p":"23","e":"5","t":"28"},"200077507|9168482":{"n":"CHUQUIMIA CALLISAYA DARLYN MARIANA","ru":"200077507","ci":"9168482","g":"B4","p":"29,4","e":"5","t":"34,4"},"200076204|13570948":{"n":"CHURATA ALIAGA YESSICA","ru":"200076204","ci":"13570948","g":"B6","p":"25","e":"9","t":"34"},"200088905|E-17511570":{"n":"COILA HUARICALLO DAYHAN KINVERLY","ru":"200088905","ci":"E-17511570","g":"A2","p":"21","e":"5","t":"26"},"200075243|10096451":{"n":"COLOMA GUTIERREZ NOEMI STEFANY","ru":"200075243","ci":"10096451","g":"A2","p":"21","e":"5","t":"26"},"200089155|12797877":{"n":"Colque Espejo Jhoel Eddy","ru":"200089155","ci":"12797877","g":"A1","p":"25","e":"7","t":"32"},"200075259|9957157":{"n":"COLQUE RAMIREZ JUDITH ANAHI","ru":"200075259","ci":"9957157","g":"A3","p":"20,6","e":"8,5","t":"29,1"},"200064707|10075541":{"n":"COLQUE CHAMBI ELMER","ru":"200064707","ci":"10075541","g":"B4","p":"23,9","e":"5","t":"28,9"},"200088630|13149664":{"n":"Colque Colque Jhoel","ru":"200088630","ci":"13149664","g":"B4","p":"29","e":"8,5","t":"37,5"},"200075731|13961034":{"n":"CONDE LAURA YESSICA","ru":"200075731","ci":"13961034","g":"B6","p":"28","e":"6","t":"34"},"200088181|13872692":{"n":"CONDE MAMANI VILMA RUFINA","ru":"200088181","ci":"13872692","g":"B6","p":"26","e":"9","t":"35"},"200065325|10032283":{"n":"CONDORI CALLE AYLIN","ru":"200065325","ci":"10032283","g":"A1","p":"27","e":"8","t":"35"},"200075315|13021929":{"n":"CONDORI CONDORI DAYANA","ru":"200075315","ci":"13021929","g":"A1","p":"25","e":"7","t":"32"},"200044829|10026598":{"n":"CONDORI CONDORI WILMER","ru":"200044829","ci":"10026598","g":"A1","p":"26","e":"7","t":"33"},"200075289|9929545":{"n":"CONDORI HUAYCHO NATHALY KEILA","ru":"200075289","ci":"9929545","g":"A2","p":"23","e":"5","t":"28"},"200088472|9100439":{"n":"Condori Jurado Karen Vanessa","ru":"200088472","ci":"9100439","g":"A2","p":"25","e":"4","t":"29"},"200079437|14124436":{"n":"CONDORI MAMANI ANA ALEJANDRA","ru":"200079437","ci":"14124436","g":"A2","p":"23","e":"6","t":"29"},"200088308|9950340":{"n":"condori mamani elvira","ru":"200088308","ci":"9950340","g":"A2","p":"24","e":"5","t":"29"},"200075283|7015967":{"n":"CONDORI MAMANI HENRY BRAYAN","ru":"200075283","ci":"7015967","g":"A2","p":"23","e":"5","t":"28"},"200077106|10022719":{"n":"CONDORI RAMOS MARITZA","ru":"200077106","ci":"10022719","g":"A3","p":"21,8","e":"6,5","t":"28,3"},"200068727|13409168":{"n":"CONDORI TICONA OLIVER MAURICIO","ru":"200068727","ci":"13409168","g":"A3","p":"15,4","e":"6","t":"21,4"},"200088671|14358579":{"n":"CONDORI TORREZ EZEQUIEL","ru":"200088671","ci":"14358579","g":"A3","p":"21","e":"8","t":"29"},"200087913|14155479":{"n":"CONDORI APAZA RODRIGO GERMAN","ru":"200087913","ci":"14155479","g":"B6","p":"26","e":"9","t":"35"},"200075346|14155327":{"n":"CONDORI BAUTISTA ROCIO","ru":"200075346","ci":"14155327","g":"B6","p":"26","e":"8","t":"34"},"200088626|13797451":{"n":"CONDORI CHAVEZ RUTH FIMA","ru":"200088626","ci":"13797451","g":"B6","p":"25","e":"9","t":"34"},"200076107|12636042":{"n":"CONDORI CHOQUE CRISTIAN","ru":"200076107","ci":"12636042","g":"B4","p":"27,7","e":"7","t":"34,7"},"200029719|10063218":{"n":"CONDORI CONDORI ROSALINDA MELIZA","ru":"200029719","ci":"10063218","g":"B6","p":"25","e":"9","t":"34"},"200088945|6993182":{"n":"CONDORI MAMANI JOSE LUIS","ru":"200088945","ci":"6993182","g":"B4","p":"29,5","e":"6","t":"35,5"},"200075358|14185798":{"n":"CONDORI MAYTA DANER","ru":"200075358","ci":"14185798","g":"B4","p":"26,8","e":"5","t":"31,8"},"200088901|E-17589523":{"n":"CONDORI OCHOA PILAR GABRIELA","ru":"200088901","ci":"E-17589523","g":"B6","p":"26","e":"9","t":"35"},"200089492|12641366":{"n":"Condori Tito Adalid Stanley","ru":"200089492","ci":"12641366","g":"B4","p":"29,7","e":"9","t":"38,7"},"200065323|9247016":{"n":"CONDORI YUJRA FIDELIA","ru":"200065323","ci":"9247016","g":"B4","p":"26,5","e":"5","t":"31,5"},"200064700|14449059":{"n":"CONDORI YUJRA GLORIA","ru":"200064700","ci":"14449059","g":"B4","p":"29,2","e":"8","t":"37,2"},"200075529|10098555":{"n":"CONTRERAS MACHACA EDITH","ru":"200075529","ci":"10098555","g":"A2","p":"19","e":"5","t":"24"},"200086291|13848610":{"n":"COPA CHOQUE JHESSICA","ru":"200086291","ci":"13848610","g":"A1","p":"25","e":"8","t":"33"},"200088717|7013052":{"n":"CORO CASSAS JASON ISRAEL","ru":"200088717","ci":"7013052","g":"B5","p":"22","e":"5","t":"27"},"200075976|13734613":{"n":"CRUZ ALBIS MAYLI","ru":"200075976","ci":"13734613","g":"A1","p":"25","e":"7","t":"32"},"200093651|13992385":{"n":"CRUZ FLORES ALEXANDER","ru":"200093651","ci":"13992385","g":"B5","p":"25","e":"5","t":"30"},"200088978|13499839":{"n":"CRUZ QUISPE IVAN","ru":"200088978","ci":"13499839","g":"B5","p":"21","e":"4","t":"25"},"200089424|11097965":{"n":"CUBA LLUSCO DANIEL","ru":"200089424","ci":"11097965","g":"A2","p":"20","e":"4","t":"24"},"200088625|8677630":{"n":"CUEVAS PEREZ ARIEL","ru":"200088625","ci":"8677630","g":"B4","p":"28,6","e":"5","t":"33,6"},"200075547|14068150":{"n":"Cutili Mamani Edgar Felipe","ru":"200075547","ci":"14068150","g":"","p":"","e":"","t":""},"200075309|10030193":{"n":"Daza Poma Flor karen","ru":"200075309","ci":"10030193","g":"A3","p":"17,9","e":"8","t":"25,9"},"200088917|6857179":{"n":"Ergueta Cano Jhamil","ru":"200088917","ci":"6857179","g":"B5","p":"22","e":"6","t":"28"},"200088953|10069169":{"n":"Escobar Ichuta Miguel Franco","ru":"200088953","ci":"10069169","g":"A2","p":"21","e":"4","t":"25"},"200010728|8337331":{"n":"ESPEJO TORREZ EDITH CYNTHIA","ru":"200010728","ci":"8337331","g":"B4","p":"24","e":"5","t":"29"},"200088754|9908734":{"n":"Espinoza Rivas Manfred Roberto","ru":"200088754","ci":"9908734","g":"A3","p":"18,9","e":"9,5","t":"28,4"},"200075298|13813505":{"n":"Espinoza Argollo Vanessa","ru":"200075298","ci":"13813505","g":"","p":"","e":"","t":""},"200076114|13873316":{"n":"ESPINOZA COLQUE HELEN","ru":"200076114","ci":"13873316","g":"B4","p":"29,2","e":"5","t":"34,2"},"200088072|9219798":{"n":"Facio Jimenez Deymar Ronald","ru":"200088072","ci":"9219798","g":"A2","p":"25","e":"5","t":"30"},"200088175|14939861":{"n":"FERNANDEZ PACSI NEIDA","ru":"200088175","ci":"14939861","g":"A3","p":"16,6","e":"8,5","t":"25,1"},"200038693|9242333":{"n":"FERNANDEZ CACHI JENNY MARLENY","ru":"200038693","ci":"9242333","g":"B5","p":"23","e":"5","t":"28"},"200076047|12734283":{"n":"FLORES CHOQUE FABIOLA CLAUDIA","ru":"200076047","ci":"12734283","g":"A1","p":"25","e":"8","t":"33"},"200075973|12956148":{"n":"FLORES MAMANI LIZETH","ru":"200075973","ci":"12956148","g":"A2","p":"22","e":"4","t":"26"},"200092167|14792977":{"n":"FLORES PUCHO FABIANA PAOLA","ru":"200092167","ci":"14792977","g":"A3","p":"19,9","e":"7,5","t":"27,4"},"200088402|14020821":{"n":"FLORES QUISPE LUZ HELEN","ru":"200088402","ci":"14020821","g":"A3","p":"19,5","e":"8,5","t":"28"},"200088105|9953238":{"n":"FLORES VEGA ROLY AUSBERTO","ru":"200088105","ci":"9953238","g":"A3","p":"20,3","e":"9","t":"29,3"},"200088326|9873955":{"n":"Flores Challco Kelin Valentina","ru":"200088326","ci":"9873955","g":"B5","p":"24","e":"5","t":"29"},"200089788|10922221":{"n":"FLORES CHOQUEHUANCA WARA MAYERLIN","ru":"200089788","ci":"10922221","g":"B6","p":"26","e":"8","t":"34"},"200070325|14154717":{"n":"FLORES CONDORI RODRIGO JAVIER","ru":"200070325","ci":"14154717","g":"B4","p":"27,4","e":"6","t":"33,4"},"200088692|11070724":{"n":"FLORES COPA ARACELY","ru":"200088692","ci":"11070724","g":"B4","p":"29,6","e":"5","t":"34,6"},"200092459|10905327":{"n":"FLORES QUISPE MARGOT MONICA","ru":"200092459","ci":"10905327","g":"B5","p":"26","e":"7","t":"33"},"200088958|12637466":{"n":"FLORES QUISPE WARA  ANAHI","ru":"200088958","ci":"12637466","g":"B6","p":"25","e":"8","t":"33"},"200088658|12830252":{"n":"GOMEZ QUEQUEJANA ESTHER","ru":"200088658","ci":"12830252","g":"A3","p":"22","e":"7,5","t":"29,5"},"10034998|4298081":{"n":"GONZA QUISPE JULIO CESAR","ru":"10034998","ci":"4298081","g":"B5","p":"","e":"","t":""},"200076076|9124550":{"n":"GUERRA TAQUICHIRI BRISSA NATALY","ru":"200076076","ci":"9124550","g":"A3","p":"19,5","e":"7","t":"26,5"},"200065517|10076970":{"n":"GUTIERREZ PAREDES ESTEFANNY","ru":"200065517","ci":"10076970","g":"A2","p":"22","e":"4","t":"26"},"200064767|9163319":{"n":"GUTIERREZ QUISPE JHENRY","ru":"200064767","ci":"9163319","g":"A3","p":"16,8","e":"6","t":"22,8"},"200088624|12831901":{"n":"Gutierrez Velasquez Luis Alfredo","ru":"200088624","ci":"12831901","g":"A3","p":"18,3","e":"7","t":"25,3"},"200088845|E-17599662":{"n":"GUZMAN MAMANI LEONEL VIDAL","ru":"200088845","ci":"e-17599662","g":"A2","p":"24","e":"7","t":"31"},"200088745|9997566":{"n":"GUZMAN QUESO XIMENA","ru":"200088745","ci":"9997566","g":"A3","p":"19,8","e":"7","t":"26,8"},"200075313|14417071":{"n":"Hidalgo Mamani Ivan Gonzalo","ru":"200075313","ci":"14417071","g":"A3","p":"18,5","e":"6,5","t":"25"},"200064998|8302167":{"n":"HUANACO FLORES JUAN CARLOS","ru":"200064998","ci":"8302167","g":"A2","p":"","e":"","t":""},"200075237|13150899":{"n":"HUANCA AJNO WARA","ru":"200075237","ci":"13150899","g":"A1","p":"28","e":"8","t":"36"},"200088747|13851187":{"n":"Huanca Huanaco Damaris Raquel","ru":"200088747","ci":"13851187","g":"A2","p":"23","e":"4","t":"27"},"200088603|10071259":{"n":"Huanca Quispe Alan Daniel","ru":"200088603","ci":"10071259","g":"A3","p":"20,1","e":"8","t":"28,1"},"200088635|12365066":{"n":"HUANCA SARCO YANELI SILVANA","ru":"200088635","ci":"12365066","g":"A3","p":"21,6","e":"7,5","t":"29,1"},"200076153|10092611":{"n":"HUANCA BAPTISTA ALDAIR YASMANY","ru":"200076153","ci":"10092611","g":"B4","p":"29,5","e":"6","t":"35,5"},"200064906|9109730":{"n":"HUANCA HUANCA RUBEN","ru":"200064906","ci":"9109730","g":"","p":"","e":"","t":""},"200079539|E-11653122":{"n":"HUARACHA CCALLO EDU JAERSINHO","ru":"200079539","ci":"E-11653122","g":"A2","p":"23","e":"5","t":"28"},"200088067|12637406":{"n":"HUAYHUA MAMANI MIRIAM","ru":"200088067","ci":"12637406","g":"A2","p":"24","e":"5","t":"29"},"200088325|14782591":{"n":"HUITO CRUZ BELINDA","ru":"200088325","ci":"14782591","g":"B4","p":"29","e":"7","t":"36"},"200087715|13790877":{"n":"JULIAN PAYE PAOLA","ru":"200087715","ci":"13790877","g":"A3","p":"21","e":"7,5","t":"28,5"},"200019455|9931536":{"n":"JULIAN CHURATA PEDRO RONALD","ru":"200019455","ci":"9931536","g":"B6","p":"25","e":"8","t":"33"},"200088734|9916059":{"n":"LAMPA LAURA NOEMI","ru":"200088734","ci":"9916059","g":"B6","p":"25","e":"9","t":"34"},"200088767|12959031":{"n":"Laruta Aruquipa Grover","ru":"200088767","ci":"12959031","g":"A1","p":"26","e":"7","t":"33"},"200088941|14738341":{"n":"Lecoña Yujra Jhon Amilkar","ru":"200088941","ci":"14738341","g":"A3","p":"22,1","e":"8,5","t":"30,6"},"200088653|14483024":{"n":"LIMACHI CHOQUE DIEGO","ru":"200088653","ci":"14483024","g":"A2","p":"23","e":"5","t":"28"},"200075506|12926170":{"n":"LIMACHI CALLISAYA JASMIN REYNA","ru":"200075506","ci":"12926170","g":"B5","p":"25","e":"5","t":"30"},"200077465|15437174":{"n":"LIMACHI LAURA ANABELY","ru":"200077465","ci":"15437174","g":"B4","p":"26,8","e":"7","t":"33,8"},"200052640|8426924":{"n":"LIMACHI NINA KAROLAEN","ru":"200052640","ci":"8426924","g":"B5","p":"23","e":"5","t":"28"},"200067926|12577097":{"n":"LIMACHI QUENALLATA DANY VEIMAR","ru":"200067926","ci":"12577097","g":"B4","p":"25","e":"5","t":"30"},"200088117|14822405":{"n":"LIMACHI VELASCO JASMIN CRISTAL","ru":"200088117","ci":"14822405","g":"B5","p":"24","e":"6","t":"30"},"200087573|10096482":{"n":"LINARES CORDERO ADRIANA","ru":"200087573","ci":"10096482","g":"A1","p":"27","e":"8","t":"35"},"200088875|E-17592388":{"n":"LIPA MIRANDA JEHAMPIER JOHACIM","ru":"200088875","ci":"E-17592388","g":"B4","p":"29,4","e":"6","t":"35,4"},"200075515|9977757":{"n":"LIPE CALLISAYA RUTH","ru":"200075515","ci":"9977757","g":"A1","p":"28","e":"8","t":"36"},"200064772|10070520":{"n":"LIPE RAMOS MARIA BELEN","ru":"200064772","ci":"10070520","g":"B5","p":"22","e":"5","t":"27"},"200092208|13626610":{"n":"LLUYTO TARQUI ELIN JESSICA","ru":"200092208","ci":"13626610","g":"B4","p":"25,7","e":"5","t":"30,7"},"200088695|13248022":{"n":"LOZA DAZA ANGELA ARACELY","ru":"200088695","ci":"13248022","g":"A1","p":"26","e":"8","t":"34"},"200088316|15151933":{"n":"LOZA CONDORI MELANY","ru":"200088316","ci":"15151933","g":"B5","p":"25","e":"6","t":"31"},"200064694|10630117":{"n":"LOZA ISIDRO NAYRA CELESTE","ru":"200064694","ci":"10630117","g":"B6","p":"27","e":"7","t":"34"},"200088783|13439785":{"n":"LUIN LUCANA VIANNY","ru":"200088783","ci":"13439785","g":"","p":"","e":"","t":""},"200092228|13249364":{"n":"LUNA ESPINOZA JUAN DAVID","ru":"200092228","ci":"13249364","g":"A1","p":"25","e":"7","t":"32"},"200088877|7074564":{"n":"luque espinal anahi","ru":"200088877","ci":"7074564","g":"B4","p":"28,5","e":"6","t":"34,5"},"200087902|8376856":{"n":"Luque Tancara Álvaro Willy","ru":"200087902","ci":"8376856","g":"B4","p":"28,7","e":"5","t":"33,7"},"200088871|E-17593888":{"n":"MACHACA APAZA JOSE CARLOS","ru":"200088871","ci":"E-17593888","g":"B5","p":"22","e":"5","t":"27"},"200075600|6187722":{"n":"MÁLAGA SOSA SHAIEL LINDSAY VIANNEY","ru":"200075600","ci":"6187722","g":"B6","p":"26","e":"8","t":"34"},"200088393|13696698":{"n":"MAMANI ALARCON CRISTHIAN ALVARO","ru":"200088393","ci":"13696698","g":"A1","p":"26","e":"8","t":"34"},"200088621|12924636":{"n":"MAMANI APAZA ESMERALDA","ru":"200088621","ci":"12924636","g":"A1","p":"25","e":"7","t":"32"},"200076126|13755160":{"n":"MAMANI ARANA MASSIEL AKEMI","ru":"200076126","ci":"13755160","g":"A1","p":"27","e":"8","t":"35"},"200088343|15107236":{"n":"MAMANI CAPO ANGELES","ru":"200088343","ci":"15107236","g":"A1","p":"26","e":"8","t":"34"},"200076033|15220463":{"n":"mamani huanca daniel oliverth","ru":"200076033","ci":"15220463","g":"A2","p":"22","e":"4","t":"26"},"200088646|11070192":{"n":"MAMANI MAMANI JUAN JOSE","ru":"200088646","ci":"11070192","g":"A2","p":"23","e":"4","t":"27"},"200088395|13381822":{"n":"MAMANI MANUEL MARCO ANTONIO","ru":"200088395","ci":"13381822","g":"A2","p":"24","e":"3","t":"27"},"200088066|13644487":{"n":"MAMANI MEDRANO KAREN","ru":"200088066","ci":"13644487","g":"A1","p":"27","e":"7","t":"34"},"200001269|12511223":{"n":"MAMANI MENDOZA ERICK MOISES","ru":"200001269","ci":"12511223","g":"A2","p":"23","e":"3","t":"26"},"200076064|8404415":{"n":"MAMANI RAMOS HENRY","ru":"200076064","ci":"8404415","g":"A3","p":"19,4","e":"6,5","t":"25,9"},"200076108|11079166":{"n":"MAMANI TONCONI ELIAZER ALEXIS","ru":"200076108","ci":"11079166","g":"A3","p":"13,8","e":"6","t":"19,8"},"200094079|E-11643740":{"n":"MAMANI APAZA JOHN STEVEN","ru":"200094079","ci":"E-11643740","g":"B5","p":"25","e":"5","t":"30"},"200064651|8651511":{"n":"MAMANI BARRIENTOS JHOSELYN DARLA","ru":"200064651","ci":"8651511","g":"B4","p":"28,1","e":"8","t":"36,1"},"200088725|9205047":{"n":"MAMANI CALANI LUZ DANIELA","ru":"200088725","ci":"9205047","g":"B5","p":"22","e":"5","t":"27"},"200075286|13212302":{"n":"MAMANI CONDORI XIMENA","ru":"200075286","ci":"13212302","g":"B6","p":"26","e":"8","t":"34"},"200088600|16495500":{"n":"MAMANI LAURA MIGUEL","ru":"200088600","ci":"16495500","g":"B5","p":"24","e":"5","t":"29"},"200088080|9244859":{"n":"MAMANI LLIFUTA IVAN","ru":"200088080","ci":"9244859","g":"B4","p":"29,1","e":"10","t":"39,1"},"200053883|10078283":{"n":"MAMANI MAMANI ANA LIZBETH","ru":"200053883","ci":"10078283","g":"B4","p":"28,1","e":"5","t":"33,1"},"200077137|13828296":{"n":"Mamani Mamani Deyvis Juan","ru":"200077137","ci":"13828296","g":"B5","p":"24","e":"5","t":"29"},"200052696|12635845":{"n":"MAMANI MAYTA RAY ALFREDO","ru":"200052696","ci":"12635845","g":"A3","p":"9,4","e":"7","t":"16,4"},"200088601|6977278":{"n":"MAMANI QUENALLATA ADALIT","ru":"200088601","ci":"6977278","g":"B4","p":"27,6","e":"5","t":"32,6"},"200076117|14423791":{"n":"MAMANI QUISPE KAMILA KELLY","ru":"200076117","ci":"14423791","g":"B5","p":"23","e":"5","t":"28"},"200075272|12957488":{"n":"MAMANI SAMO XIMENA","ru":"200075272","ci":"12957488","g":"B6","p":"25","e":"9","t":"34"},"200088208|12544258":{"n":"MAMANI TINTAYA BERNABE JUNIOR","ru":"200088208","ci":"12544258","g":"B4","p":"29,7","e":"5","t":"34,7"},"200092253|12891524":{"n":"MAMANI YANA RACIEL ORIANA","ru":"200092253","ci":"12891524","g":"B6","p":"25","e":"9","t":"34"},"200078522|10077872":{"n":"Maquera Oviedo Jonathan Saul","ru":"200078522","ci":"10077872","g":"A2","p":"20","e":"5","t":"25"},"200088103|6802841":{"n":"MAQUERA TICONA MARLENY","ru":"200088103","ci":"6802841","g":"A3","p":"21,6","e":"8,5","t":"30,1"},"200087757|14529841":{"n":"MARCA ZARATE YAMILEE ROSSIO","ru":"200087757","ci":"14529841","g":"B6","p":"26","e":"8","t":"34"},"200092687|7333941":{"n":"MARTINEZ VEGA CLAUDIA ANDREA","ru":"200092687","ci":"7333941","g":"A3","p":"16,4","e":"10","t":"26,4"},"200088999|12896501":{"n":"MASCO ARUQUIPA MAGDIEL NELSON","ru":"200088999","ci":"12896501","g":"A1","p":"25","e":"8","t":"33"},"200088248|13696615":{"n":"MAYTA ZAPANA YOJHAN REINER","ru":"200088248","ci":"13696615","g":"A3","p":"20,6","e":"8","t":"28,6"},"200052689|13308327":{"n":"MAYTA MAMANI EVER","ru":"200052689","ci":"13308327","g":"B4","p":"26,4","e":"5","t":"31,4"},"200088731|7056231":{"n":"MEJIA GOMEZ ORLANDO APOLO","ru":"200088731","ci":"7056231","g":"B6","p":"26","e":"8","t":"34"},"200090123|8444918":{"n":"MENDOZA PERALTA YULIANA CIELO","ru":"200090123","ci":"8444918","g":"B6","p":"26","e":"9","t":"35"},"200064808|6887248":{"n":"MOLINA FLORES MAGDALENA","ru":"200064808","ci":"6887248","g":"A2","p":"","e":"","t":""},"200028555|6062604":{"n":"Mollericona Laura Yarmila Lisseth","ru":"200028555","ci":"6062604","g":"A2","p":"24","e":"4","t":"28"},"8002436|2410748":{"n":"MOLLO MARTINEZ VICTORIA","ru":"8002436","ci":"2410748","g":"A2","p":"20","e":"4","t":"24"},"200088440|14416897":{"n":"MOLLO CHAVEZ JOSUE IGNACIO","ru":"200088440","ci":"14416897","g":"B5","p":"24","e":"5","t":"29"},"200087587|12865170":{"n":"MONTIEL CONDORI VANESSA","ru":"200087587","ci":"12865170","g":"A1","p":"25","e":"7","t":"32"},"200087659|12511359":{"n":"MULLISACA MAMANI MARCO ANTONIO","ru":"200087659","ci":"12511359","g":"A2","p":"17","e":"4","t":"21"},"200057862|9177808":{"n":"NATTE OYE JULIA","ru":"200057862","ci":"9177808","g":"A2","p":"21","e":"5","t":"26"},"200076111|14180391":{"n":"NINA LECOÑA DAMARIS BELEN","ru":"200076111","ci":"14180391","g":"A2","p":"23","e":"4","t":"27"},"200054212|9911136":{"n":"NINA APAZA MICHEL ASLIN","ru":"200054212","ci":"9911136","g":"B5","p":"","e":"","t":""},"200010479|11545635":{"n":"NINACHOQUE QUISPE RODRIGO","ru":"200010479","ci":"11545635","g":"","p":"","e":"","t":""},"200076467|10087657":{"n":"NINAJA LUQUE PAMELA","ru":"200076467","ci":"10087657","g":"B5","p":"23","e":"5","t":"28"},"200088852|14124153":{"n":"NOGUERA MACHACA KEVIN  SAUL","ru":"200088852","ci":"14124153","g":"B5","p":"25","e":"5","t":"30"},"200065316|12571680":{"n":"OJEDA MAMANI DAYANA JHESICA","ru":"200065316","ci":"12571680","g":"B4","p":"","e":"","t":""},"200075345|9946702":{"n":"OSKO MAMANI NAYLA GABRIELA","ru":"200075345","ci":"9946702","g":"B6","p":"27","e":"7","t":"34"},"200065302|9968530":{"n":"PACHECO CALLE NILDA ROXANA","ru":"200065302","ci":"9968530","g":"B6","p":"26","e":"9","t":"35"},"200075537|11060458":{"n":"PACO MAMANI ALEX JONATAN","ru":"200075537","ci":"11060458","g":"A2","p":"20","e":"5","t":"25"},"200089643|9918129":{"n":"PACO AVENDAÑO JOSE ALEJANDRO","ru":"200089643","ci":"9918129","g":"B6","p":"26","e":"9","t":"35"},"200075281|13212587":{"n":"Paco Tarqui Silvia","ru":"200075281","ci":"13212587","g":"B6","p":"26","e":"8","t":"34"},"200087944|12424668":{"n":"PAILLO QUISPE JOSEPH ARIEL","ru":"200087944","ci":"12424668","g":"A3","p":"20,3","e":"8,5","t":"28,8"},"200088763|9960079":{"n":"PAJSI CALLISAYA YESELY","ru":"200088763","ci":"9960079","g":"B6","p":"26","e":"8","t":"34"},"200076624|10928758":{"n":"PALOMINO ALVAREZ KEVIN ANDRE","ru":"200076624","ci":"10928758","g":"A1","p":"27","e":"7","t":"34"},"200092689|13603992":{"n":"PAREDES COILLO ELMER","ru":"200092689","ci":"13603992","g":"B4","p":"26,3","e":"5","t":"31,3"},"200064775|8435938":{"n":"PARRAGA LOPEZ GABRIELA","ru":"200064775","ci":"8435938","g":"A2","p":"23","e":"4","t":"27"},"200087571|10066604":{"n":"PATTY CALLISAYA JHEANETH MARIBEL","ru":"200087571","ci":"10066604","g":"A1","p":"25","e":"8","t":"33"},"200088631|14738917":{"n":"patzi guarachi alizon cadia","ru":"200088631","ci":"14738917","g":"A2","p":"23","e":"4","t":"27"},"200076074|9223012":{"n":"PATZI LINO NICOL VANIA","ru":"200076074","ci":"9223012","g":"B6","p":"27","e":"7","t":"34"},"200064781|13147684":{"n":"PAYLLO CALLE STEVEN MISAEL","ru":"200064781","ci":"13147684","g":"B6","p":"26","e":"8","t":"34"},"200075333|16288389":{"n":"PERALES MOLLERICONA MARISOL","ru":"200075333","ci":"16288389","g":"A2","p":"22","e":"4","t":"26"},"200076031|9920128":{"n":"Polo Marupa Israel Osvaldo","ru":"200076031","ci":"9920128","g":"A2","p":"22","e":"5","t":"27"},"200000462|10934586":{"n":"POMA MAMANI LUIS","ru":"200000462","ci":"10934586","g":"A2","p":"21","e":"6","t":"27"},"200088823|12701318":{"n":"Poma Rodriguez Jhon Daniel","ru":"200088823","ci":"12701318","g":"B5","p":"21","e":"5","t":"26"},"200088730|11083127":{"n":"QUENTA SUNTURA JUAN JOSE","ru":"200088730","ci":"11083127","g":"A3","p":"21,3","e":"8,5","t":"29,8"},"200089001|9938191":{"n":"QUINO MAIDANA ANGELES ROXANA","ru":"200089001","ci":"9938191","g":"B4","p":"27","e":"6","t":"33"},"200087918|10099078":{"n":"quiñones coa alba ligia","ru":"200087918","ci":"10099078","g":"A1","p":"25","e":"8","t":"33"},"200088657|13084875":{"n":"QUIRHUA QUISBERT MARILUZ","ru":"200088657","ci":"13084875","g":"B5","p":"23","e":"6","t":"29"},"200065297|12542612":{"n":"QUISBERT ARCE ODALIS BELEN","ru":"200065297","ci":"12542612","g":"B6","p":"26","e":"8","t":"34"},"200088682|10086435":{"n":"Quispe Ajata Gisela","ru":"200088682","ci":"10086435","g":"A1","p":"28","e":"8","t":"36"},"200088304|13435607":{"n":"QUISPE ALANOCA ALAN MAYCOL","ru":"200088304","ci":"13435607","g":"A1","p":"26","e":"8","t":"34"},"200051993|12988532":{"n":"QUISPE COLQUEHUANCA MARCIA","ru":"200051993","ci":"12988532","g":"A1","p":"25","e":"8","t":"33"},"200076301|9996794":{"n":"Quispe Condori Dirza","ru":"200076301","ci":"9996794","g":"A1","p":"25","e":"7","t":"32"},"200076179|14555597":{"n":"QUISPE CORNEJO GUADALUPE NIROSLAVA","ru":"200076179","ci":"14555597","g":"A1","p":"26","e":"7","t":"33"},"200088762|10091424":{"n":"QUISPE FLORES JUDITH FRANCINIA","ru":"200088762","ci":"10091424","g":"A2","p":"23","e":"5","t":"28"},"200088081|11090507":{"n":"QUISPE MACHACA VICTOR ALVARO","ru":"200088081","ci":"11090507","g":"A2","p":"23","e":"4","t":"27"},"200088374|10072234":{"n":"QUISPE MAMANI JESSICA NATALY","ru":"200088374","ci":"10072234","g":"A2","p":"23","e":"7","t":"30"},"200076103|11060536":{"n":"QUISPE MORAN MASHIEL","ru":"200076103","ci":"11060536","g":"A2","p":"20","e":"4","t":"24"},"200088608|13631566":{"n":"Quispe Quispe Ruben","ru":"200088608","ci":"13631566","g":"A3","p":"21","e":"9","t":"30"},"200088768|13797101":{"n":"QUISPE VARGAS WILDER","ru":"200088768","ci":"13797101","g":"A3","p":"20,8","e":"8,5","t":"29,3"},"200065584|12638371":{"n":"QUISPE ALANOCA BARBARA JASIEL","ru":"200065584","ci":"12638371","g":"B4","p":"29,3","e":"5","t":"34,3"},"200076051|9102116":{"n":"Quispe Callisaya Silvia","ru":"200076051","ci":"9102116","g":"B6","p":"25","e":"9","t":"34"},"200088735|12539952":{"n":"QUISPE CONDORI MARLENE","ru":"200088735","ci":"12539952","g":"B5","p":"24","e":"7","t":"31"},"200088811|14042125":{"n":"quispe illanes oliver rimer","ru":"200088811","ci":"14042125","g":"B6","p":"26","e":"8","t":"34"},"200065593|13741003":{"n":"QUISPE LIMACHI JUAN RODRIGO","ru":"200065593","ci":"13741003","g":"B5","p":"22","e":"5","t":"27"},"200087661|10033682":{"n":"QUISPE MAMANI CRISTHIAN","ru":"200087661","ci":"10033682","g":"B4","p":"29,4","e":"7","t":"36,4"},"200093836|E-17643216":{"n":"QUISPE QUISPE OMAR ESTEBAN","ru":"200093836","ci":"E-17643216","g":"B6","p":"27","e":"9","t":"36"},"200040729|13605721":{"n":"QUISPE TOLA JUDITH","ru":"200040729","ci":"13605721","g":"B5","p":"","e":"","t":""},"200088078|9218629":{"n":"QUISPE VARGAS THAIS","ru":"200088078","ci":"9218629","g":"B6","p":"26","e":"8","t":"34"},"200076157|9886940":{"n":"QUISPE YUJRA JHONZMAR","ru":"200076157","ci":"9886940","g":"B5","p":"25","e":"6","t":"31"},"200087590|9998175":{"n":"QUISPE YUJRA YOHEL","ru":"200087590","ci":"9998175","g":"B6","p":"28","e":"9","t":"37"},"200088109|11079703":{"n":"RAMOS MAMANI NATHALY DAYANA","ru":"200088109","ci":"11079703","g":"B5","p":"24","e":"6","t":"30"},"200064886|9154635":{"n":"RODRIGUEZ CHUQUIMIA WENDY MARCELA","ru":"200064886","ci":"9154635","g":"A1","p":"25","e":"7","t":"32"},"200086771|10032286":{"n":"RODRIGUEZ FLORES JHEFERSON PIERO","ru":"200086771","ci":"10032286","g":"A1","p":"25","e":"7","t":"32"},"200077007|12988655":{"n":"RODRIGUEZ ALANES JOSTEIN WILLIAM","ru":"200077007","ci":"12988655","g":"B5","p":"23","e":"5","t":"28"},"200076226|11097349":{"n":"ROMERO GUTIERREZ CENIA","ru":"200076226","ci":"11097349","g":"A2","p":"20","e":"5","t":"25"},"200088640|12894481":{"n":"ROMERO CANAZA CRISTIAN","ru":"200088640","ci":"12894481","g":"B4","p":"27,9","e":"6,5","t":"34,4"},"200052725|11088229":{"n":"SAAVEDRA LLANQUI NOEMI RAQUEL","ru":"200052725","ci":"11088229","g":"A2","p":"20","e":"5","t":"25"},"200088623|13493961":{"n":"Salgado Cachi Sara Elizabeth","ru":"200088623","ci":"13493961","g":"B6","p":"25","e":"9","t":"34"},"200077996|9062484":{"n":"SANGA ALANOCA ALVARO","ru":"200077996","ci":"9062484","g":"A1","p":"26","e":"7","t":"33"},"200088619|13083525":{"n":"sea alvarado neyla abigail","ru":"200088619","ci":"13083525","g":"A1","p":"26","e":"8","t":"34"},"200076002|15065381":{"n":"silva pari rosymar","ru":"200076002","ci":"15065381","g":"B6","p":"26","e":"8","t":"34"},"200088691|14617473":{"n":"Sirpa Mendoza Carlos Fernando","ru":"200088691","ci":"14617473","g":"B4","p":"29,4","e":"5,5","t":"34,9"},"200064664|9981476":{"n":"SORIA CHOQUE MICHEL ANGEL","ru":"200064664","ci":"9981476","g":"","p":"","e":"","t":""},"200088057|13342635":{"n":"SUAREZ ACUÑA MIGUEL ANGEL","ru":"200088057","ci":"13342635","g":"B4","p":"28,4","e":"5","t":"33,4"},"10035042|6898255":{"n":"SURCO GUACHALLA ROSMERY","ru":"10035042","ci":"6898255","g":"A2","p":"","e":"","t":""},"200075322|9086280":{"n":"SURCO VELA MELANY NORKA","ru":"200075322","ci":"9086280","g":"A3","p":"19,8","e":"6","t":"25,8"},"200076088|8218004":{"n":"Surco Huallpa Daniela Anahi","ru":"200076088","ci":"8218004","g":"B4","p":"27,5","e":"5","t":"32,5"},"200075947|11060591":{"n":"SUXO MAYTA JHOEL JHAMIL","ru":"200075947","ci":"11060591","g":"A2","p":"23","e":"6","t":"29"},"200089211|10098486":{"n":"TANCARA CHIPANA KAREN MICHELLE","ru":"200089211","ci":"10098486","g":"B5","p":"24","e":"6","t":"30"},"200037900|9972931":{"n":"TAPIA CONDE LUIS ALBERTO","ru":"200037900","ci":"9972931","g":"A1","p":"27","e":"7","t":"34"},"200076231|12450479":{"n":"TARQUI MAMANI YOLA TANIA","ru":"200076231","ci":"12450479","g":"A2","p":"20","e":"5","t":"25"},"200065509|12575014":{"n":"TARQUI ROJAS LIZBETH","ru":"200065509","ci":"12575014","g":"A3","p":"17","e":"8","t":"25"},"200088817|12734170":{"n":"TARQUINO PACO LIMBERT RICARDO","ru":"200088817","ci":"12734170","g":"A2","p":"17","e":"6","t":"23"},"200088866|6977360":{"n":"TICONA ARUQUIPA CARLA BETZABE","ru":"200088866","ci":"6977360","g":"A1","p":"25","e":"8","t":"33"},"200010022|9873420":{"n":"TICONA CONDORI RENE LUCIANO","ru":"200010022","ci":"9873420","g":"A1","p":"26","e":"8","t":"34"},"200088930|9169072":{"n":"TINTA MAMANI DAVID","ru":"200088930","ci":"9169072","g":"B4","p":"29,7","e":"8","t":"37,7"},"200088617|13116493":{"n":"TINTAYA MOLLEHUANCA AYDE","ru":"200088617","ci":"13116493","g":"A2","p":"24","e":"6","t":"30"},"200064979|10099135":{"n":"TITO PACO ADRIAN","ru":"200064979","ci":"10099135","g":"A2","p":"24","e":"7","t":"31"},"200087758|11140618":{"n":"TOLA FERNANDEZ ALEXANDRA PATRICIA","ru":"200087758","ci":"11140618","g":"A1","p":"25","e":"8","t":"33"},"200075323|8358462":{"n":"TORREZ PACO ALISON","ru":"200075323","ci":"8358462","g":"A3","p":"","e":"","t":""},"200088358|13753055":{"n":"TROCHE MALDONADO BRANDON ADRIAN","ru":"200088358","ci":"13753055","g":"A2","p":"24","e":"5","t":"29"},"200077101|E-17355621":{"n":"TURPO PINTO CHRISTIAN","ru":"200077101","ci":"E-17355621","g":"A3","p":"10,7","e":"8","t":"18,7"},"200072181|15275199":{"n":"UGARTE ARUQUIPA BEYMAR SIMON","ru":"200072181","ci":"15275199","g":"A1","p":"25","e":"8","t":"33"},"200079518|11542503":{"n":"ULURI MAMANI ROSS MARY","ru":"200079518","ci":"11542503","g":"A2","p":"20","e":"6","t":"26"},"200076441|11542505":{"n":"ULURI MAMANI JUAN GABRIEL","ru":"200076441","ci":"11542505","g":"B5","p":"23","e":"6","t":"29"},"200088001|11071358":{"n":"Ururi Sanchez Wara Belen","ru":"200088001","ci":"11071358","g":"A3","p":"16,7","e":"7,5","t":"24,2"},"200040776|9099900":{"n":"USNAYO CAYO NIURKA KAREN","ru":"200040776","ci":"9099900","g":"B6","p":"26","e":"8","t":"34"},"200088815|13797046":{"n":"Uturunco Peralta Deysi  Wara","ru":"200088815","ci":"13797046","g":"A3","p":"16,3","e":"7","t":"23,3"},"200088846|9896192":{"n":"Valencia Condori Jhessyka Hana","ru":"200088846","ci":"9896192","g":"A1","p":"27","e":"7","t":"34"},"200088615|9889156":{"n":"VALERO CALLE LIMBER ROLY","ru":"200088615","ci":"9889156","g":"B5","p":"23","e":"6","t":"29"},"200076676|9070281":{"n":"Vargas Carrillo Jorge Luis","ru":"200076676","ci":"9070281","g":"B4","p":"21,3","e":"5","t":"26,3"},"200088732|7037743":{"n":"VARGAS MAMANI VANESSA","ru":"200088732","ci":"7037743","g":"B6","p":"26","e":"8","t":"34"},"200076028|13438986":{"n":"VELASCO CHALLCO CATHERYN MISHEL","ru":"200076028","ci":"13438986","g":"B4","p":"29","e":"8,5","t":"37,5"},"200075228|14199793":{"n":"VILLASANTI YANARICO CARLA YESICA","ru":"200075228","ci":"14199793","g":"A3","p":"15,7","e":"7","t":"22,7"},"200088139|8314940":{"n":"Villazante Salguero Nayeli Belen","ru":"200088139","ci":"8314940","g":"A3","p":"21,8","e":"8","t":"29,8"},"200064941|13741031":{"n":"VILLCA CRUZ JHOSELIN CAROLINA","ru":"200064941","ci":"13741031","g":"B5","p":"23","e":"6","t":"29"},"200087778|10074998":{"n":"YANA PACHAJAYA ARIEL","ru":"200087778","ci":"10074998","g":"A2","p":"16","e":"8","t":"24"},"200087893|13790868":{"n":"YANA AVILE DAFNE AYELEN","ru":"200087893","ci":"13790868","g":"B4","p":"29,5","e":"6","t":"35,5"},"200088766|15180533":{"n":"YAPO ARIAS JOEL DAVID","ru":"200088766","ci":"15180533","g":"B5","p":"24","e":"6","t":"30"},"200088702|13847423":{"n":"YUJRA CHIPANA RUBEN","ru":"200088702","ci":"13847423","g":"A1","p":"27","e":"8","t":"35"},"200076166|9870718":{"n":"YUJRA MAMANI LIZETH DANIELA","ru":"200076166","ci":"9870718","g":"A2","p":"23","e":"6","t":"29"},"200088102|13212788":{"n":"YUJRA CHIPANA DAMARIS KEYLA","ru":"200088102","ci":"13212788","g":"B4","p":"15","e":"0","t":"15"},"200086854|11074811":{"n":"YUJRA HUANCA ALEJANDRA","ru":"200086854","ci":"11074811","g":"B4","p":"29,2","e":"5","t":"34,2"},"200076185|12605991":{"n":"YUJRA ULO CINTHIA ROCIO","ru":"200076185","ci":"12605991","g":"B4","p":"28,5","e":"7","t":"35,5"},"200088668|13552712":{"n":"ZAPANA QUISPE JOEL EZEQUIEL","ru":"200088668","ci":"13552712","g":"A3","p":"15,3","e":"8","t":"23,3"},"200077054|10020608":{"n":"ZEBALLOS ALANOCA SHIRLEY GABY","ru":"200077054","ci":"10020608","g":"B6","p":"27","e":"9","t":"36"}};
 
     const form = document.getElementById('consultaForm');
     const inputMatricula = document.getElementById('matricula');
     const inputCi = document.getElementById('ci');
-    const errorMsg = document.getElementById('errorMsg');
-    const resultCard = document.getElementById('resultCard');
     const btnLimpiar = document.getElementById('btnLimpiar');
+    const resultadoDiv = document.getElementById('resultado');
 
-    function aplicarEstiloValor(el, valor) {
-      el.textContent = valor;
-      if (isNaN(parseFloat(String(valor).replace(',', '.')))) {
-        el.classList.add('text-status');
-      } else {
-        el.classList.remove('text-status');
-      }
+    function normalizarTexto(valor) {
+      return (valor || '').toString().trim().toUpperCase().replace(/\s+/g, '');
+    }
+
+    function escaparHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      const ruBuscado = normalizarTexto(inputMatricula.value);
-      const ciBuscado = normalizarCI(inputCi.value);
+      const ru = normalizarTexto(inputMatricula.value);
+      const ci = normalizarTexto(inputCi.value);
 
-      const encontrado = ESTUDIANTES.find(est => {
-        const ruEst = normalizarTexto(est.ru);
-        const ciEst = normalizarCI(est.ci);
-        return ruEst === ruBuscado && ciEst === ciBuscado;
-      });
-
-      if (encontrado) {
-        errorMsg.style.display = 'none';
-        document.getElementById('resNombre').textContent = encontrado.nombre;
-        document.getElementById('resRu').textContent = encontrado.ru;
-        document.getElementById('resCi').textContent = encontrado.ci;
-        document.getElementById('resGrupo').textContent = encontrado.grupo;
-
-        aplicarEstiloValor(document.getElementById('resPractica'), encontrado.practica);
-        aplicarEstiloValor(document.getElementById('resEcoe'), encontrado.ecoe);
-        aplicarEstiloValor(document.getElementById('resTotal'), encontrado.total);
-
-        resultCard.style.display = 'block';
-      } else {
-        resultCard.style.display = 'none';
-        errorMsg.style.display = 'block';
+      if (!ru || !ci) {
+        resultadoDiv.className = 'result-box result-error visible';
+        resultadoDiv.innerHTML = '<strong>Datos incompletos:</strong> Por favor, ingrese tanto su Matrícula (R.U.) como su Carnet de Identidad (C.I.).';
+        return;
       }
+
+      let estudiante = REGISTROS[ru + '|' + ci];
+
+      // Búsqueda flexible en caso de C.I. extranjero con o sin guion (ej. E17389815 vs E-17389815)
+      if (!estudiante && ci.startsWith('E') && !ci.startsWith('E-')) {
+        const ciConGuion = 'E-' + ci.slice(1);
+        estudiante = REGISTROS[ru + '|' + ciConGuion];
+      }
+
+      if (!estudiante) {
+        resultadoDiv.className = 'result-box result-error visible';
+        resultadoDiv.innerHTML = '<strong>Registro no encontrado:</strong> La combinación de Matrícula (R.U.) y Carnet de Identidad (C.I.) no coincide con ningún estudiante registrado. Verifique ambos datos e intente nuevamente.';
+        return;
+      }
+
+      const grupoHtml = estudiante.g ? ` &bull; Grupo: <strong>${escaparHtml(estudiante.g)}</strong>` : '';
+
+      resultadoDiv.className = 'result-box result-card visible';
+      resultadoDiv.innerHTML = `
+        <div class="student-meta">
+          <div class="student-name">${escaparHtml(estudiante.n)}</div>
+          <div class="student-ids">Matrícula (R.U.): <strong>${escaparHtml(estudiante.ru)}</strong> &bull; C.I.: <strong>${escaparHtml(estudiante.ci)}</strong>${grupoHtml}</div>
+        </div>
+        <div class="metrics">
+          <div class="metric-item">
+            <span class="metric-label">Nota de Práctica</span>
+            <span class="grade-value">${escaparHtml(estudiante.p)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Nota del ECOE</span>
+            <span class="grade-value">${escaparHtml(estudiante.e)}</span>
+          </div>
+          <div class="metric-item total">
+            <span class="metric-label">Total de Prácticas</span>
+            <span class="grade-value">${escaparHtml(estudiante.t)}</span>
+            <span class="grade-sub">sobre 40 pts.</span>
+          </div>
+        </div>
+      `;
     });
 
     btnLimpiar.addEventListener('click', function () {
-      form.reset();
-      errorMsg.style.display = 'none';
-      resultCard.style.display = 'none';
+      inputMatricula.value = '';
+      inputCi.value = '';
+      resultadoDiv.className = 'result-box';
+      resultadoDiv.innerHTML = '';
       inputMatricula.focus();
     });
   </script>
