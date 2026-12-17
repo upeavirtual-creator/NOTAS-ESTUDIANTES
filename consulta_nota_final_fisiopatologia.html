@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta de Nota Final - Fisiopatología</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Notas - Fisiopatología</title>
   <style>
     :root {
-      --primary: #0f3d5e;
-      --primary-light: #1a5b88;
-      --accent: #0284c7;
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #0d9488;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --border: #cbd5e1;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --ok-border: #86efac;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --warn-border: #fcd34d;
-      --bad-bg: #fee2e2;
-      --bad-text: #991b1b;
-      --bad-border: #fca5a5;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --success-border: #86efac;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --warning-border: #fcd34d;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --danger-border: #fca5a5;
     }
 
     * {
@@ -48,107 +48,90 @@
       max-width: 480px;
       background: var(--card);
       border-radius: 16px;
-      box-shadow: 0 10px 25px -5px rgba(15, 61, 94, 0.12), 0 8px 10px -6px rgba(15, 61, 94, 0.08);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
       overflow: hidden;
       border: 1px solid #e2e8f0;
     }
 
     .header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      background: var(--primary);
       color: #ffffff;
       padding: 28px 24px;
       text-align: center;
     }
 
-    .header-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+    .header .subtitle {
+      font-size: 0.78rem;
       text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
     }
 
     .header h1 {
       font-size: 1.4rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
+      line-height: 1.3;
     }
 
-    .header p {
+    .body {
+      padding: 28px 24px;
+    }
+
+    .instruction {
       font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .content {
-      padding: 26px 24px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.45;
+      text-align: center;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--text);
       margin-bottom: 6px;
+      color: var(--text);
     }
 
-    input {
+    input[type="text"] {
       width: 100%;
       padding: 12px 14px;
       font-size: 1rem;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      background: #f8fafc;
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    }
-
-    input:focus {
       outline: none;
-      border-color: var(--accent);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--text);
+      background: #f8fafc;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.15);
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
     }
 
-    .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    button {
-      flex: 1;
-      padding: 13px 18px;
-      font-size: 0.95rem;
+    .btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 1rem;
       font-weight: 600;
       border: none;
       border-radius: 10px;
       cursor: pointer;
-      transition: transform 0.08s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    button:active {
-      transform: scale(0.99);
+      transition: background 0.2s, transform 0.05s;
+      margin-top: 6px;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 61, 94, 0.2);
     }
 
     .btn-primary:hover {
@@ -156,34 +139,36 @@
     }
 
     .btn-secondary {
-      flex: 0 0 auto;
       background: #e2e8f0;
-      color: #334155;
+      color: var(--text);
+      margin-top: 16px;
     }
 
     .btn-secondary:hover {
       background: #cbd5e1;
     }
 
-    .alert {
-      margin-top: 20px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: var(--bad-bg);
-      color: var(--bad-text);
-      border: 1px solid var(--bad-border);
-      font-size: 0.9rem;
-      line-height: 1.45;
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .alert-error {
       display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      font-size: 0.9rem;
+      text-align: center;
     }
 
     .result-card {
-      margin-top: 22px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      background: #f8fafc;
-      padding: 20px;
       display: none;
+      margin-top: 22px;
+      border-top: 1px dashed var(--border);
+      padding-top: 22px;
       animation: fadeIn 0.25s ease-out;
     }
 
@@ -193,291 +178,202 @@
     }
 
     .student-info {
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-    }
-
-    .student-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 4px;
+      text-align: center;
+      margin-bottom: 18px;
     }
 
     .student-name {
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--primary);
-      line-height: 1.3;
+      margin-bottom: 4px;
     }
 
     .student-ids {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 4px;
     }
 
     .metrics {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr;
       gap: 12px;
     }
 
     .metric-box {
-      background: #ffffff;
+      background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px 12px;
+      border-radius: 12px;
+      padding: 16px;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
     }
 
-    .metric-title {
-      font-size: 0.72rem;
+    .metric-label {
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
-    .grade-value {
-      font-size: 2.1rem;
+    .metric-score {
+      font-size: 2.5rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.1;
     }
 
-    .grade-scale {
-      font-size: 0.72rem;
-      color: var(--muted);
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       margin-top: 4px;
     }
 
-    .obs-badge {
-      display: inline-block;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      border: 1px solid transparent;
-      word-break: break-word;
+    .badge-aprobado {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
     }
 
-    .obs-aprobado {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: var(--ok-border);
+    .badge-turno {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
     }
 
-    .obs-segundo-turno {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
-    }
-
-    .obs-inhabilitado {
-      background: var(--bad-bg);
-      color: var(--bad-text);
-      border-color: var(--bad-border);
+    .badge-inhabilitado {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
     }
 
     .footer {
       text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
       padding: 14px 20px;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
-      font-size: 0.78rem;
-      color: var(--muted);
     }
   </style>
 </head>
 <body>
+
   <div class="container">
     <div class="header">
-      <div class="header-badge">Cátedra de Fisiopatología</div>
+      <div class="subtitle">Carrera de Medicina · Cátedra de Fisiopatología</div>
       <h1>Consulta de Nota Final</h1>
-      <p>Ingrese sus credenciales de estudiante para ver su calificación</p>
     </div>
 
-    <div class="content">
-      <form id="queryForm" autocomplete="off">
+    <div class="body">
+      <p class="instruction">
+        Ingresa tu <strong>Matrícula (R.U.)</strong> y tu <strong>Carnet de Identidad (C.I.)</strong> para consultar tu nota final y observación.
+      </p>
+
+      <form id="consultaForm" onsubmit="buscarNota(event)">
         <div class="form-group">
-          <label for="matricula">Matrícula Universitaria (R.U.)</label>
-          <input
-            type="text"
-            id="matricula"
-            name="matricula"
-            inputmode="numeric"
-            placeholder="Ej. 200075472"
-            required
-          />
+          <label for="matricula">Matrícula (R.U.)</label>
+          <input type="text" id="matricula" name="matricula" placeholder="Ej: 200075472" autocomplete="off" required>
         </div>
 
         <div class="form-group">
           <label for="ci">Carnet de Identidad (C.I.)</label>
-          <input
-            type="text"
-            id="ci"
-            name="ci"
-            placeholder="Ej. 13828562 o E-17389815"
-            required
-          />
-          <div class="hint">Ingrese su número de C.I. tal como figura en listas (incluyendo prefijo E- si corresponde).</div>
+          <input type="text" id="ci" name="ci" placeholder="Ej: 13828562" autocomplete="off" required>
         </div>
 
-        <div class="btn-group">
-          <button type="submit" class="btn-primary">Consultar Nota</button>
-          <button type="button" id="clearBtn" class="btn-secondary">Limpiar</button>
-        </div>
+        <button type="submit" class="btn btn-primary">Consultar Nota</button>
       </form>
 
-      <div id="errorAlert" class="alert" role="alert"></div>
+      <div id="errorBox" class="alert-error">
+        No se encontró ningún registro que coincida con la Matrícula y el C.I. ingresados. Verifica tus datos e intenta nuevamente.
+      </div>
 
-      <div id="resultCard" class="result-card" aria-live="polite">
+      <div id="resultCard" class="result-card">
         <div class="student-info">
-          <div class="student-label">Estudiante</div>
-          <div class="student-name" id="resName">-</div>
-          <div class="student-ids" id="resIds">R.U.: - | C.I.: -</div>
+          <div class="student-name" id="resNombre"></div>
+          <div class="student-ids" id="resIds"></div>
         </div>
 
         <div class="metrics">
           <div class="metric-box">
-            <div class="metric-title">Nota Final de Fisiopatología</div>
-            <div class="grade-value" id="resFinal">-</div>
-            <div class="grade-scale">Sobre 100 pts.</div>
+            <div class="metric-label">FINAL DE FISIOPATOLOGIA</div>
+            <div class="metric-score" id="resFinal"></div>
           </div>
 
           <div class="metric-box">
-            <div class="metric-title">Observación</div>
-            <div id="resObs" class="obs-badge">-</div>
+            <div class="metric-label">OBSERVACIÓN</div>
+            <div id="resObsBadge" class="badge"></div>
           </div>
         </div>
+
+        <button type="button" class="btn btn-secondary" onclick="nuevaConsulta()">Nueva consulta</button>
       </div>
     </div>
 
     <div class="footer">
-      Sistema de consulta académica &bull; Uso exclusivo para estudiantes matriculados
+      Sistema de Consulta de Calificaciones · Fisiopatología
     </div>
   </div>
 
   <script>
-    const RECORDS = [{"h":"19abb43118affdeeb46e3fdf404b5dc0","d":"42D51IZL97crnkED7/kuYqK+9ulq0siJSsQqxacu4/0QMCjn+q58JDSXzIKWRi+e7C0EWAdm0c/Yv8gBWkWgyq10pdSQS/eXReszZIrqTQPL0NqKAtKggFXYJNOnJI7zTQ=="},{"h":"9955921e9e9bcb18f5d062672c7b5b7c","d":"kBXZMaEs4Kfb6huTQQ3+d4rzexBYSy85XUtnpD8Zbkv0LD7kZAv5cxaSpwmjEpE0DcHxcK4hFcF/Luw8N0pK3tEXlSqrPvXSq513+yDsCRqQkBhpLSBQWCZlZdtNcmRahiEu7HMF+SI="},{"h":"4b6da4bf66207e150c14155bc8263788","d":"AAAl213Yf9yN0BfSIhnqS5xWMJ8yLk6SC7hiWu37Eabm20cov9SpY5hnyGFE5yWNfWshvOTBd8VrF0DOj5oePEIafstF1H2/iJpY0lFZuhrAEzK6f2cLkAuaXXTB3jrL6IY="},{"h":"d29d02ec517b287cb9d6be6461a78b58","d":"iAPmn8UcgYuYnWCksKI6uPdxsvp7aOj4x8hU7fvfohiJ+KU7/MqeApL4ZejprcXzTK2Q6z+oknG3HtP81Tv6V8kBqvjSDZT55/ER2cTSNt2GQ9EDygv/maCoP460uMt17uu0JffJ/Wr9+Go="},{"h":"3e5e7a5fc75edf5fc75cb18ca2da8242","d":"nDEJUiTmfPrlUZEyvgCKQ1Im+j1do8TKrW5bORfkmHXndBGMwagtWtA+0ilr6R+mptRgayUJqqwa9O5rZD942NcrU0cv93yXjyOyMNJh+yU2QYw9KIWqvMQNV0kW4pd77Rkf0Q=="},{"h":"b3d912292e43110aa5d815458cdcb74e","d":"BNC2VLq2G6bP8Xte8vUD071d1A0sQZJGdSXQRI0TUh2HV0glcJa95zkooe102ZMIEr9G1Is5WssfIL0Wp25EVE7Q9Fai8Bvdo5JsP5GRZtGZPrxoQCCHQn8ryE7gHQ8="},{"h":"86821c9c815776d50e5732fbb131932a","d":"wQ7kl/cpbiGgsBsQEJ8Z8JbsOS+4tQwnpEsZtxNAuSttBXXNspi6f0SI/Tv7ERwm1N/p4at0Uh0JrBkmXqWDdYsfs4P0MXtQzt11fTX8A5P8m1hY0cFvGtckcLUTQqIlawp0oLzF"},{"h":"0374842e491d3066d9b8ae4df01c251e","d":"/s4UKpXVC9Z1Dcaq112KkuzWmZbHGfcMjyh89ZsJQgULZVAQUqJJo7tXil+difUouusgRfhrPBeLZO/fjrskObTeTjCN2Qm1X26yxbYrnPiVt/e1tWKFb+4qYf6LAUEFCzQ="},{"h":"e347713d7692909ecbed3f94c5f3b125","d":"QMG8UNEkVYIQamqhuQPn8JxMlPKCUqeLP2T0PlyQZknu5wX/5n7DQf70VsNJfIUxabtE9EegXKcwcQn9i+I72wjB/lLJYlX5fAkT39hu55GyIuKTgF62izxj+z8xnjs="},{"h":"4c176f2816dafd112db54dbfd43c6c37","d":"viTeMGEBBV+GwZw3ncYjx5FEdxGZD6gVfeBr4A2RJ5H6IJ3yxEGvbPAAGCTEki0lB8zYJAI67x9f/Wb3mxblFvYwhyRoFB885qDwHvy9I6boMh14mXmGYw6BB+B9gieB/iXw/Jk="},{"h":"d85b999406dd0006f926f34c68a5374d","d":"aHtAJZ0+q0l2wb0NB0FB4NwtXOre92rabPqqQLkoSlOjyMSrS/5wvC0D4l8Tr3ILhr9f2Ae5Ew6Rv3Jn8mqtyTN7HzOXLLg9CrfRbmQiB5OzRC2Nr/UMsgHbyS7YRCtKotXHr0OTfuE="},{"h":"a72ff8bcaeb0fed4c93cb50b9432023c","d":"Hn+U2SHRYdYoXlyWZyEdsKQ4rBKvh7m+KVbzX0vrDjKDG7UCl7Bf+gTEPpfpfjSh2s31xO0F32gi7qa5BGTEy1JkzMwtwmG7RD10+x5AH9fHU9NiyMjXwVAu8y9Q5gknj3a7Xw=="},{"h":"ac871dcf02f240e84083a90e09421176","d":"i3lWfeua8/IAcSqSX5wrQfpEUrZB59b1lCWVrlPCyD1ZXNNOvIYbh4jqNF6CVIq/AzcpZ2ugWp+r7yYuBfxZ1MJ5FH/z3POJbBJA4jL+KyDUIi3YIobU6IgmmKNdwpk="},{"h":"dc10c53cc92f5e284e19072564f58d16","d":"tNfMncoUMAwGuNAqgz+tCoCiuC+Wr3uvqf5u3YBS7Jy54TIGirdgczjaI5xNNmgA+KnsPGlD97uT+6JlpYkMKfzEkI/IFj5taJy3QvdSu2P3x8tdvK0LwNj6HsuORuSc1O9v"},{"h":"7f214c4898f0fc78e917befb291aedd4","d":"8xXhCzWL22nWN22z0U5hgBr9gaaPuCi3T91q4c6+87Shuv6+ntG9Q4HSvewYV1fSsFclmkJMYdeZJ0HpzvCm7aoGuxg6nMsRqlYO3dN5FvNpj/O39NVLxm+xcIK+tvCyobr+tvPf4A=="},{"h":"eb78ed073613dfb08596d63a771c407c","d":"1GODSnHji8Mv+SE4nt+HWa+EKnBTQzA6pDDPZOyALdsto0dBJfHhEqu97MWBHu78Apx3873zf+y9JKu/G9jPbJ5x3Vp+9Zu1YbBrddi6yA3k1m8gGhkyH+5lgWbsvRrmBoFsLCus"},{"h":"7141073e6a55e57dcd52e8eb1913ecf6","d":"oFMQ1pOtdF6xiPcdaRIOLvHcyEtD048vwUNE07E20CZldfnYVPm3aeN7OVcQRqwxNqSIf5xYRrp0IBT/J0Nt/OpCTcWduGAu3+GdcC98fUOSqLcgT7HoErcxJdGxNMMqYnjktVqk"},{"h":"8e2d061a051f80f2e7cd74fa0ca8dea6","d":"hekS5Eqt9xOxV03t4sfBliM+4yi6zEeunB8S7wfbjgZGagSaAKcYCSdEzVqr0phvxWKTIAtRHBCUpNOs7k284cz4RfdItOVw8QEO+aWHwedyY6Js/85s49RWQ44S+rUsYlxplF0="},{"h":"611e99095c6d8050d2be4c3f5f3d2024","d":"g5polML3f/3Xo7Z9drnTDSe+GMHHFGh70RFif/VFjKqBiOw1KXCCKR1zuqsHE5ZlrFz38O16Yu7ihC/67Y8n2NqUJpSe9Wecuc3GDR/D0TNQzWuhwxZuFNISY3z1FA=="},{"h":"4fc3ab6f77f57d43564a4d0841ceedad","d":"ZExANdEup1V+qXrIGE0LMPZqsYS/1xeFYmQtknHib/m1KKnV5/S9VzHrxcR971QlTaj38o6UjTBx/Wlw4xDr2CZXHyLfOLQ2POo53VNXYHutMPKI0pQKzjlkSr9IykHZkRiO1bY="},{"h":"63aee95a259bc78e5cd7c58c32ec4508","d":"KOsA9LtU633qeGlUSBiF+Sd3ONeyi6MS0T+SkU0B2xxGE17NcWZA2U5u3u7g0Itk/M7B1o5CCNoGCGIqRNuQ6Gr4V+S2TPwelhkRc0ph6pVUAEiysuSNYqJa/JE9EdgfSRRQzSA="},{"h":"7e5fcafd18f735f6f854891cbc6709f6","d":"PIP/EqPnkR7jZj3cvpooAYe+cSY+0aRGQVR5w9skOUGdPBW/B5T+QyGJwztQRK8t/WP+KTRFL+kSMEBo5Nnb1muBs1a7/ZN9ixdFsb70C2LzzwYiTs2iVlpRFM2G"},{"h":"8c5491f42f46e498002d0d6a2daf8817","d":"+TV6vnjPM9A/JGUp9bOJ+MDzd4hQ1S2S2AnCUDX2k9HDwNziIePRKhZAhoXNiHogkgfmBBT64VnAWjtZvt/FkrInJ6p73jO9T0dZSu/C/oengR6IM/ZG+7dlo0Qm95jVy87csw=="},{"h":"0e7f3ba1b700537c66f95f5c795f806b","d":"xKxHmkgKRnb5l2PkFBOmYcFtdrasKKqt2x3HmkUazFytq5sMNSujv8TS1IxHJZpYCz20PyBOBOnE1iugOXWFE424GotQBkQVz/QDhRZw3xG/CA75wlvJys4FtZBVEsNSrfo="},{"h":"5c8c9d97997fbe5a958921646f136934","d":"rqiiG4TXzYD9PJJXqKztX2eAs3pKjIkPEH/GbMpvWvdRzgUNOzLU+JHH7jyhF7yezyKbMfS1QOcSSdmRnaQMde2o4Bmckc37jV/+L6rDjDFL68cbSI6YDxBxzmbEbws="},{"h":"5eb43102647b6c9b9450d6f79e452465","d":"IUUUhEABDcwGczP2zYDIss5+AJWNIUOf67Dgs8erUWSauS9XZN2uVOuWIimOKgEtryhcgPPhzq89P88zqWwhmWhSQoRWAQ3rdAhJld3hpd6vWGzujUlfkO3R4bvZrkp2/NotCA=="},{"h":"f0b3e0e50cc54b66d18d3e59bf9986ea","d":"bVcDGCCqvYTHT8EXG2LEQXk29eqvQ8z/SQz0IPbgaiBha4pgTdF0Ea2JeDSgv9xyyA8Mfa68wWX5XXdhja8tjSZAXw44pr/H0QyBVhk2nRE6eLLprRODr285hgPByF1NbzY="},{"h":"a340ab43af96e8179c9baeb2d629dd1e","d":"rZJrhrxsJyvwx8r8lbKE3zXGtWBrCS3ECOSqcGIzqv8od2UPGpeZ5TmZv5+zGl0CU5i9q+BfGeXlbQ/tSuMNmOeFN5SybilKguCyh5XY5qhEqdpiSW5FvQr8r25kMKX6RXk4"},{"h":"c94616559faf36b9820657193e14c7dc","d":"ID8o5PkSM2nh6p5Z5koEsLS7wTa+Rc4lgNjUB+uRRr5L1qgxYeiCPz++/iHzQ0lrlHoku01tfggsOtqFkyEB6mMkc/DzED0Ik83mIuYlctHC1sFNkDS9QYLYxhzjkk62Jtj1"},{"h":"3d1fa3ac80af82a7799524dda1122651","d":"XfEuwLFfTRyt6gfx9ZoVmdZjUtTBQq49VLL0iEkemp1xXQNSaIUCI1deuK3c/yNUbi3+D3VM+a5/XZqskHlNhArzYoSpRU9/zYlxkPekYuqlEV66zk+tMEGoguUtc8qV"},{"h":"32df0891b1bfae677ba1582bb6b177ff","d":"rwQq8D233fodWCcnq9rNVDeejmHckdrynhLLowhHPg/mNjTr7B6XJMdCr89OAUOEH4vDN794mngcaLaKCSJH2ucEaPIl8d2BbTtKXqmvrDgZnP0Xv56q5JQJ3K4DR28="},{"h":"fff38d414d531d381c30a74c93e70bcd","d":"AGHkbHYarTUdh/7s5VtJWGqn7sIsHvCN1JY+dfMnYb89t2BQoauaLVHqSSAl2WA0iplIf7UbFz+rYViEK/wYmkNzuHx+GKNUT4Cmt+UgBAI66u6rJlKkyIL3KFXZAUSCULk9"},{"h":"d31df9dd61db7f283e39efa517e715ba","d":"JgGEIe/3p25kGaJEmdjT2mqlCvD00MLYGJsLFdsCRss68dvN9s3PhMqjKyD/YNFID8MU6ZucHbYKJx6u/QprtG4Q3TLj7rINGnjPeJuhvLkMw2GOldLlu3H3cHTGFUXINey2w6s="},{"h":"93f445ac71102aa77c9dbd343cec0fb9","d":"7fYIOmTp30dfoXk8IaQzo6jiKwxMevVIlu1BspWFdv5M0/Tq3D6I5B8MVCaoTz9GpnRHC29TCYfHdtgRLKssubr0RH58890kOt4aXyHXCcjBkkxtTmf+WJ7uQbLE"},{"h":"f535244d514ed1692ea9fda852be8511","d":"d5+/Slf/hkse0r5CEcq7Ip8TDZcu+xQNidasw0ih83IB5vJVZjAlKzIQnfiejSmeBZhdn+W1/cX2nbiYDhd2cy6H8Upa7IYmbL/xLWqn2C2GYQGQI/YaDdg="},{"h":"c5cf41aba5c60c73cb37fc2e8327cda1","d":"uJR6Pum9idGLK4AAXedN7eauFd6HM2BTpPGvlKWVYXe1CKKig1EwBVIsVdGTcjNm69J6LeecBt33NIy7tD+U3++WNnrxp4uy7lLjeDzlcoOd2na/miRjUKv8wpr4"},{"h":"4eafa7c20636bfa49a2fa2526bb4b5cf","d":"zfBFsIXIMvtJhJnMO2VfAR0nLkd/b7qhi4SV0vYTaKJv4W4DyxV00wFCJv1wD/y2X3+Tt24SyN8xL2vvYaSMBofkGrCTyDLcGcvIm2UlHA1xbCwEJifxwJSktvHZM0iiPg=="},{"h":"b1cfc0b58e6f3c5bf72cf1847569e180","d":"u2LgXkDmI6AHHFD3pO8utBJsIFzlNJvG3iWzl3/MebK5WL0K7oZY3/YhsVN/hie9JOOJiLIV3HtKN4D3gVHeofZ5vktL5C3Bdy8jmM2dWKFzD046xUToxrYsrJZjy3SvuFjs"},{"h":"f5fd7a85ae870a79b4db72590a8c60a4","d":"WiHaXHAUWsm3wBtxsonGyUpNw0P5UCvuypZ9pHV6sR3i15wkT7mB7e80i+5eX5HzGX8xlQuY5qAa/YlyjJtShhM0gkpzAlqkwaczF8lqdbFSP6oxnmUpmavmZdRvcL8Z6LqSeQ=="},{"h":"f3979a81b0828bba90ee83f5239e2a02","d":"G434qPABp0vmyjBuAoMumjTqYTwDcQ+SPKybuPh8pmk1Myi4NVJ4/sqE3Oj9u9F/Hlk5ey9GtaNZrw4xDYxlolWNuqroR6czh7pVG3TgLusahg9TchAWkyGvn7CVcvs="},{"h":"6e13d386596a86a92a46a5b52c78310a","d":"Fl95r4KMHUNxo39sGT/+i1tYH15MC8hKHg+fZyrSJQ3POIWMDTMD+VkpTL7f+3Y4gMumGylXCzDt+cI+63hPhFRMJLiKmgcjHNYJQ2hRn4kqIHM2KQnmJnBg83dEySEdwT2D+mBXbqlR"},{"h":"a7f8c9c2500e3b24a36a47d2f4f1d70e","d":"tTAHVTa8qZA+HWcRkGRFh+gjFGBAWpbXsX5Awvb2Ic8mTVg5tYVF/LmAz4s2c5iktdvOOS9wDxyEiY4gKpoDlv8iWUQ/pbLmXWQTeqUSPoeCQWAMPS/96tpkJaz+/DLCIVhUVLvY"},{"h":"210fc70518d12d0037e37d8758c268da","d":"GGlpUQiGrzsA+BenzjoG6uoY+yL2sM8Rkz9RaUIw/hN70sLp66aWWoNGIMU0pbdOpTfKFJOC1oGMNYJam9EqZFpyNkIGlq9VbJs/xrs6Z4+NYPdBlZKkZ/I9MHhCNv0cfr/MtA=="},{"h":"2193edfdd8cfa2d9dbfa99ce52f7f272","d":"tucatZt39glD4nJcIPdcUmO+54u1r95jNmlgCEa2WLA5us95jqnQqP+nisMQ74qKC0d9ySmlJbU06D6MH4D0JPXxVruBdbJpNYMeKVv1MyAUi+X71MTNfERncAZM21bt"},{"h":"9e9fa7afafaa70c8e94e647e5f5baabf","d":"7jpHCcF+awXypAcVar3Xuqhiu9J3LcWFeDsppbcBF9w4aTOnnaExyO2vm1mFWXnX8sRSyBXwz24nEuLOvQvSz6wpEBjDa39FsepMFSnknve/NvadP2aK1CN1b53HKjntFEQSp8w="},{"h":"eb135581eaa4629483ba8ce8b5a4f61f","d":"va4vPAYRdiHsbUK3z3/0Oo1S+wNjBK8EsbiMP1WSN5H4DieX1Arz1guiUHTrexHLYdhv6KS2m8VlPjHlQULPTf+ubT4eV3ZYjQ0/3KwA9FWjPYBtCGWmGby7gzI4nGo="},{"h":"0173954a9a51e262e10389c31d2b45ff","d":"XAikfp7CUlgHyZPjY5iF3KLlXsb5jMy1aaxv5f8gyvklC4eVefjUZecmBqURPCFuw8RHLkScMXApqcwciUjo7R8I5nyGhFIhZqjjmmH36rKckiHGkYXTtGOiZ++SLpc="},{"h":"5ca6a62053cdb98e0eab34067d0ee847","d":"Zv7oWLmY63HlDRUfQ1idLaoDQxeSNYH/JR0+ds1vS1PYMEG33R7NSljG1bS+f0LmnB7/lcqoEJJezcfKiYM1GiTuvkiwiOsehGcmfDc5n1bTcSptkBnsi0tmX3TQbUBc3V1P6g=="},{"h":"d87ca1813c9c20ace5f9ffbdf4179372","d":"5KNER14unVfry/KNzOVpOyPE0lUcPEfzBqdgTdlWB3EajfZt3KRHXpLktxKFRo+KALvE/WfFKfp8oEeR3u71oa+0CElELNk2kKeT87CGZVhO5bQgblcm8RumY0DZOwks"},{"h":"b6030c5391bc37f1cf1d88fa4826db49","d":"sNyM3n3JEHreDlT/kPujOfmAEguOwFL2UwKy1UBXUNMJoTsq8XIQjBlgWlgfl0G1JteMRVb6p20OPAT+7BaLpfrK1sRz3gcBvW4wmKSW1zmY8Gx5464xuTVx3rZPJ0jJB6kwR/8v"},{"h":"9671c72d53063329235a77352fb94029","d":"qVgW7YbDoZJnvJtqM2RZ5GipW7+u1+wjq5J/3w2eHon5XIMk+8tbQMtyyv2Fo2NhOcJ45TY9C2JhtkbsB01UUfJYSfyK0LPnFsfwHFIffuYQyCva39WLRt+0E8Vn9BCX5VKVJPGmVR0="},{"h":"49ce3dac42f5f4cc9b4d27c929dfe021","d":"0BguL37SxCk0U7Ca4kFNv+6NATE4EdRAVTZonr3/mJyeakNEyDPdOff5NdrumDSHlUN+70Z2q69Pr15cFsKZ95kJYiFk0IBIbx/+zfYtCPGtgUxlfFa1XWYKQrac3JjN"},{"h":"f143385b15a2a2b3ae9c0c7ead10d5d8","d":"GS68OaFNwqmaj+E6m+0IHR/0l7RoEgqoICc6OxRfDOxCaSaSVkMERcozvRxBRn/hskf9aO3h07nRNwcxBukkClgs8CqvW9LT7vqbXZePbzV0mvi2GWZq1klAGVgOPmLoWHonlEVGaUuX"},{"h":"27f36d818a9e70c3a99cf8954f1d7689","d":"r3iWvoS/gX+ng+YvxniMhIV9H4sTOblRQETeUsTfFP7IXsCrIl+mRlkrUIREzQYylCbTwQiykU2xxkNi+IB43u141Lyc+YEGxu2dU8QX4+e4FnHuETWoUUZD01ep0Uk="},{"h":"24c18c67a330e95c001cb6144816740a","d":"2OaNsE1pt1ASXGopIs2l7Li9PtwEF4wkQZqDjV93WzDcT+XGnh533YOf2CYaL+XINjQZpIFbLztv+otjWLxBGpTz1aBVZbUxFRI8YHOU76+03nPdQkLebyCYvqx8Wntd0hI="},{"h":"11344bd7e792c362cb19f6fef26d56ab","d":"5bP3pfA7EhQLv1nlajPsgtA6PzwXxEYL8dtNjssAj0xUZ+UBnkhYF+u36AJgMSc42i30nyvUb8ZV3CVKajdgCa6hqr74ORx3aJU3lhlQjfLSV1xbKqlcbpfeRPzNFI9GOWm4"},{"h":"aea931a7652c6b3179391e3a2dc2924b","d":"vmXQPIKBU2bypJu0ngZS9RKk3I/cH6DlOkUwZ+D5Bejy6Vh78n4SdwDVZ1hSIKRrcHqtDxwoS0Yye2+nsmXxNfd2nDKYgxcHicj1yvplJ5QQnb/nu3yylSZLK2LhlAu1"},{"h":"478d846d620dc0bc105e1b332783d193","d":"n0Ef72MX37fZeq/BxlfqMWQ3AA1XLIwGE60j+JhjwZsmG8TPmkIce19raIcK3iThYq9KKuOhYXLH1izltA84BNFUQflhFdHUulHM26Uwj0IcVAB2bUr/cnnMJeuZZNOeSxWZ"},{"h":"ffa1acf59d8011ec14829d129d5eef27","d":"pj99gjliFg/XzS4PG5Huf+pEWm3tc8h8tYJuP52MPQdVLHjxa1SrSYjG1FBK5BWOsVnJ8f5mKwCUMi4LHXtHAOwqJZk7cQN4tKxPDTDymR6GO0sWhB2jVdLqblCVjiYJWk8Qnmtb"},{"h":"2c3dbd7b63c291331a825fc1cdd5773f","d":"hFkjGTJrLZDb0TMGvimNMJBeCdSDkwblDw6W3gfPMkZDz93jQIcMcksy5Lvyq4B0zDxeD2hwxvz7Tgg/ma35XsVbbwo7fDbloq1Ecttb5nb5JWW3+epqgA97sLB5qkInM9fa7kSPYXwW"},{"h":"b12e60efabb814aea49446a4c35cf8cc","d":"REp+WgXG+Y6iGKw2srZp0ZIyYKetAvkbaWglDBHJciKIDFto8v8qRWZbOKT6c/pC1/XD5PtjtJUrZ5kc4XdFigxeI0gP0OPP71bvKvGsMIbPcCOr4EX6WD0xJywz+l4FpTE2Zq8="},{"h":"14206cf17bc5616a612c462ad2ea95e7","d":"ToG61PqTuQSrw0sP4mPJfuLJnJ8HbANocS6TITDYr5GZorj+86ve1ZbHswQFviZUeQBOLNTOqpBiyX8FLEuoSgSQ58Xxgrlryq9sd5ljpgiWqv72BVFuEBRehlEuwqSXiKS4rw=="},{"h":"75105240f47f3777cf29c0fd23fdfacc","d":"waj66ISsSele2BH1ax1j2ll4XmGlte0ZdnhAhc6Ai6ialSsJnIj+ANO8Zv5KnxK02EPU8jGMPr6GhxfgDqBEJJjp/eiErEnvMiq3gQlrFalIGTOCFpKVYhUbWPyl5urPuZdCaPKf7xbTrAWWJZ8d"},{"h":"8459961af6754c895560619ddd573d6d","d":"sIGBBjxhcCRY6TtwrbalVp7+eVKOHfBxjUyxOS3/1DYiLCjgrcajao+Iae5qiyjOhyn0Uar6QSKYyNBgkPbjOunFzR4mY2VQO5dXHeLb3D7z/glOgAvweZtM4A=="},{"h":"eeba6a679b61f5be970b73d3543c70d7","d":"7gLBjqAUwtMixCHTngQFfz0fDTKrqrGFR6bLBvwTHxmeHXmyns+ege7yUvR+X0gW58d4OHeNoD0chT25CtCv/bUCmJyjA9agU7Rfsu8haGVefHhExcrU9WekvGeHAA5rlgp9uojPzw=="},{"h":"ba70c3ab4771867bc24d940ef40ad520","d":"y27Awtp3SKof9c0mVRmu75DZI/X1OVgzobZnaRtO+edkM4uENhJVlyaIj8AOVuD8hmf7My0qJyPWbJolgQWCJoFugsDCMUjTfoS7QVd4wZS+21ibllhEKLSxcmV2QKQ="},{"h":"2824f5866f34531087c14636b4d6aed3","d":"1fkztk2bWZ04G4fVwJxlwLAkXiqrILn3lGJKj16A6nFfnYE7XUkXF1pFQXrQn6c4eFOqZnWPjAmv6EuSu024mYzqba1Fi0jmS2DnuaO9EruwRzpbx03K9bgJNeMz4elqXImJPjBHSg=="},{"h":"94de69d534e8d1dca743ab40a13c8faa","d":"A+XFdto3AIJhP7kWOaBWaKdOWfpmrlB45w99/C8O5wSfVHJGMJfXnNyX7Eii5kOTjhQQCX9meo//TlGfMIHoRU/1mHbMNwCnC0Tae0C1NwXLIH+LHdczGfsYfv8gE4oKwg=="},{"h":"121e0d2461a159e8f365f1d24b414784","d":"ghSumGnaOxZXc1xUB1scZZeCVFy6aRcc/KWX1CNb/LDL25ObJHj0qNJBkixepl/42mYu1uXuRvECSfpe87p/8MMW4v9+yyhjKgElJHlZYRD8tyYjughybY3d/rcCWYDVu9SChy91l8C9QZ0="},{"h":"85d43c1868b03fa94cfafb9b2b98bd7e","d":"7dzGDuiKhjw/QgfYf6OOfmFkc+KZK3jFAl9nKrYyFg2Gorl1+lhR8FQJYq/lmQoLc5WRIVLoOkGMhGq+4UesC6XKigDyiMJdTSNppB7Ajg1bDxqS/kJgzA9YfC++KBZr5aDm"},{"h":"84de77ede0d2bc505deeefbb6c2f27de","d":"D8WIXCN3JxBc9Xz7mmB1f21/x5+i/sjkMucXIP99Zi8GCXKhajfmOVc7R8NWnismltD2yRryLcYJxTN+xlLOB0TU1Us7eyVxcpYLmfF3BBUACaCqoI6ngz+XACvuc2xCCFQ="},{"h":"f768d50271404eb2bf67d90692c178dd","d":"kuW0zpQ3N2JHLkZDijaYkagD9WnSrfUOudz5cUc7MitUubjt8a1X52729WgYAGhvkOgaxqW/btnICTmGGB0VXtj14tWcIiMSLUMrMa1a65HJe4IPsd+eQdGulhlHJUAtQL2ugP/w"},{"h":"bef8be60813b202e8afc144b97731207","d":"rYcjaAVaIvEqUe35BNPvqnvFWErbUMKojvoPwVG/QxmuqUYCQp/SMAGjpvnltT9/NuOyn+MtwKMd/sO3o1WnB/SUfn0MSDSFWzKTmmeVm9EXoiE7sD3Cy62RZq493lAOra5JHy+Rjw=="},{"h":"5c715b8d15256d6263ae821a6e6c8063","d":"tF+kI0VPtLvHGD0fR9gx0nhKQz7TWgazAqbOqej2/DeuelazFII+2EA9Vb92HfN3y8uRJbxKjsugYfbSkN/WifhL8jZPWLTUr3MYdTS2UKtpKyBQtXp2wALH3bDp7fc3pBdY7g=="},{"h":"38634fe3862068a81cadd8750950e464","d":"2Ayo0FWeS3TyCZVaPljrPZNsdTlY6KdvPoG3pVc5ilLMYpmf1IGA8pjE8dyeVuLv9ZV6zMOXogJGlqHm8NsTN5oc9MFahlgVlmbmaVlCik3hEhY1PZmcH0Ht2aUnLJdVzm+Xn4U="},{"h":"537102e81489e23b109847d2faab5ff3","d":"V5IaNOiH+65oruanSRCl7H/td6mANhVd9M8c+haG2ZQxLULIKUKmYnj1zQf9qod9b4cVs/5SXX1a19LyAFHYpwCQVnDwnfnvNva1/gwSqK83vzTIuAEocdTlcfRL"},{"h":"033819dcee265d5f8d81612d0b6a824f","d":"CbTM868K6SEtOCsCTJ048EHDsBsqUemVyJX1cjLmj/7DlaaNXdjJWMq0jKGdqh2TIrx97arkWhDLzSobb6icy1K0k+WhH/pXU0NYeymfHZM3r9t/XSqElaCylgZXkJqOxp+qiEC1xwU="},{"h":"871b0820c73bc18293afb997450be12f","d":"wobfAyq7idO0ZqzTErtnAXJkiRmuoB69+4MBuiIvw+iICXHjiR0rSMMBya/JAlIaeoLfJTzd7V2Akouc48MD3ZudgBAoq5mg3gXdpDG5HmAcHvsb1MlulZD3aNlDLNnmmAR84olM"},{"h":"ae248417863e844f1d67de10fe47775b","d":"YwrE450LEDrDWw3elcWAWCQK4CBhX7bUCSlev6qHpc0kR7mZWP0KPLQOj9pFv8qPJMWCUMdEjbAejYBaCBVJRy4am/GXCR5ZqXJ+sfDH+z9Vb5FXRy7csQs6Qam3jKPGSUnk"},{"h":"4033a63c5f61b951d39d8a436c1e091f","d":"4F1DJQguc0ZwX90azYlomtsPGxbvpuCXd4BUbepJd0OUejt0JfbVQde5SiPegKnVNcZPW8G2GLmC2oKD7yN6XalJGyUeLnNjGiqsbb6RCeOoZCVhnNWSkweAVHbuXxpNyQ=="},{"h":"515dded4743d85eed5aa01b70b270b87","d":"Fqfp6Lg+iCXyLL6e2mIImYWpcpMas4kWItqTVZ2OfBN15mZ3BkTQV4UAf/kHhQSa4lF0AbgVloFC/YNMxeirBlW8tPq2J4hKmkGJ6aVibOL+2RvgGJHqdVC58lOOj3sBYuhmJg=="},{"h":"e55ed4b216e4f563189cf67ae502d15b","d":"L/PzcR7AfQ5K6VE2PUYKD+tfaWdIlSHhYfNj5BGJtOVOa7E2z0/mP7RXvFQezayar7h6B56xKouN1nMIgaLrYHTzrGMU2G9+MZUiT1gsOWyfPApwMv5XgBHdG4sR+brsPGWxMsci6GI="},{"h":"2602cb99449426fffa73239bae6106f1","d":"LjbZVUFhxHPhe1/hIViAt1r8EFVWlOu73L4sEde6Zsk3O+JuhmCZsVMwNRS4pp11PZJgSaNDg4UzxvIFywd82mYghUVPY8oQi1IsjkQy4842k3FXdPec2rC2XBDZqmbEWjW/"},{"h":"e7d7ea45dd6c1c938ca0d7a9822dcc92","d":"9Oc7bt8JwVEBLTHpV2das9nFipNyH2rXc795VRo1hz10Vni6mUDQJdiaMOGuA2c5uku/jFS09nMi3GNnYSdU462mPG7fCcEqelFQhCUbLd63pK2RG34Bsg69ETB2E+lUGzoZrIpMxyrYmjCw"},{"h":"17ef23435c6cb64abb6f7af6725ef0b5","d":"0CKExgaWPbGhFY2IJkF2IFRrUIUZtGT/Yw1fPqbkz7I1PHvvHAM29z6NvN1uf3vDfbWHG3E7EcprjbtW4gbwQIk529cNgijCy3b8/wU3DVInCSuHeNUL0Q9+X1Cy/c7dPTJs5RxS"},{"h":"e61b0a9c18bb747aad728654d6dce7b0","d":"0g+1WhLI7x9mv91vH/wkeSkjABH48TOvAuZJ70Z/DUdeca8sxzX5DMEU8oHhTlOaC7YTsx8KJ2TQqZGtBIp6bpkZ6U4KxO1+SNK2GnifXQlUVmtenYReyBmWX+lBeQYqUCw="},{"h":"8fe4789fbde9654382e149fd294bbc8e","d":"LOccsuWRGuJfQ+3XUTzkVYp8iwGUruYs2FhByHcHDSUWtf+qHz/yz/lIe+QYNV2OgUXYYq5oAgT8O4ayp65Eh2HzRqn9nRiDcTSGojpGmDaGHfkv7NXmVMxEVsp0ZgQrZoE="},{"h":"a3a1df37d3dd021e5d07ce9f5411c742","d":"uZG4cqrY19dZmDDcTcG17u5JyU0KbjB9htpZpTFR+5rwc2Dnubn8A00PqO+0i4+qB274aIdoIG9xtaZyZPoOdPOD72CmwMyAE8Fhi0KO5q/sPb8hZxRTMs6PCuJQbMCyx1dIirfk"},{"h":"cdcf7dd33ebccb89198b289c081be909","d":"Q4du97b2yrMwG0CZ2B39ZG6Hn1u0pOAndDpRzxweNz4obxkUredL6frutk6lb6g25esVJAFQQVgko2cfJ8sGxlvMIu+s9NHBaF8A34FSuCVsrdQM9eW/e3ZREI8BVWhyaw4ANYDMb9nU7uc="},{"h":"6545f3c36069f82774a893e1c0c1e2d0","d":"F//fAyahTg3KYxeIE7eJs1jP4UfoB8i++WzYsN2ZWfcUGN+b9kyzruIlvFQMD4SOc099MOq2k5kDi6EOeHRApg+0kxs8o1V/tA5y5WjY7NJa6oIxhGyjzIIB2Nbz6S+OeHnCiOtHs6TsJe0="},{"h":"69245035a2d46d710d99be2ac0027b4c","d":"49b1IIsZRcWlv0cyyiyqrKmQMmZRToSSH8KlY15vpPgru6TfuwIXGq+FqEUMdFk+z6ItHDMXyh7OkLe4g1vvlazMuS6RGwGk18o3RK9Pps3HtlEbMEychx7ermFbAqql"},{"h":"0bade1b002b450339af8ddbe0adf4cd6","d":"XlkC1HyDiwl5u8Bzo8YEUiuroaEkhtJWxzkJHcNRm/0IHboNm0gaexVyKTKrL6OBdjbWx3Yb0djvbD5l7lRU8wdBTNQDjph9A8O9B7S+cz9ZwITCUuq/QbZafHWgcJmMYXGtGJtLARh9HSk9"},{"h":"51442b382931a3743353042807b48c64","d":"g+vR1NT+P9DmMnRrwitFAmO/9AnlpS0O/cDQZ6PglJspF0m5VJYPukBFfEtJXApQ4YJc2QX+VsqrCOD2aG5KK9jrjsbe5yunnE8ZCqMpZHUN1pNtj8JbDpHgtxDK4oafPh5Ktkn7Aec="},{"h":"980fcc041f6490a5ab1581e89b818199","d":"pC/JA8IUqjt7U/eoqn1RpGiDW7VO0Bcv/4RZCsJ5/QcH6h9sWk91nVcLLMLzlZ3ay8QKHW/ILs6xGLFXqRACyug1kBbaGKhach28/e1qLPU0xhO1TKBfYtu4KwDkXMBqCbc="},{"h":"857cdea4838338d14c0b2643bc67edd0","d":"jPoUNdzLrgBMgVxUTskclkrYpK/J3rm0u8mhwoT9dcqPx7cVlEeFqEnezTdVvXDPmKDgbJCPgsfMKUT5eUCnUc7tTSbT3K5vI+9rIzHJbOAzs9rKsZHR29+itNr283nKg8G3RA=="},{"h":"8a590f6928e4f446fb69beadc342a203","d":"U0qV98ATDSxg8igDF6P9n2vjBfuRf92baSGh0/p/dkk1+jymUH9prys1WJPEYw7+kviw11r3cuOJYEMM0UwBFARI2bPYCQ9NGY9benKh0fUQjmXz4WjelG03zN2n"},{"h":"dbb3edce7a87d414c8df624f885d15ca","d":"mHzrH5bHmKYlrzItIH0PVgY+FZVR8gQCQzdr11TflFji9ddE4CezSw+48esFbKn+NluiXdx4TrRYIyBqGeKobs9+p1uO3ZrHc/ZhdGV/IxtQb0KxIeojL2cfBtkJ"},{"h":"110e5a13c160833090b32295377c0f0c","d":"mSPAw7T08zzW0D928POQGRNCoknR7aC8CR6HNJJnY6ISO95e+gUrsmT66lXxVqaWz2MhdRVUlKvm7qYdC+5RX84hjIes7vFdoahZH/Cdvm57I6BRxOy8twsb6jrP"},{"h":"7c11e09a91678d4347fe6a5d803d2fd8","d":"cmIq8kwOhDTarhrBEcP32VhKccP11AzS/BptGgIty63NS2Ylqyb6D5anyJPQLblDp29uDIDsZ/TRvn/SNOc30j5yculEDIpXt4Z8vhGsjqI7KBjBzL96v597bx0LJsSooEU7"},{"h":"cd655f7e960227e26c217a2f237e209e","d":"8PiJQ0BpGrwPPXXmMWL+s6ASQbUphKIi3i80Xxs4extOPd5a2lOp1soeAcezkgdUSk0YowhjhIT5PRclDSxdY6f6xQdYcxjdd0QThUMJsdLbfi+xWZe0LNYlWVFG"},{"h":"a8cb229c560cfaee6b3c1a3a98e008c6","d":"4XDUKdkITUmhI5kNnd06FIS59BUrWE4JFle8LCA1EqtPj3QSFXBl1wof6HIFCxTkSQVdZ7mVqpUcEA2GBR+XKahrmCfDCgko1E3/evu2NnfpmJJgWTMvHQVBvyMlWBz2"},{"h":"a536ad1a2fd7b0704564b3fa8b307d46","d":"vlMeKtkxZXP2H7zUL9+jNxFkF1aoSsNn2vy/1b0H/eiQFGtoEUFGbBXlrVdTkNM6gWhJeXb29KZ7ZOmYxTUpkPxJUiTDMyESg3HarE20r1R8RXEj2iGiYMH/sNGravO1"},{"h":"9537c74158cab86865c0ec473b736473","d":"ex3YfMMPUKj68xPLhHapRXjmyzio9QPMJwWS465OK8Ckt4Ise6eIBo26vwrXlgDoqMmW0VuIqGBRg5Qq7uQIhiIGj2zAGkbel5F3prAdsy0PkKBZzJoB7URr+oCjR1nEo7+KInv2"},{"h":"e359b1a6b7f7aa82ba6ab1d03b4eafe8","d":"x9UFq33JSmKIETUyT4wNRfxQBoqY/umXMtPey0souFZiSDCvWLEqAV6vz2yAzQdNkhCpJbXn2sgBbo8FErsQ/IXGW7lz2lEDy19zOx/fDS2+GkXC1/zN1HqWkqpNG5lxUH8erwk="},{"h":"44f82be2ee4ec7047d412e1758af31b2","d":"yhyCbfletTiwSZBO1xll1N/vvXwjuROqd/AeYWtAncemz1JESy4s27qkfalzzGPWpDywNp/vqOj5T+wLj8vHgIAK3X33SqRN3Sv0I+Nyf7m8mswQRrlwixTqfw9vWo7GoNxXKUVz"},{"h":"7fe552a73ea4518c1ee5347f4ef75a77","d":"Z+LgTeeP66vTOxQ3DI6vYBTM4n6dMJ6+SKR5wp1FocZ3VxDytVRaxaO90J84j5eTNWqPIhyZTZiwWZUuUN/Joz7srk27jfPonmJFelLHrWJXm6MytUCpnXyMT+ydFA=="},{"h":"dff2df49f58bd5fe90114c0c38a6854e","d":"cK4QaidI2Q3JIE3ey/3wcgs/sExyvJ4akkWswUX7jQCZeoeL5ZPdErjD3QnkCcuBOFjsDbf+MgTkIR3GkrjHpzu9S3ErX9lipkxvs6OU8glzUN0iGfP0Zfw1tLFV5o4YnHuH2g=="},{"h":"21321e743218a48aeebf7f636312116f","d":"sB4qJskupS5/+SIKSVRfYvITvlbnyjlZ0wHz/WrwVGHz7EFJlPN2y0ZkxX5ioSYwGmRxpyqQInFwtbL9Lu8kQvIeaCTRaKVXEJVRdDkxXxLcfMsl5cYoWdUX6PgH/gk="},{"h":"f8ef0f0023cc18db65af3c1f4bdc24b7","d":"ycZfXjs0Ze0OlqW5ZR1WyPijWRxDUajOs3gF6rcKvHBujf2wrIb98F2qR+1tOubk18J6sumkROYNiq4kneVbUJLGAE81JH6fd+DD2hd2EL6LwDRnNVPLothBYoK3Zbx1bov8uKfr860="},{"h":"98e6a90fe46839ac5f14ab20516d7fce","d":"QG/MIbWfd6vV6HSKE4Mxbtc5vql5KocymUvKOE5D3CkTwy4m+n2Um43ZYiNVCS9yme8ld7AEYkB5VnJPKkdfAw56myGjn3eOuJwQ53n7Mxa4SYPOGSrgKYxI0DNKS7EnTg=="},{"h":"9824a04030c3eb803e71b5fe96c938b1","d":"kQOCgw9X2qgQWY4vi0MPSer+F7z8lF6STyxtylA8Q210DnIQmh888EQhB5NSSHUpRmSQEnoUeLr1I0MMO3BXDtsV3ZQAQ8/SfTvqQr8oFSiYh3nf8OYzuT9fCqcxK1Rwew54fZRC"},{"h":"f8c8a85325a029d6329a0582be9e2cae","d":"FPNGZ3HNr4pbOWojnqp3RSu/pKIWY9zzzcaOe++rLQKClz3JRodQaCRc+KsRdxJiyg2m53FaDa2rKY1ECt7SUl3mCmlrz+vrLlcMVP3BeydIhdLRZRXcg83Gj3PkxiNf"},{"h":"86581d3e11ab74f61cfc809a3e7f44e8","d":"Lf2+94v0UdB3zzkrC+g+PzqlBWLEWhh1jD3m0uQvUDRZkYV/ny0+Q75ERkU2NS/WB/BFUHjV441zj0qULkONKGHr5eST+FOxXqNHRHuXKV5exHFIvEBqApkllNvvI1VZV8w="},{"h":"32594f1c76b899b24f981adfce5db8d9","d":"pza5yx9kQBfTXYoK5rOxvOWZeAQsxckUa1qX1NuizAs9r7YWDwWAXbl8qJgsHOwogU2RQUWwyYNvE49lXssl3ewg5csJZEAyvinuZ4PNs9ON9EZzU8WoB3JbjN/bqKEFYA=="},{"h":"8ba76088ed0b34635e7b49539b64f0c1","d":"O4X8Quca+XySrFHFLXJ+uUMLnp7qR30ItKZ3vr0yYEPsZjfFQmaurE1Lta9ol7Vk2Vtfskp94KZD/BLo9+uNeGKdskLsCusJ7tAksl0XfthqZ+DxmjhueNfVFJ3WRgQgjXsgxkl9q8FDFg=="},{"h":"ee27d7b211d33e17c0441401daebb8aa","d":"Yy9D09wlIDCT7m9zgl5UbQdn+866vUM0suEYpUB0YL9upEK0FSrtM2szrxS85C/qJejQ7a4eSr6gzJmvarEU+Ck1H9PKJSAV/poLHucvVgxmCNWiyb0rOrH2d6tUeXy/Pw=="},{"h":"608ddf47fdddc50106fb475cf6e8a0b7","d":"9wRft+WoLOnGQVr3+73EXiIMxf1lDiiEgThpbJPfo32zPCJPiWaXJAnJfd5kunTGJsJ/Z+0TKpRkmKJzvuJsSKAGE/P9si6IsT88lInWizFZdbP9FRgmiIUuBGLO"},{"h":"b7e2ff2a1d060c94685e41a63d7dfee4","d":"Xmm0VGH5g82EXROMwIxP9/r2TjHAloC33+mEM9Jw1eo7YFVbbQ6Zh8XZMb7HTv3sksYRtryMgh5juyurLvzUAWBm60Fu4Zi7+SB177LnCZqDniNI2OTl27zUhk6zEMbzLGNWOAVhmYg="},{"h":"247770094ceacf97b42f0a273ba833b5","d":"lZcOCjJe5sjm8Bi90U6Uhx5izavroVWmS/dAgTm00/CPxjwBQVkiBS/lk+oVXYwWepuko5Ygk7e6ZZNYXidxLdyDVBk7SPKppb5etIEdlPFPI4Cniudb6BizQpMdh/Leq/tRDxw="},{"h":"41d936a72454a0b8e8cfefd40a99cb80","d":"RpXArJIzxdYo4icfLcoIUyfn7MO0gFlxGVbWADqwC0fZ13rtKb177OCKxiEJjiSeY2eYGZRDpwtTVBTY4dszOB+bjqzOMd21RZtVclOjCmVQl56g1ZZCeh5b2w464Q=="},{"h":"347477cd6acac7b7329f83bdae4cdd4f","d":"4nAYkQbF5Ska0F3Lf1MvA/U6bgVLZeI87Tu1+1RMNSvHrZFoMuYPPHhkRlrU6EPKb/lAqc+2D6h/WWoBKE5PHrt+VpFax/1Kd6YppgE6LTWCShxmKnL8PP0zsJZaEQ=="},{"h":"99147057814ea8a66d6679e60d615f7e","d":"EAfjzc6PNaxFVvfU9eqkzJYqoWBRL9a9UxGX4CMaiNkor44e6gBisK1+qdWws9yo/YDfEQ5krJQrueBUI/lrhV4QuM3YjzWJKCKDpIaAx7OWRY8BI063vSMGnOs2FuXXdQ=="},{"h":"c43ae4752af84fbe836ff192cb848a0c","d":"10SuDgYjU3v+Li/HFOJe11D7vv96MLxBMIKHpO/TsDe+BBohqawdE6cnCIAKzuAtY+DsE+CQErUHafRAxN8KUo5K4A5aIUsYk0lfxXuKM+knhL6XcyW9XTuAgsnhjg=="},{"h":"3e3817981edbf6b3d988bd6f3743f48f","d":"DjJGEpmSmwOEE4Yuhs3B5b2nnNhU0UfmCQZj4Dhfa59YPUDLWv99PtJEgbw8fOyhYsJJhM3mGju9mXMeiWz380UlGhKPkpsm6XvpLPO4sJrc1tOwL6Iq6Xkdf/A4XmifCQ=="},{"h":"354b04bdba09f3d113c04ab37f2bf279","d":"CV82TYDveZsyGnaqH+ETLhs6DlaoR461rcWuJhb9ArUpGIdE4EBqVJyWAaEN3WgrjduY24oFsdROWjtwdY4UgBRfYk+Y+GP6TG8O5XyXcUUJShFYs0qD2KOY"},{"h":"a3677bfe9b133437ca41de1d814b8e35","d":"Bx9e8wrUb4IkifdVVzIgSpWJxFWqXWvlWRlyY5eGDQp2yJ3LaQAdk2b9RifenyIP3uc7aoefvnU11W94oQeeoUkfHPESkm/7Vv6bQzNSTzq/+N40xFlj9lgfdnX6iFA="},{"h":"9453038eb436fa6f9ae7eb86d34e2515","d":"e6v7qgcSrm4+7CZacun6CTMQdwTts23BwxbBnZ3PhIVFYgKGOioaZwJdZ9x2sKViHmcwfwMXPqxafvm7b1UXsmarr6gfBLsPQJleFQGGk3giBQUC+bNnrM1L"},{"h":"3a3007ca05c3df848d12a8c6d2f41762","d":"lBamUjwdqHMCzEl64qwU4C6PMfVh6Xev+CtYolfXUhxZFIU3uUWn4RMAP6MRXDbHKNtBdCL2pqV4w2LoDPMhzM8WrlI8HagGb6wkeoyPY4lN4lDhcuh8q/BGVv8="},{"h":"46f05ab5619a47919b10472b3b800b8d","d":"ljZMA6d4UzNwFuHJ3wZCXMZi6CPxHOA1haEe/ffFFPuvGcC0XPOMF+PCgM0tQ3VAyTUrUC+73kJJV9C6IZrbd89yABu9ekZGB3+XquMEKDm2ZuJR/wzoNIahTw=="},{"h":"b80e792672acf7f37884cf95003c5de5","d":"ezduGtuIrpiHcktnlh9k9At+0TIWGyH0P2GIKeYxcUPMwVCWUP1TWD5vHfNShiN/PHuMteoVDDyX9jEALWnaFDAjOAnUmK730iREKcUfC6VEM595WXx/s3xa5ifCH1F/4Lc98j2tWw=="},{"h":"f856680f281e04b581ed9b3e033cc7ab","d":"Aj3KCIhQ/mY0AXCRaKLeKvDbpJU9LTtvJw/h9nnVj/c2yHaiFiOem94I8JkcYS8NSKleTgARKlLkcXHsco66iVszhAjUUuYCd00pkxTtkSTyp+jYDl0CQRcry5t3iA=="},{"h":"9676071f91d6f44fb510f7a82f4304b7","d":"8R7V3+6aWBdJCNz/Lkc9dcsr64NxTI6PAILByRyN0QlyroW2f5kVTCZfTUI2ajCneJI/TQexZ6vq2SqZjo8bPKoe3d/umlhlDU2FunhJPwyKZ8XzaWutoy2hwZg="},{"h":"af7cad56aa3dbe24c1fcc405efd49f6c","d":"tzsBAsXbTR0RPM2aynbb9Calc9KnS55o1Pc7YANjxnq0poBy8WlSbzOtJNluz2SfJ/8XLuZCuZ2fI+CrNNF7UP0pXxbGyllhQHOC2s0mwZ1n+z+E6kvxbpG4fi5ideZUmISrH/80"},{"h":"0268e52f34b505973285161bbfeb64cd","d":"JXY9bW5fj8hozPREWxTZwx7LqYDbT4of9IiRhMFE+m0qHLZKxgAh5bOhRK2pjWVLaqYXdQ6+H569LZPsDklxgm1nZHxnTo+hG77XLC4Ur7t8u8D62WXsbIDi8JfKRexkJxK2Gw=="},{"h":"74c595f5b8b33653a618e97e37c1e836","d":"V5UUNLME11vL3f7Q+rAZj6KrSaCB6kuVB2AvHAh2e1F/RNVRkHdnbkNWSoyus8bN6/gAAvJmrGkqnmWeVHQktQyVQy+5HMItjI+7nresWpXQ4Aj50OYm1gYkZ1lOF3lsUmPmYbB3Ng=="},{"h":"79d668e9dc350b4ca751728301dbf696","d":"3aJ9M3ttUP5fpRNT9pS236J2a0Tbz0ywo4K1oezKktk7CIvmGW23KdccSApPvgsSAwNix1VyoLpVbKhWQWx+z5W1IyRjYVKZSvdAHbvX9dPDJmMJjYMB2burmobW9bqvVmzmthE="},{"h":"d5ea83b036949739ffb543c5663c5eb5","d":"M59D9U0+nyAvQR8qorihWiUQd6S2tGy0yjnvj8d1efiiZyVlucJ1KhH2rwPZrRzj1o3fcGly22n8VRlDunwNdH6fAfdVeJ9fXDNhXc/OwFgJfQHVwbAcrsA364WqeyQ="},{"h":"a54b469ff27d1d87c9c7da4ae207e44b","d":"D28kaiy5YW08BtDfkRGgWrclqwUohBJR3/EtcDUglEg14EhWMIofeEzuMYSWAybdPj2mVN+8IXmXLYp0aCdWsUZ8c38voWEHfUffkot76w/gaeJfKq9VEpKyHgA1ALhoHctIBw=="},{"h":"ada1d2119b180c69e71b7d1c5983827b","d":"e9asJboh3EvhpDz4VsG3oUwQNarsodrpZaLQvx576axZGYTLnxjRmiwcBHDTfK8UiTxmwdEMlA85SY5kDBqu9DHW7ieiZ9w3hNRFjDqp0tkDYk7Jnamq9W+p1bpzdbQ="},{"h":"594407d590067c52e18eb3a949f48b3e","d":"7LcfDmzTmwxxC7rZKVOLFuQjDcLNPowoivSJodZMS0UKwx/ZGvHfCZUzuAPqOhHoz0Ah1Vc5cTslsLQAbJ8KJ7WsQxhkwIp5FnXUugE19GzmV36jqVeODe2A59q3UVhYBMcVzxqg"},{"h":"1627cbbb26f4dfe54441e16a99d88604","d":"R2AWWwU/cia4O1CjGK5DZFfhXb3tLubsqHPL6bBrRKQS/SG0LuqlilifRDTFCczT6n3iWtSXsUqnVYa2My7vNh5zSk4MK2JYx1YuxmnoIhY4kjDJ70SHjI4evYiyaVi3CPspsUPk+A=="},{"h":"8474cb9788d5ccab462602634e3ddd97","d":"1KYn6+hQjRaHpLDEU5khRszKpDj5y/t2lmbUJ+14vkTtpK8aq1jWa/ErzLRtdqYYollZsWRYNdXSAO2Pu3D/q42oaeu0UpVw6d3WoyyZTmijscpTmNfgY5Fz2ErjJQ=="},{"h":"93a7ad544059b5b8b2f4803bcd841a16","d":"g+hv+JnvUzf5BwCjvVjeVZGmiFs0bY82wupdlpGeA3K+G6uzDxfQPi8sYoy1ugVJR554lLQ9FDGzGwLcLaIzhc/zM+OU+FNdlWo0xNRYrDfnzOtbUEPvRaOGXeaTkA5/u3al7g=="},{"h":"a64e558349b873cd295b937b11f27448","d":"tLy2XFn5P3vrerT0/pps5RVDN2Vfj4ajBBj4twUKiBawx8Ga2Dd1jQmCRxkelBQjrmnbQrV0mtp82nkMsiTsa/es6VxP+T9bhQ/Gk5qIH5x8MggCRePxuHQC8rkBAOUY7Q=="},{"h":"2d23ede355f58be49c5b1a80dda6560d","d":"lr46XVt+LwFOcwKGpDLDlFiFFjYyhi8JYzEcpPf/kGBXEQmU4jW4cv7uhUfz9MtBENa3AhsvXuf6jAjzZ6R6ed6uZ0dDci1lZB5q49UkpvMz5BQLX/BWC2M0Hanw7IBgV0A="},{"h":"bb28a1ee1357dc76a44defdb1d0555fe","d":"IjRlWBDqEWEVgJ071F7KRZ2dzaJh4rJnyrrqWaQcLX+KnsimXusOayrPw2Y+3Avey9L4mj4D4Cq6njCsNshZ13k0MkId+QoSTM3DfoUYqxfc05b1LO7ZIMnxvlnQPBFIq6jgjHDrXw=="},{"h":"4779b69c3b35baafe3284e6c970ea5af","d":"Gfkz4UNztvSX+WJ0OVt48Lr01lLY0b/FYQfKNH7dzSuKwMlzjreFo4FOEHVbxmgnqENIwGa1qKcKKXbpS5aR7Qv5Z+NbYqSL6YQCA1tZF5jXw6EtsKbJvwBqykFQrbYr5cDAZJO5jansQE0="},{"h":"66053b8e196409f3eb7d23d8102417ce","d":"SJKng+iUJ5yT5ZnqADkSVfQn96DHfYVvGSt1XVC5j/1gbeBODgrZ7LQaFSQk3mpbbWj8kiTIoj8kUjUULsGm7hGB/ZDngDLr6Ijnj3F/cyCaQY/ErHH3AjJbBjo92JXueWbkWGMEhA=="},{"h":"f3620b7592b2623f25c0cd3db10fb578","d":"b3rYr4mC++clv/LUyMjZIryufMZnnO+rEsHeCHBa7SUPLwjtIB/8EPRfxTVBJpUF/Fsq9lvfrUreU9LiT9j/6Th4lOuRmPmDUcaCvbvK9U/Wz37GZY/jrB/cswYt"},{"h":"43c65583f34ef640f5d394047b0d5c14","d":"8p9S8RKVFCKVEVOXeOX+ivT1d6aWqjMIfEvbYFkEwM7Hdu6onMRGSzT6sBEBoQMwWihCKGX8HboVOctDpdDIN7mEDOYbhwFG9X4jtAn/j/2FlQXPlsUdeAEkrQFEGcHFxXODpsE="},{"h":"b1d68a39ca5acd90a0f7888e58bfb31a","d":"tjMfD4mjA7cidyBu9pwUA3mglxrQQwK889o1e/3n7/D3PchX0vUfmKcrfdvnROS8qehhinP3C7WrYbR20ro8Pf4mRRuFoQ3RTF5QEYWefWQS3+d9nzZ5zpC7RWj85Ob9mjOV"},{"h":"de86ba215aeba4ffd573b26960fe6e8f","d":"NDiud+jew2heyJ5C3VwoKiBt3cgKKPWPCnOMe8vEFoURhO3kkFb0QvFy52qxRttVOjyM/+uygFdU7wSEtQaSnn0v8nf+3sNJM7/7Oso0X0NRGvegcUaW7h9yl3HP0nuLTA=="},{"h":"4dec40df3c2c3bce89f7e7b6da917f64","d":"gT45yZtNAT5JoyDaHBvkqPDvjXDXZPnIWZx5+HTir4uvvmHmvZan0dYBGUtmVyE+WcsJE2A440ijbWa8pQS288ItdceBT0VbPM1YrB5mkcPMnfJwv3j7yVf+c/Fu97ztzLw+"},{"h":"b42905f91c7fd6ae6e9fdd7c7665a0d7","d":"oMii0aMrEADINmMUD0Favmzoido6p+1ZP/TLGx5J1yeMqbnzhvgghUYbtv4DZgRVgVP9UeXS3ehPF89QtA3um+HK7sqoOQZyqEMTam5DaN0HneKvSsyTMD3Zu2htONdXkKev847uINQ="},{"h":"b6bf07d41da301924fd7f3e88e9c2eaf","d":"LOzWrTwLl+rdHIQbyrOE7uRZF8WcNImTceHZgl4tGGs/iNXBx3XoCkO+pKksJSCm2GDLZm482yDULxprzucYsWf+j7k/HIWPpGjvOLrb4ZbzOHS7+VKj4muEqJdLORZnMJW4z5o="},{"h":"ae1c227cb8f528f6322c1bf05ec9aa2a","d":"qdwL9ov8ZDmPn9w6QFpjvE/fleFEZNzBuuUHvZe41He/w8evCmIjeXxaw205NqGiUydK63Lw2rk1bhm+UwGAx+PHR/iR/iBc4Ou3SCAqCsZN4eKSNxbYsaLiALKBrtQm"},{"h":"41cbf3970be59b7b06d2e1ec6c6fb173","d":"KEdS7jHmssd0qJF/Cp5rPhsFEI2wQ4DqXiU1AqxkvAEHO60kkhvioNMlcojyYqyhxoRl57zoPyvLspJSerkkiHFfHO469KizMOXIK1rALmZdcU/B8wfHvRd/NyH7N+8DBweZGbU+yc3deA=="},{"h":"9e9767cecf97dcbd72bbf19c39013276","d":"+UPB0UNdKv7PHF3ZxjrnHDb4dJS0knQBx2ZNNLDfkVelfhXliVzcIG1DF78oe7rHz+zTQEYUUllGTaaWYZHd87NWmspASz6LuGowuu44kH1ZgQn/uP4TIasZITanxodZqx19iolT"},{"h":"e268f6ed66f13156ca4bc9d53789d114","d":"gFsLId/VTQd41FuFUdD8cYgzK+Ku69/gIlnbIiuestzObXldZupKGVxcllZNRsQAI6zgi+Lyzporivlzg6lh59tbAyHf1U13Haw65D2fjx7tQiWSpO3Q5ChX23M="},{"h":"561dc4a4fe1466fa4654c4dde30bb176","d":"AqsQUi3VYBb6S+/Gqsqg94MiMqEjrAK74LJImd/VHgmiSH9gioKNjdcMtBtx5r0U5SMuikmkLzQWo7ONh8l2FE29T0cnwnN8vw+szO+foJjUfHHjaq4k77v8Sp/g6Ssqj2MSbtc="},{"h":"92a664ab73270953ad7c12dec44e7873","d":"oU+QWe84VSPdwQelD12+I9T4ctxjn5FKtfl85qhFuZ1LePsBppC39bmjXd5xpc75NviWkwstBdAhFLKnsw9Gsupfz03iOltLquZr3mwwrUe0lwL2EoX7Pb35FOSrXrmbTBuTbqaf"},{"h":"23f64a30f6d1e45901e9c7547a4043f3","d":"TtSs6ZSyWAvYqn3Sm4NXzCtNt9ycnQwu9DiY5RO/lK7BXla6x5d9px0mYRalwxjAn3c4yNzZY0rViehvEs7TeVPU+OuMqkphocsR/viZNqQkUsXEn44JQ/pl"},{"h":"19b9114b6ace299f75c94b67fa2e0765","d":"u03J5O1H3I1HU8E53EjMxbQwRpOHgsTL183ScO+hEqHgBkMdw94otpCTcUcwHfwEtM3kWdh4ElRSFmrozDJOeeJelP7iVs/9BRCDep8Opor1fBHDyo6giNWOmjm+wBCS3jFnNa7QdQ=="},{"h":"685f0883512c313a30ac524543137ac9","d":"Q5UAj1MjfUC3uBnLic6G4tatBgzHc/8AYxbU68Ro0CMkot3kKoMO9FUKUOTg9VBO5QrP3OBNW7KEia6XouQwQg+GXJhQIXMo4L9VksjM4Ked8lZLiBCpQS93wNjlQ/QLSayA"},{"h":"0d276a273fc8e1af8be325d8036e77a7","d":"JAj02adqej2M63saGCaUwxmaKqVhpaCkBp/m5F26h6jnZp+u4Hbek/QXrUbvcm8XbayfDNy3QNYcKoXGftx+NG0ZrM6tfG5X9YoXP3s856B87UepGMaBw3D25PZEpJ6r6GPyoL0="},{"h":"cf153a76623294f10e6b3e0bb88bb807","d":"CBMW+T8TUbtAENMs6iClbdF08nhPUKDS6Sk3Oj74d6iTOuAioMYQjn5PPIUHLgxf5Ntc0HQCX82jqlCGZsQPgFMTSes1CkHFJGC/Q4sigQ67AJkTKjOss4cCVElM+m+5kjjjLb2rHtM="},{"h":"2df2ab83aafed7f3dc034274ee5170b8","d":"I9QpgSrEOsKlMtLz+9ygeMywbFcsI+yLN0mx1ZQhxDcogVOLoao7i2PL65rFZ3UbJ6RyPcTfkVvGL3Da7PThxXjUIYEqxDq60l+8ktXe0g2vt2FeTTPwhTtT0r37Ics="},{"h":"8511c6ba92b424171053cd9defcb43c7","d":"cRQ1Pq4yyv5aAzzrGBKYeJ733bB9+WIMZLF3Wy4awFFCsWqbSsGOyX/avB/i/b43sCwsJ653q9zy5hZ6G4VLoChzdi2lJN2FPnBciHd6+z7/jrzeBoJgZQDGODNVf7BDW61tlimp4clw"},{"h":"bd85b04c06be2ee39193374b366ed6d1","d":"OEyb6Q/WGknG6vHPxzHNqltlCeG83avDiKNL5iaLYDev8pAXnDu32KzasKLPi6xAMZkyDSO28Gzp2ERzcHzUmXVM2esXkBo7s4mfv7BczcV1CnKP17y22JWoS+9LhT0="},{"h":"065a4449ba3ac04a555411191d97e8e9","d":"eSomPyv7qMRVz2XxSJbLwuVgE+lXlSJ9y5XH7IedQmLqfF8Eua3DJo+oeWRQF2MMWFYNuQYx4dVQYogN2Rji3iIqLj8r+6i0MaQdnkq6u62fYhD8SZMueM74ybE="},{"h":"f77ae6a5ade169dc9e2c956a4b465aab","d":"QnCdZFU7GiakgCQ9DX59jjMPD9aQpeEo5p/llHbdH3f3rR4DwjCPNajLA0jIqd2l/aEAOWLjKeryaHrHpLiGNBs00XxPOQ9Y0+BNXix8F+9IC3/UnqjsLYuRuA=="},{"h":"4e6036d14de48d34fa4be34b50b63fd1","d":"5YDr4X+GD7MTL1IVjUSTYGhfzqxasX9gma0caJdLCEuOstJO9RqrWPTsrUk9UHpUahWEnsmPQn5/7uvu5GrhoaeRtPZ2kA/VZkF9dvlE8h8PL6PYOf4NH/3dEhiXSwRLhrnSHw=="},{"h":"bc7ce37bd2ce00982accce6c12dd1204","d":"+YRu6/T0hprSGo7KGLn3ncNCWoR3N9FPapmb0H8xfI9txn/xD24HiVH3POiMP0tAqWy/BVXlWZBd85cATnSidOSEOuns45z0v3f85BrPlurQUyiFejPYSWrI"},{"h":"d19a839c60f2ed74bef3254abf0cc550","d":"pHo2lGMJ9bPpB371hkiR43h8Rdgcpm0havnF5LBmDNgZlXwCS4nSQQC3+blttkIvLaaJmcgZuPZpNUoEJ92ydOxpepp5C7HdslUptt5K/LEvYhKLTOUMNkrZ8cCGCwKF"},{"h":"8c3f15c50d530e2217011ddd8d12e13c","d":"XDoEFBn7k4ei0Fh8BEzZbLkppJXzpl6MrBLIPITKwHuYdZMJA6ZlvkpU3Pyr0fRGxkXWr9LZ3nhWXWgbarvroRArUgUX6pPn55FRnY8N2wL7YfrU8YMU2eIQyAG/6elbrhidVA=="},{"h":"4bb498a322029bed89c7225c2e814088","d":"Pl9x+9ALybv4GMblE+FNAoiRR7jjApC3PtDayp05Gdc0RY4cZQq4VecSvXy+LJcsseUZyhXxf7cV0yb+vefeRmdRP/uMCdHXk2K+hHeITy7i5DbP53KGsTnW0aeTZA=="},{"h":"0a474b1e7948c3cc520e8c2dbfd8f250","d":"XQNyCF0sAYh4NZNYWM3sQpI/qnlAsl/Rs1JNYHHWey0UmPZqKx+JrxOpJGO3epdH/HHQOCyY4DVl+yq9y9nhpAYDLRhePhX1BkjwNzCmqiPpU8QHJtEqsLF3LgkcvXRdFJLtZS5yh/I="},{"h":"6706352878fd74769a575443bcb3414c","d":"ESC60ORl8RQ20VINwicZgcmZk8rrBvokWrdkHdaL4PjRXibpYK3+dfRTlRzsZaFtDe+1a5vYUfYo5tJCW47RWV4g+NL8I/FiX74ke6hCGe/n7vur6QbkN1ewaQC7hb0="},{"h":"48435e6f8eddeee8946e7a7a75e36b3f","d":"H66czrDdn/kpd25c0GGpFtTr8D2IE1ik5qI1JvGedXXRbHozhE4UP2m9QG+M79X367/qcX94sI6X4/lsLJ2RS0ag0s7s34eVQgwZPbQIqze/n5E/ggJYpOiiNCfxzw=="},{"h":"e722849a64acfcd8f56f28310f01ce7d","d":"Q44B1wVu5Y3nhuTTeBAavgNqWR+TH/0Rn/DpEzREUFVpwJh99j+wlT9WIYT+/XWILHkga/DxeGYQXX+mCYmrthiOXscKefDxl/yHvBB7XM1sDzVp7nGQZfy/j2haPzFTfsaXfeBSvsg="},{"h":"35b59b4e588de46a15b183950c071248","d":"tdREyLDtQSX93Zrx+O97tFdZQlUMk8SnJdV3cNG+5tVL+SecXMEkkcpXt7GOVfKuLozzHk1fG4nm8t12XgBvOe7UG96y/1FdhKX5npCEPcAoNSExfv7IzUbpGAO/vOTXUOUxnFSsKsw="},{"h":"d92a6c5578fda99cddf37f06f8837af3","d":"YC+7io2ux6F/JbWjKaQdKQAtfMhEH+YWutpkkFtmFCUeGKQ5Xw8FD1iB37JlQ20PhUd8MqEkUlDylEgzEB3Yzy8154qbrseLFFHU01TCH0ZvXVevLHDkFq7aYpNUY3krQw=="},{"h":"724be8c3d4777ca5c7257487fe1ce29d","d":"lpmQyU+rk/s7hOyMP4tabx3VHJHBPxHXWJ+qn3CdeYojoFq3fOVd9P5gB+9ljb7DiGHXKtkU0xmUpiFK//hdW82Zu8ZEvISOQOeVlFDuKAw1s2eRqU1htDnvwbUAhxPnKrFLsXOGNZv+bw=="},{"h":"65a089b3f8955daf81f2f04e0bc033be","d":"l3hTI1b0t2fT9zcpaPEetgO08/BPCOv01hBw51vzwgnVtkLo7o/A8q7L2J3QMNBR+M2VMoKmrs0N7KccLQK5qMx4WyNW9LcTrIVeKQnfcMBqxfP5XGf74MYXcLY="},{"h":"e963fdd109e875fc21de729e043ca50f","d":"1iV6R2sboWrIJnFXw4pDFZXjtb7ZCw1BTcg6phT+ouduYaHUmWSkdaYtjExinVNzTNAzDZBUGGPCjYlesfua/J83NklxGeUEu1YWT6DpInrkrNrFq2ANMV3CNKIek6y6"},{"h":"5e17afed4dd4959221c2a4a1827f60f1","d":"QZOiS1AyJoh73eKHVGZrCU9fGWmB+4nMoj+YyQcl2pqZpHwtEoIWzlexvZGDFw2t7TRpjH87YXbZ3JvfXuI3uAyD+l9bIiboF6rd8SFmHX8uLGAAg9Hnv8w9k9wGOdGYnMlycA=="},{"h":"87ad123c76be6c84086d6ab98d3b226f","d":"2ZHtA0jkjdF2uxERjZ5U1c2xYo/lCjYiEl116Z6f6y3PnovZakbMniX822rof+9HTInTdvnDCJ5pJf+Ih7akQpqDsRNQ6I+/X8NqEevoObbB0A6ngnxXIBJfZuWZkvZAwcM="},{"h":"c7aeed17556d89ff83b4ee7640d5e826","d":"UNXNrAHNHxKvvTDa26jZESEpVdU1ph+Vg9hby5K1Ecw+a0clLkKtIOHUtDTVGhi30rPOdofqE0eDK1np9ashDQfXgegZ1x182NdT1rjF+HdUWz60KLEclozFNsXP"},{"h":"90e84aeb27c7e468619cdc872f51410d","d":"6PPN30WcpcpEUkkjJRdpb0jli01xORWDUzy8AjfM3UR/dmILE+wIoFV1O4yrVq0YtgcEGT7yACeDMDqMQWjFyKDhksxInqumKW4qOUxmGBk4hoshX0J94lE+qRw93chFEng/"},{"h":"053069dc533174e8266e7cb9e0331c73","d":"B9jqjo/ahVNzlJdJQ3a5qkUp/5JDdxyQVgUCxBDSnWT28fH3N9b/pxXM1yK9utUW4nreKbV0CuQh02oFPX3qDVzY4o6P2oUvBPH5S2ABwMspIZGMS3QbkkZzb6B9gpU="},{"h":"2b01a7dfd98662e23a5354315969189d","d":"L7aCJE9qQNiOB+7JLT+6A4Cz8rYnMRIuEsv01vHNob1nYTm9F5Vn+i6CUSnb+orsoXKdNvoFVuCEdnFsdeqgC22n2jJXZkK2vWuVyUpb22ji3IqYJUFnTR274tjlxaHQaTw="},{"h":"3ce0701d952175e53208cba7e3dccecd","d":"BtnAJtSJAsEu+OJEmzlVpmvuWLgL1DvobKXv1pZlQjIKqEJczpl63M5+Ym5FGwj+5PiNxB0CunKbTnBYQE4qul3ZyCbUiQKabqu7AZkzBOwioniEefoXyECD74c="},{"h":"a702960d58aa60d9e4f52d54d987b3b6","d":"L/7LtKVI2EkGtiwEH9CsKM2sEOg2V0LWKVx3C6AroyKH0UvyYnp7QDBfEwjX0QUhduupDyCfWrQ0yrkjp9PSqmfrk66qXtgpU+U/QwWk736f706pNPvhgH8fRDTSM4gPr+dLow=="},{"h":"e9d3ffb91c5fe37d4bbdc7a400c0ab24","d":"zPojygtmOBrUPYER7pa0EMfydHJ5fgQq9m1HwrB7R29R6IdK5Gbwajc0S6hpaleskHrOV6ci9Yqw5kyhNP9WT4DtdNsJfiJ1uV7rNo/ttHOhhQwfeRYkW4ltJsKyZUd+MoDoSus="},{"h":"d5da4e4e27b009c614dd8b9b5d7dd628","d":"mNPYRT2/5yuNEwPQ8NQ9CUO+eiIgl7+U5wyxYWO3A0rYW0cQxKdTEmZNM/7kIIK+nzPFsVb+v/fnyoX3OjfJG8GS30U9v+dQf6p4poWnP3Ysz10gSf/c65FivQ0IlmUjuSAmFt+pXx1nWzOv"},{"h":"e70ab8623fab6468751f1690b45447d8","d":"kn6DJifGRVVFx9YiDtkaw6jCup+tWsHHSzUFzNArnd+yX1H6b5w9QHOdDxu9fhVf5aUam7JuLL/V+lh54dMLQdN8zzUu0F4uMrOvTmvZeenLqtny20qguSJEPqajSvG+o0FI+XyXUE4u"},{"h":"4bdb617a71014f45872c3447a75c06bc","d":"eMVFw1OfhvpGzeOcozTovWmVOPl3rr8RV6hTnWPlZ9/qCCxhr6rd/M5xGNfp2czboVSeVS0dcK04XSgLXFPFWjDRCc1JncKVPaCA6to2hc0KoFvjEt+zBFemXZhmiGmC"},{"h":"2c6e85d3ff445c63de2fb9dc4e3121fc","d":"BpbjPwN1DjzNHgY+IwznR+RvVMDrjobd24s3RJ8vxzagReRWFUjYXJhdI3vvGbp2fGKcCHI5KA68/U2vd4oSs0qBuCwPZQ5drHEhUlAMhCKcAznAhKD3tLLsOjSMK8A6rSjqCw=="},{"h":"895e6a82aae677728ac8f1b3b3217d55","d":"7NiQIpF/AyJoztasyjLTWd4YSKOX/fU8ohpD+1dj3o1CknfQFHw1UHb76AVVG96Vk25NzNrI8Y5aNSljPAVagbva3GaJZQFNEbC1zqMw/zq0d0qjiej/MqYNLvUK"},{"h":"1f3546e403796c5851b19f5d422ce37c","d":"GjhfrWKb5tYlOlbSJcGoY/0F9nWNR/jED7sPCUMOQ8qR1J+GExex95NzQpj7lmx02bEWlpl+DkxZKj0R7JsT4kMrBL1qi/CNd3UbnG6H4iy8SaMjjw+5iAn8WQkOI3ruu+Sqqn4Z7A=="},{"h":"d75798caff78eac3e12bf8b97636be74","d":"6gcbXXu2l7ynEGZGWUy8kLaBBp6yv9E+d75Gn2KoC5zUJ7Jufrlx9oOJhGiLcAE1lsfvS1/8MKKv2ZyclVD3MKAcR11ttpeXxGcHKidU0/3b4if1qNWmPmnMQ5JwqWaSiQ=="},{"h":"1b95137ec4591aa6c83ee6e391ac25a8","d":"X25hVZo485eb+ElS3kPJZ89IRBw5B8t0ouDWGo5ic6Dn9/EaTGBXmjDsvEwCGs3b8ONzXvTiBP1b9bBcCFAYFxd/N0aYKuP49pUqerVZpAS2JSN8OWjlBNuP1BqQZHOs7/ycFBE="},{"h":"78cccd74463278389b3a67968513938e","d":"aHs+0jUcK/apmFL8JQsEYt9KopHmB+9Db0su2RDCego7IEcpG2jNfUd2bQ7si44tXeT+wuoW4YkTwNeuraSAOjF1cNJpHjObyuIqkEALa0i5IsP96Hf2TX9PJLQenw=="},{"h":"bc63910891be29fb694bf0f81fb4082c","d":"uLIrjg0SLxRdBNqzFEDBpX9IsBDJMux0R7dIjVRvFZ0kZJArarpcp5+TBZsM5kP6oATjN7CNKQmDkkAueHyMsPGldJ0FAD57MGm5m39arMIGPN1mqDDGBDTUIexJchOMIHP9JTc="},{"h":"9085e85da34a2232687983c65c8616b6","d":"MpNyG2PgLuUcioL0Mgu7vHYk3xk+z59qFGlkl60xH8DTcCC52LsysEpNQcgg5bxz4hGdUCrEPNAbiHVWPAEVCGvXPgN54jubf+vjmBQJ090ZKtxrOciQfAJpNQ=="},{"h":"09304b0576a55b5ec93b0190026fcd87","d":"Plfig0S/PGcybl3zMX/dbw49yTmdZcSs4OI9z/H86PxbXXZMe5x7sJ7HQEj878nVUfKBeEz2rr5hLE1xHTuCoGdEvZFJpi8cRQEwnVo5qxpgXLFH9mmhwsaBXaqBnfniUUd+WxaSJg=="},{"h":"943826be7ae80d7909971608b230a490","d":"UIjXq0RiJs9dJyaVdOTYl87raPqrLb6vyTRZCFxKs3acVypZATJp0a8KNIpiWpbS64bsL+pw8oiACj/W4DtG/h2eir5KciauPEgB+Qfku/C5kwX6ww3U28lFTB1YQL8V9DgqVg=="},{"h":"58c938efdfac2d53666fc1c6fa6283e8","d":"a6lzvrBGVU4DsaSMEE9D6nwd26ajr9VAsHcYoNQGSEYQdZx6tssM+L5ntbLUSMcoDtHRU8/AEKSknM/x3OebNjKxPb6yUEIyd83U4HVPI80MdbLB1c24P7AfP829YyZeDgeXeaXDAvjv"},{"h":"ba315191d6cf743f0654a26b0f28469d","d":"xK4i/LZJmBHhvuWeZAAn7EgWF4uR1PAMubZ2yuh/PYAOFlny615uwtX6ggiJwsFEMkl3KJTqfKiELNNTd4/cGYq8eOmuRZp+xtGe8A8WUI8od3utk6KFdNiiZcvjezWODkc="},{"h":"00a28286b93d0e8dfd15533b4e37813f","d":"1tPKiuCE15NX9kRguv+ZnH0QLBueWUtR5dPgTvMuAWFVvFNI7clvsi0HW8mx4rgt20bRTRcUNTW19Trtxx7+Fp/TiIj4wtfkNpk9GNHz+vFcdllp9ThDSufU70ueIFw="},{"h":"a3cac4d9415b655b7c46edf374bf3cac","d":"G2s7N3WcLsxEnHtWTIa0CZMnQc4nTqPkKNc0xqDpaRXWgBl1SWkCuAKZwFAVZqfqv4S/fuY/fHfyT0J0Q4jKmExpd3NthiyjMugYNCWEl2r8VSKvOlWr8yzfWcj9"},{"h":"d9484b963ef702f3b6a29db140efa84b","d":"ySx5eH4nBwVcfvIGibMvIr+Sg/+2Pw220h9BXkhYjPc9PgR9h7lD4FTJ3eFJ7JZM14GPz9BeaHDP0jDk4iQHsZIscXh+JwdwKBGfaOL8QVTW9pf7pVAGodceQQ8="},{"h":"a2adb624036d872453e2a7061289f39f","d":"hkcV8e4IznY9PWiFp6axkCtOyqYVgeBu69qNkRsgMkqdSU4sydFeKMrvsMu64gm7qwFluOmCfAH0B9c7E7AHDcpdSevnCsAbXhYL8c6kxOFEI6TNWuKUD+nXlJkWJydG8EcT"},{"h":"7cbe9565d381c51d65ba10cd0f5f1870","d":"3oPNXU24gT8svDyGI60uP5GBsw6wef9gn0WR+G14RfUosyddPJIItR7ASiy7Cng+JR2qS/LODapqiI0/5C1wxJeZkUZBuo9Sb7d/0mqvVG/ezP1F/x+gOcttsopoT2XfRb16"},{"h":"70b98bcda5607e06475eca1e41891f0d","d":"qe1qC6zUrXnMxKHikxEeGKK3R5XEeCogacnn52dRA6V7m1R5hF6pgf2dN8vqAW+qngUXE6XCImBA/nyzgsdeu+f3MBy02K8W66vajPgFZXvXwyTatANTIhpHG5V2QB7JGJkL"},{"h":"286ef12c45c134573b8d2d14f82075ff","d":"pMJvie9YCl7aLK5tCyWxI2ln7zjYgHvOcebf1mN4mnX3H8upWWePE8Va0U9dF2Fk4ilSCDzwofxoT62DB3841e3XOYn5WAp1uVvPAXU1wloMC8FWruENzgH11NVudYF1pg=="},{"h":"56e7d9fde7472ce36bd5d0e5b2430bcf","d":"iZYheqAkTLfTMgjVGOYlGrSHkoLzO509n0G2F25vAT8Y74xhaGxj4avZ9MR61FivZUbVb21uhyLqxHZLG191pMaGfG+jNUzWsl0vuWvmVnnE9u7n8R/+SvYvtmd3ZQ8yBYKCPA=="},{"h":"12dc5a90e2ca9ecdb4ee67e39f0efe65","d":"PL9VSkMyDEoGog9WeXuOMISx3uOckevALNNMN5SO+1XolobZ/bA8RunnH7EdE1cqU+kJD20stxDSgopAkdek7We/XUpDMgwxf81iOBI0/0vp3L/rh5Pszym+Qmo="},{"h":"8fcaedaa0b5d8f0356d55ecc083a7a2b","d":"x2xU7yDMEkWGgX5N2s8+uGGLi5nRwwdp/qZi0DP0PLpi/9K640mQ8scWdGmdTCjNNRwBa7eTRYbDbj+yLGL2s55/CPgu2AI9/+4TI7GJSMsP/fLzss9lDsPKGbJUlSa9Y/TcrI5HzQ=="},{"h":"628f2169dbb2ce6fc6b8915823b58e38","d":"pODCnuz365KGEvaJDmNTqmjYhIFc7ApChLe+YapADx3gpfBQuN1py2MyCIgDVXt1afV+iILVBdWs/wnvJaVH3ObzmY7i9eX/5TmV/WdhPdIEtYTxco15J+rWoWGsQwAYjaut"},{"h":"1f41abc64cba575e14d6b3a344f89fe4","d":"JdcleZNmSBa+3LQDadS29WQqpTdmgakUSeWa/7umafv125DDtebuFHA6d3TL+jJ3nBkFRYYMYDvK5Q3iKtPuOW/Fe2yefl1p/YHhRH2XrJowdPFxJYHBFAW+zrWbmBvn1u+4rru7"},{"h":"9f9528c5b4568511c8c3b68794a6b935","d":"4GQNur0Tlng7ta9Al+LUlKyHZRXSxfL+3n7olSPi6bqYlfvFFLsyiIR5wnTCpzMyFFYpcFTZYiSmDaYCB5HR9KpkT7ilVZYPWsbNMeeP1OKK5hB7saTv7cNw7J814rg="},{"h":"d1937173cf1848a12f53ca2c0ae40198","d":"UP+5ogjrHWvxsxfWsOLZcZeGu1ILyXjaUnMs0RlWHAUhXcXmf3pSNH9o58xjkRtH6D6Pa3qZ9m6uuPLR8hYD5h/o5bkK/w4EnMF28bKCuAHh49xecqpasSQWS7AbSwAUKVao6CI="},{"h":"e1e95e22ac4ee892eaceaa8e3b821420","d":"2Jtg2/gAsi0sodGjJd6BTbEP6xDZD/a0YdrYkEzATK7s4Bbc7cueVDNN/XJTallFzAXWcp6epruKaAfbKneNEZSKPcr7FKFCQdOnjEmh+0/QfI592W7V1w6+s5A8002o/+EY3Lw="},{"h":"353dc5afa9ff075efcf0f7c8e2fb5494","d":"MY3J37FW2pHc+sFfmYozSl2Ek1ZMhQzLqFxfOiOltCAqeitwXXm6iS/iQFVdafLWdc0NBMokVDK4EahUvZugf2ielcWyQM3srIuuMJutQyUs8+wyL4lhqIA6LF9NxKo3KWslejB35w=="},{"h":"49977e3443a5d73900c9224014a30c19","d":"UfES5xENoSTyUcUVROPTUmC5vtPCXq/y997291HMmfwZVTEkUJC4Qr+2/QclSD23YJmK65CyqCMNBEraBWUlDxzqSvMaGKFFkyr3dl6ZsDUW1dPTuX7HgJayl/VGypX4Dzg/eQ=="},{"h":"06dff32013aafe35c081143a14bc6463","d":"u/DrSdbQ+EEzuMfrYeATwXwtAyis8iGAvE8fHYQTh884HphscZzIP7ayfjHvd7V+hY2izHT0+sXBTild8ibjYeK0p1HM0uw1UM2ziC6PaKwfIhpapuYlltFBQg=="},{"h":"afb4646a29460564a0f4f06a94060977","d":"1fMcB8187/We2Ec9KZRMDKWm1Jgfv3gPePELKAzxVOGpd00Q8Za8BDqi6EaJxdFLnLmO6NhsKDd6QIbzsSPAj5jjQRTVcO2avbA0XCvkMWPM3Na4b8kZY33ueSYe/1zhqSY="},{"h":"f3bf285f3d6da0c67dd848e744906532","d":"Aw0GejMeTzHns8D51xDFzXFSptLQYdf3ixJP99L86jiMAsilVf565g/x9UMwRz7swdiw74a9RXJ4M8FmDIyfH1oXXGw9B1xEgNGklOtz370WONe8qADVwfxkJpTd7Zg0hwbApVWv"},{"h":"cb7d236c9f839cdf5a9be8c7881dace5","d":"Nt62vsKCTKiNITdyDHFxkZjTs6Gc9w0B8tESOmJMpkJZ3Yb0e4TBIvHhzWnPDhCaWqmWuLqkyINedt3msvPdZHnE+rDYgAjH+E1cDG99F/+4o8zSnvMCDvfSFzNlWcUqNt2J"},{"h":"64b9ca14d24e8448e8128e941c67a735","d":"zv7RQvqootn3j73z9XyN5iuYgtUPEeCB8osfHuRXM3MXak4usVKhW6+KVN9L+cd0reWsmbwdiU9RCRVGgsQYhNz+hUDivrCiqtXhoqU5zqsj25i5TFKqwv7yXAOrBH8wdnZ1EoB2kXyv2w=="},{"h":"3631fc04ee467828794db32aa2599aad","d":"TH+MbNyYjcYrGdEEPDePuxaz1WeW88fqmNCCGylo4GgEhnofn0W44id1uIZhS+2+PSY5QqMUbFtHI5YTU35qHRVxwmyAmpWrRmCoaTBa7IZgwLsAjYPD7JnFiQZCVA=="},{"h":"9177348dce0fdd7f5a73ecc7c8801737","d":"Hjxto4NUf+CS+ZnA4sZ2fYUSElu0/kUiuDTcFbSJipq+8C3F9/4DlbAlBDcc71vjPEWI2MlJ1dzn3uBmUmmSLlEvNbmAQ3+B/ZezrfilHAvidWRb3N40Td021AKoh4uStZ0jmA=="},{"h":"3e1d82446bce2652d9f33738e1641457","d":"t+RD+H9/OXUliHck3xSX9AKQ98ueNWgmIiOyR5+N+Cr5dx5LagF05YPBElgmikm0qz8whq+d2ftAnrsvPK6Eaf3xHfhpfzleSPwDT6xhlZtt/Nym9lxqMTM/uFaNiJUkpA=="},{"h":"216b7195e187b7cb1c633f8e1b83780e","d":"GBn1rExQIgTs2UCf0XkZ1y0C4HQICFb5kXOvK68i9DBBs7HZuQK0kAeAyyydTzQGx9uuSa5VIvH3fqrrj73uuUMZqrxDQTF6jKwu+qIaPLQ3b4MPfGQz+f5d31LAIPQuR7O90bJvus0="},{"h":"63d0b932d27c636128347e9205a0c439","d":"d6zP83CH4MTYh7UK1kHxYJkoDoEJr5QOZNAge8HYfmAS2uLPgqtGd0OJuoV+R1ionhyrVZBb+lzaGvozNA9XDTaug+d9he6qu7zDddYs6XXrLRmMBKGUXw=="},{"h":"47cc4b9f67773062d0161092c7abfc53","d":"8mrplKzefOsTYHIIHT1RJHdRh0uJa78JAbeYWk+2hZTxfRAV8J+BoDLP3KndsTYe1GZJBTZfQ4vFWbUCwJC07rhwt4Wvz3yJegxVCmtYMF2F4upL70XQcnPciipfvIuQ+xAeSA=="},{"h":"e3c546ab06f5a6e13ea04536e80df197","d":"8OfHwbfyo2ya+85eNCifNLNgwEr+37z+sQCSE/+F01airiH+qsxiFyoA7Pg5Ixr6cLr/SY4gGpo+kQsjT24erLjzi8+t8OcA6ZWtS1dU/kydYrcjn963+tADiBP/n7A+za4u"},{"h":"8d377c3a9c1a617b3c7eed7f7af929c6","d":"0B5FzovwRA7D6gGARymMcC1BST7h6+tjEed8Q27bqVv4amXmVdecRn9NEum3gqyMLEq1MYzrDbcL0ysbwSVp5p8JHd+E8kpgqMJi+S9E7QdEQToEioKbBHj7e0Z+26JdjgcBiwXf"},{"h":"5cb6b4c9f6e05290a99cd0271cff585f","d":"KoPjnxG4u5FLTPE2ONePe0axWGAt3NF+J4HjI9c+oaWO01aHV+gp5pkXrwN4actEM42nxrjaoCcd+NO/136aTH2Br9sJorn9NDqSUFnVrAwtxD8BLc/TeSqEji2K"},{"h":"5eb172fc699fa159cde60a4131237439","d":"QZ3pSGRTWk2FhLMu2ArWw8CnKNTjUBC9yUaq2J9zY3C4l//SjAd+YZRJuqt/Xst8Sr7OpjpkGxkhPhUbXu5uNA6OtV5vRksh5uPEDahx1qy20kK5gDNf1LYwwdfvAX9zrJ+S3NE="},{"h":"6843f9369b6768d3dc59d8a321a32eb6","d":"4IfJnHQiHvyyNbrXoyy2+jONeHU9tupTV9JML6j3vgxpUJ+Rcecw5wGjKe1nk6KIMx5R1na2TzWh9z/B0lJ+i6mQkI94OgyR1FDc8KFb15VC4R11W5iRKDmxJSuo868MZljp/BWKYO8="},{"h":"801ab67b7eb18128190d25bba802c4af","d":"v72I1e4X+/LqDLoL/ThlxBLf63J5MkBFdUWhPToNngYfuqrkRPMCCYt2246EIFGPBCKj1ry0mQ7JIDl9QV8U6PCp0cfmFfWdmyHXEZBbELd+uuseV0k2JHdDsC0nBpoOEbr7"},{"h":"2ba47ca1058e7c3faf1db42a99a00960","d":"unyEPqcfu66JIU8z2Xk29IWae3nEcy0DgSARz8CdcIgkTQpsz5jQR+0AyGv+bLV4kLuJTZQ84t+tzurhsMGCbvdm3y+tHbXe6gQlTLoULoXm+hceix9eb+cgYc/Ah3CCKk1b"},{"h":"cb9762958320f2b1a667709d7430c600","d":"GiW0+x9zDTRRmvmPw/PtopnqRSQUyyc5NmBS/7oiyfKeTXsDXyJz/esAzLnJEd6TzzlZFkxxWqoudq3IybXhh1Ez7+EHfw9GdvuMj6yFlMH7g0cKerRfOz1/TvGsIsOfkBA="},{"h":"84e0c925c814a6570908a14096bd5f42","d":"tHnzAQo/jGu1iUgJP/2yoKlBr1fclGm8C1aaUpC6pudjJ+0H42Wo0XAYXr1uiTfnNpr1whzvUH9dj4zcc+uAgO1ipBIILpwC1uYnCxiJzc7PNlXkv5QBnHopmjGdr77pbyL7B+M0"},{"h":"39ffc27f0791bea3cfa5b3798d3d6b14","d":"yJXT5Yjm2rVSp/wKWiHphX0NqISzDBsRFr+ZRHu5/HPjWkMNXx+OILHMFpqBJABjPOQ0bqn+rarZ4Uwf6sy17ZOV2+WI5trdAea/Ciwvuc4oRsmHiC8vOTPSlxk="},{"h":"721ccc01b4bb03b7770d027d172fa8dd","d":"nsdYbcmXgPcib0xNM03FlmKqNM4kMc94SpntHFuJbS0TuLGRb5A5FLmXAs2Y3ZdiEIvrAV+AuPvKB9Z8kYQ9P9HXAnnFj4CLQwRmI0ZNtvQe20irJhSiES/r5GxIlGYpG9W/zA=="},{"h":"48ea940cb7aa0dcc092a8fd3de8312df","d":"MDfTjm8s5eNE1WlHk5OjlxWqdeebqcSz3rPVM07gjg2NRQHfwLKOfi8EUr6hTA3vweTVpkPCjsqRKfv5X6v7zXI3kYx3auWJJb0NNpH8wvk2wRyG4Km0uNSi0TtY4N8="},{"h":"27d15179b733b7e141ad328d57f70ed2","d":"2NCRw5k9aufWlr+jhr8BTMT+he79fz+Ozzklxmno/05l/Bv/NipEI/cZc+eoJhtGxKWFQ2RgFjnBIDxh23bGSJLCxtObKn2PtfbQzKnTdEyniuONgxpHwaZGU61mmOxPY+8akjh3"},{"h":"883775d34d6ff89bf7af0b5993e944cf","d":"3Rj6Tl6L6F89c9wRr9LP0TqeRovAWltYDHnhzhXrHP+aSA/uvlCrMZbUtZLIXn4fm34UIzhZKM5VD+UNjfl9xoQWtE4CifAvXhaqd8ahzf1X7SrlzipMWwN996Mbtg=="},{"h":"49cd9472ffaba54c8ef8606f771500fd","d":"WuwnFPOMxcF8J87XieEbgqrHmS8zfu24gl/+86XVtcMLJpN4Ae3GrywK7wyIvzF5u2Vk1IifBxQIMCM+di0bYBnsZRbrysWrHVeroOyMG+yKteZVMXj8qJ9U+vur1eQ="},{"h":"41b47296e89fdb8979c7e2626e71d701","d":"cUgXmQfJ9Aqw1P3042fijeJW2i41EseI3XtOmHv47os28FMXAbLZGMMpHvpADo9/mkXKXdVomENlgDSMoqs9iChQWZkM2eZsx7aZmeEIg+PIPbNPTmTX4LkeLbkcloaJOuFTEQG20XXNdA=="},{"h":"84c420bb22d93e3d23e039f99fee4902","d":"u8hYJ+I6nQrqyOnoyG2voAcZRFb0N/PqFJVRaMqztvbQaVmPkTCNebQxha9Jd7XZlSQVvslTjYVlYT0n7xM5A/TdBT3hK4hYp5yx58ow+uNCTQUSvTX9pEfPHEe6gpjQ+Ew0gcw="},{"h":"cc9315b0f667ef4a545717e4b7d1fda2","d":"ZOPpxgCXe02YXiDtPtqqFz71At1Z9kb7ebXuGQgTTdZzrquj4EOsd/vF4uDhkb10CN3I6AqVVKDghDOOpFxUfS3jq8QY0Xsn+ShNkzy6w3se93a0OPhaiWC24RQGExw="},{"h":"1a30097b032744d713b996ec6a785fcd","d":"un/1/ois+90vrZmii5F1bCTN2Ng5VuSDkFQWv983C0C1j0nB2guD3fOU7lg+x6pUuiw79yuyV0S+0iwjJYNbHPBprOqKuPuhTtazzP6RFBVZo7HYSG2D7/U4d6LEKwhEveJHnA=="},{"h":"571ca949117af77cf0c76bb5020cc8c4","d":"K78ECSd3eIP5b1QmTMxtArMr91dFr7eXMb0jPM/8DAmI1SLfIDOFSxBlY46+h9uzKkECrlG/4BN3yFOKpooacmavUhMub2PxkB03DCulbW3LVJk+N8Sb+kXcITDe/AoYht1P0X0="},{"h":"2de01d7fefc06e05183f4c557edefead","d":"5EioOs79r4tF1SxEgke4+QEa0tYag7wlN8jVxfktZCSZ9gn3n7DcBHMmn8mQhqNhwLGyenuMmuh/q+gZ3HDdMq1a9yrM/6H7CN9hXu8E/LRTV9K9BtPnYHmpyuTADkkEufZY"},{"h":"8db39814e2d3dfaebc2e498be3fc1005","d":"wN1qBfAQU9Rh+Jyh8AwPl3C0YeDhlpEy1VcMFq9bEkEAfrhEuAj+YfnC8pVUYG1BVFt1M/krg2qgrKfv6Xnuwt3dPgfoB0WmApX/7p93YvR/rRPj9p6GX9sK"},{"h":"c3b0cdfb3a5264b2b4dec00560078dd5","d":"hkfBi/LO5oh2SS00n4TwqEKvQ2pv4parSWhZnideI6EZBS2VSRcq2m+7mvQhUTxyUq8EndqvCvGL02QW5etlB8pVnpr51ub0OQYqNvfLtuwc6hovN63++QYkOIoUfwiFMWgjyA=="},{"h":"3eaccb262fc4d060efba9e1496a2389c","d":"iYZamNozi0+GrTLnLrDJppTSkdSPupdiAQi20xUFRjRPjiIuHWNZ1uOSGELBL0c2wnTNIOJIARek/XpX+AYJvcGVBo3CP4k8tcpGk02nrdH2pubp7KD9FQEWxNYYF0dZQdM="},{"h":"5314a0afe5c93c85eeb09f11f16498c4","d":"iB+s1VAl/A+zkmL5DbG3wz6sOT2MMhgyUWnFvCPRjTaEh5VGRZhC32pWRo5uS8sz49/EIDRJ+ZoiRw0AUwdUWcoE8c9bPO98yvsO0A/G1qhN1FVQjFE5Vy4Foq5T0Y0shI2bRhQ="},{"h":"6612bf5680025540a22c9b7220a7b753","d":"RuMIY8MgqD9WommojuJ3tlft/G7CCuVik4h6WX5XSriG6jtjuTVMdCsR9+Gai7PjumfeS/VnGXDkYQWEQQBrAATxUXnbLKpsRemQOcO7K+dbrrFgwFGpIrP4RH9bf2/ViLc="},{"h":"93d3a5b9b6f72095d7a1522e55ffbdc2","d":"ef4htkvO2OUy+3E6Uwm2yVO0XmMdGY93kBGGj22dNnE5v9SiDe+rLZFDlIMsv2YMlL/XLLUuLA07vv7UGN2ygTbkeKFTwtqWAZAZUiR/oLoq3S9OenH7dZwAholjiSgcN+I="},{"h":"fd7dda8dd6067134c5575ab552d5105f","d":"y0HzEEIFE99iTPbjDUsyx8Hq/yo35u1/YWg2C98/Jjk5SI5xuhiQi1GadjAQJJF7VjisrQ/BT04fRZoKGh5lN4VXrwRJFxOiFyfDg3I5RNG3mpBPNcaLBA0DJHvPNSg9MyWALA=="},{"h":"09cf9e8be359147904b5f52a499892fd","d":"AMj739gOBg/L3vqF2iPmO0TvCZFhToVKI4uev0L/ri1W1Wiuf25YtaDtFTRi8CBU1axD8yoCssimY3lSh6Lxt1fKt5vAFAR8iYCr2Z8hyHMfu0rwdnW5bQ6u87Ef"},{"h":"af0a4c9ffb368ba8a20575f0734d041f","d":"rdH7GITcsJ3y9gRfY1rjkHnznD/yS/np7Dj4faUu3TW6bVRd2BygcMqfiPB1+hjKYXCmLabD7p3gHug9dWkwT+LAoAyOy7Dgh50xLRxagOsIn/9ckQSan41UmWC2ONw7sgBaAA=="},{"h":"1520352e98d8c190f043ad449cc3a4a7","d":"MjqmyGsq2LeJ0dRivbuwZY/g4gv0BQPr+V4gbzudbjd2BJDVnD/pDrFKld67ECgZFKa+dB2YhXNhN5TaGt4TV3Ag8N9iONjK/LrhEMK70R31k5tunj9gn5o9QXIogG8/c2meiA=="},{"h":"dc9d3c7634d9bc8852c27e966a01fb7f","d":"iig5ycXPyJJjsp0sBu8FiItd5xA3CXzUdQi8gY8OO1zrSwX2wG6H7tmvbWh3rtLfBV5GzKzR8tGvwIv9jkTaX90qdY3d1crhIe7McEPtKcXfGaojDnt3/0Y2koHe"},{"h":"87be037d0500d6cb618a485c9fea3872","d":"IOn4Bg2y15cBQ3JAyzVq2uvHsBlRjt7xBwOio4x9q1YUQzv2iCJVQvlqqyeS3QGnxrcfuyMc7PdB3Rge4LX7lziitB4XsMTyYT8UJbciC7mZq5NxJI67k3Rlz8/7QsxMeigo6YkhVlX8B6V6"},{"h":"4cd8906fe7831e34f18a1aad1220d8e9","d":"qnOagc7HfQqrThdYGYSKDC0WhljArKjiytBYskqu8OecL99FsnuIyTBjVjpXLJF6AgtIVxJlI4PIBARbrYvhHPFzxZPE3m5vzDNmJHyGqmJYZOE818TRhqHrMqgs3vD5jSnTTbcWhpQ="},{"h":"eca1be3655b09cafd03965145f45580b","d":"f4G6IcpNKBgw6NGtWydmvwSSCkHCum6IcPgRI17C3bI2Bifl5xdgSHjPZCIvZBmElh8T80noIbfroAT+6qCETzWS5DrAWDp+R42i33glEd5l7Xkgr7oarhGWflM/08OrNRUsiOlK"},{"h":"cff782b77d822c011981efcb258d24bc","d":"56rqi+XREHpuVvmu6U73GfO0c55m0TZ415gt8F8aZzPoj979R/wEzBbTebh4IKqvLEulwObyLA6Kvay3MxmVDq24tJ7twwEfGTOK3MpMgHicwgX1artRRKbrTpM+BHQo64LDkEmh"},{"h":"b1006109acb1a7e5ce59ac965963a300","d":"YPZEH0yRn75LVMxT4iqrJUfcybVO9GS1Gz3CZxdtYsBb6Bo8zPwa3Cg5FrMkerIUdkiIEmPEVDaeEB9xpo7Tnzn4Ch8Qk4fPPCunIYsqxAU3p6e3QuVlshA5ygoZMA=="},{"h":"f43524b68274f67940d01b18cc0944b2","d":"eVCbHQHBTVC3iqvri5LP76zBWMnNAoFumF/5ft2bu6jdSzex8dhebMjgP9BaRaCaiJY0h+qLjNU3aR+oig4x0i5S11kZ208j9dv6t86Q8bj/kgrtvQK7Trx1lHCA"},{"h":"b8f141168cc369ad32973e9b4a6fa0bb","d":"VhBaUZKVypvvzh6XlOiTbcMKg2MvbWaOGAAJ9CiF1dRxrEB9I0rTvWUmMSwSOWYkokJHN4KO3e57ZdCQB7nT9w8eFFHOl9LqmLF45f3o50Ozd+ISTmp9jR4EH5km2A=="},{"h":"7569bd9b8aa644b0ec43614ea4dd0c12","d":"jac66SJf+ik8IDzCbWs3Ko+sQ8rg2pZb5BQ87qyeP38oW0cBceDb7AzxCtLhFnN4FVcrr8+w+EyLQ2H/ME9GJNS0Zv0rR+tPWEtDsgotVFzuwDu/g9b0ONl0R5zP/yVsNFBDCRzuhg=="},{"h":"073ae6d35defc3134db899071f193f50","d":"+fBlgIfGzpM7hAZvCV5sovBNNZhiV+zIbX5UkIy94afsm3kAgj3oeofv1kOM/dAJcQlgGC8DqI9YRV4NtmrITLPkKY6dxIrgdM1XKF9cA+O+Tn7RIwzMuGxYeqehk+H2"},{"h":"af27cb2a5b620c3e9b6b71d1739db01f","d":"as9ezj3WrPFUHQwNDb1Fc3o5/Fp/OpQwJV1sDvmblpUuRZTfqR5LZPesktHfHz+QpDFGRKOK7IRt6K+HAx60KyTfEsAn1OiCO3R9ZXy/KhwWEpEyFjiYISVeawH49pjI"},{"h":"72d84453e60fbb4df19b920ee2694f79","d":"jm3GtGwCZVL474TtC4R/Hy4yTqykdOuKa4TAuJQBPQ5DwZFAl16FDksNXcHofYQAUxtMOxeQ3NRNZInlE1NuM8F/nKRnEHIBoabV+0yeNlF1ZALl93brxDjSh4vkIRshZ/f8Tso="},{"h":"c9249d9915a14a69e1e7968075553a26","d":"VXPbT5ga2ZVon2EU8eAnP7pbakhMmdhhxdR+ftNIL26WSY3i8hQWjt/gGhH0tdsqXhHFKEhUIDt1ps3pPTz+VB1mgVySCsjmEfYQIpb6S1TBIwssJZv9Fr66fG3MXjJlkELg7K8="},{"h":"614ed4ad52778208db75e979f04c4f6b","d":"XYHbjGtfboAjz9Y4vnp1Chhmj/nAoBjnprHLeRNzjDwhAwuYPE1rrnrSyrGWanKP2EC4oruB41I9uBJ1VlCWWBCbh4x9X263VLylSsNsGmd1Ba6S2sNo76W3zHITeeEyfA=="},{"h":"b4f8f45a98c1901e1c56bd0ef863c6dc","d":"6L9xBXHIXLgHrJ1NZPCZgqYfZ/B6utpfFi54BOZphqf7nvpn6gqwpZd7hJwUR2BJRVGf0mP2kOLBiEAT+GJ6dKKqKRN42k/fcMnuP0fy8vfNdAGXdtW1cWY0HXXzfJap9/2SCOoF"},{"h":"fff0fe7933c718eb81ce2a7f2ad36da9","d":"ogVlpSUno5HZevv3RHr7BFAFg2S8ZYKQNnQiN2hTVfzRNwB4OyrKIID1xUil1AtKayWDERo01nt0uyZcPYcKZPkFbaUlJ6P0rh+IhW54lWs+De1mqGOCiDcCT1MFA10="},{"h":"51b87c6f3fdc6a1c3de05f4daf66d328","d":"ynfCcc90s6RnqgxoMtPOwkRj9mhyqN4+Ot1R+IXjsC+x6pQGmZUZ13RiBwoR6paJZM4r70+mXgco0X2fwb4yO5F3ynHPdLPCC8FzGFWcurk2BvZrALPUPjfBUak="},{"h":"e9a09315de765ebf26a04123acbf480e","d":"p1l1kyau1iRUqG/jA03xbxz0rTsP6QLeVW5rnpNyYwWuez48ecOkX15dXgiiG3SiuLzyeWAPAnPQYbpQQvW+SP5XO5N6rM5VI9kMkWpNilV0nMw5BPEf301iboOTIw=="},{"h":"af8cc47cfc8b1c8f7916521206173906","d":"jyeJSDytutqokWXtP0JOmrB7k48L+jXBbRlFzjeg1T4iConb+8aSPgu7qtrghyIcHs5lihOiJLCdtvD09KckjdZjxVAmr6C53/QWnxVALe/YaIL9Hfc8wG4ZFA=="},{"h":"0756648cf0801d2ff8704cfc77f0fbfe","d":"7h7DhnSOtzpxP9AFOaLVe/0CFFr4zdz0QYyUsmOrkNWwH5D64QE7cMEk6+aSItOq0PU1whftHe0grToYzXDagqQMmp15nqZKHFK9MDvVtBSLen9Wlq7nnjrg79N3uIbWvxr99Lw="},{"h":"9f1e239e67e704c827e02df334fd5994","d":"0MdOhRZvO4E9w+KUJOTP6bvyDWY6V2U7MYbI4o97Y89mGLJ2CxMmHINSscZ4elqGOmUW8B17U+HvFjemr0ULR8LHGocOdijmRrGD6EGdqpH9k38TSTUcVFTnytroDwe0BwWhawoXLhKDAw=="},{"h":"b60705f9bb665cf90dde8859d0392d35","d":"oLlyYvv4BO3eLwAG8B1E3PrAz/snrM0J1tgbOh3+GQp5cnuHnwbMVfSkm0WzekmSyEn3fNj2sEeudO1hj4PIqPmhPGLw6BaMo1lqeZVkIaS8pLmUV96pC7CwfBN6lmpndgJ5gZgVxzj6+Q=="},{"h":"e4568b0940a18a40e91e41673097b1ea","d":"m47Q/heoSKsEDYDMsKGWap37D3o+Fn7sA9Frp23l9wAnB/Z5J2Ag/vwTprlliYlz5/xTk8e1UW7uvIu5Cjdd98KWnv4culPBc3/nsNXY8xLbmHkbUmUZ7mW+GpwKlpkCMR7oeixgKZPyTg=="},{"h":"77260a5d270bad31ba1388a12daf5735","d":"1X4X/z9v8QYg2UYR/giVrk/SXJtfjc47tz7a5veqAstqCK5hjUpC9iEaIoFomLh5TpvjSbpWWRKLfrQrtc5WZpplW/ElbbV2VbQhdYMK/ts59DvzLerVS6Y01u7yxwyW"},{"h":"1b8c8db9fc80a8372ed6af1dd3c9ae85","d":"LqViL3B9iMjbRNaBIDUJWIgbZEWhGCQoJ0xvDqgxcoXpAcD9s/Wx/xkEM3m1IyaOd5o01UHfvC4y56VQUHkYWW22LiFqf8y4rimx5Fw3ZjnkNRw+oXk3MSZXZA6iXHzY"},{"h":"e91d9eec45cde3c5c087f602ee98ff6b","d":"IWxUocHtEF1mGjYk5mG5Q5mzqcuXRqNx6zz0D3kRZRK1VByagyY98Pplka9wFBnnpVJLYloHQy+o+oDa4ic8enh/C7PD9QA8HnlMQYBV2ln13d6x5D/Kc8pRi2IScGcBq0MYku4oYA=="},{"h":"f6e8fc584f69514570570ab788dede0e","d":"gDhOvO9vJGccwGnSyBh0V2aQLApS/CnNffMLBI2dekjSYtboLDrrgFrsweE9XDYY9s92xWuamQsBf0nUDqyUgcopFKfmdjAFX4AukcpVbjQly3RBXo9q0D7pbkqlt0ll9Vf6hSJn"},{"h":"b5ee2d3001be67fc5a754c1dc7a78fd6","d":"WNtW4RaTHNCIzXF65N87NA2iPm3wgbb2yueHEE/nrkYcFHRtNOE7IswPkvXkLpenaBqx9HWmGGUZUc5JcXkpOg/ZGqUOiR6h/rIUF+S8GFd5zV9tgJK14srxhxAe"},{"h":"df20c177b9c6879ce2e8b50e9d1f9777","d":"/6B8AhF8L9wVQ6iby7ePRnfFRdaSgdvF/JXs+dOG/c+XaJcqWrBxQGVdEu+ATU6DfiXmx2x4xqUZCcfoKVdXdLS6IRUZaS+DUADu2J3hzAMhgwbW3ouAk72XzMvort7nvwWZdw=="},{"h":"72b45dd376f5e7615b9bcd55a7b24571","d":"atj/5LiNlD2NanyvWTFpVsUUsGyq0wXJluDYCU22Mv1fLut3Yfpni87HjV6QWknqPGcUr8S8jZE0LuOSq6po0DHY9+S4jZR21SQm7lsuKh6MFoNTi+Uq6aCN1lQ="},{"h":"7ade53278d1fb9d35e6cd1f58a227344","d":"TmH2K35f9LrlTdMLs/Zx18MRcl+vCqCpwkJrP5juz9Pv3HCw1p/kZRvjgFZqP5vLvIi7+akCOrvE2nVBYRi+yhdyrD91SOLevx2PSrHdNoOHXD8MrWXh+cEPIj/8yu3vwfBVm7uRuQ=="},{"h":"7e80258cbb9021b44584776cd4ae9dc8","d":"MgACamLF9OxhRNABFJfjaf1Xd2T33sjjXUzqeHTDQQH1gu3waJ7pvFDmJxvoAkcWW0S10h0LotWkYxqmHWUIYHgWW356yfadSDSjYBbjiQqMIF1mgLep4lZIi3tzyE0ZluqC8Gc="},{"h":"02835d70a435a0b44ca222e62e123f16","d":"s+8HkqckxMlMnMYpDkiST4y/At3vRA0zjcQW+WIf8KYxNBnPVOybkec4P0RQGLVbX6/PuKh5GtTsxqiAULqQM/v5W4auMcS2Of/yTm5I8TvgXr+87WZmTvijG4lxHvWiOVkXkg=="},{"h":"c3355a3e12282dcb99bde5a7a28dbbb8","d":"PWTr/IGwVLsLTY6S1PMQTtMMbGdQE8vt1X9V18qJ8fPIMgb07R7kdPRyLErwx7AnqXSw3Tuz3lhVf3PMofIp6nNkqf6Z9lTSfj31/9iUZ2Cyfg0JVRyj/thlVNvMkZeQym0="},{"h":"7ae3faed038ecc3bea0997147f17a4d8","d":"8Sjhws2/BPrUJzp43gaOb4jrx94NGwzYtb6xLZIAOQlEkt7Cu4lRZ8KKWyLMTEWDwdtFEWWsUmiG7C3yZhcajrI6rczXvUCLu1VbAcxy5wPrpKihYXgD0ce/vD6dDjlY"},{"h":"659d28e83d42694370280b763d8d9b56","d":"JF7zKQYmhXo66C67i5nKMbdwz0FMZ4EGiUTPhgOhhvCDqWrfOZsoLxrshPRHknhyW+GLFslgt8gQIM9InBD0PW1NpTsMMoUFb7gr9pHxnWjpPpMATkzCUsAD4rdxr6rQr49qjg=="},{"h":"7151f9aea12bb4ec32c55721af4d5d0b","d":"zJCEgWpDaWsLXrQspRDU3H96JQOMpcdz+hnzPc66eNL0YdAsy6HzNmXaZ1yQytY8PyHFG/32vvmkKdVd7UHFNIKL24F8Q2lefDzbLt5lr6QeeABp+cCpEuAD/TLGshXcqQ=="},{"h":"969aa30db4e895fd4db9a6da914ff2d3","d":"di+ri8Q42zuzgjyYyRa8GqCwIyG61Lwzy7Fszt2ZPr55xb+w8ZqGmFc4ooTZoSYMuDo7GiP8HFFfyhlQS3CAZy0v9JnOIcFbyvpd9bt1+nvS2VFXwLewWKiMC7rd9jatY8+xvfD3iMU="},{"h":"d89beec3e31e381bce6c4a8d89346b07","d":"AhZnhMlyG3JtvmTCXq3hfLncCbiFaU7XVFEHS4sZHhbCZrTmWoj9qETIeNf/Gs0yJjmf8p2ObAel9jJcGywxWEAHOITfchtADtQNoUnXjB7du0bW6gA/tkVPCkyYCR4Wkw=="},{"h":"646eba8ee22cd40e1e5dbb44a50a30ff","d":"x3z7mHT5ShB0XSFPaEbk+ciUJ0jTL9OLbIPFc07sJR1oF/zWMpU3zLY+UQXvYCfsRbacFao/W5+n5SPNy6Ami4xqooNs9UhmUy1KOgNQnpqp9Utu0Uy85Wzzw31C5CBwZko="},{"h":"28fb33c962f0cba9fb35c11c010b05b1","d":"CdMlrxpnuIRnSD6i6HJTsLhR1JYD8RFl/bV0hWM342bzCBK9LRYSH+bpzaF1Zi4BBjKHqRdOvqGGjahgd5qHIVDda69GZaDwBC1Z1Y1yI5DQKqeUDugZaPqgeOhtag=="},{"h":"73a636eeaeb9b7eec9653c54cf8ad155","d":"9/VfZ5U+pj7wEIEvf4yp7cSe4+qkitANycUvnhMEki+t4sgA0gHNAfgk9NZmT9omsJI9tamMj4vKVXLw9fIc467mA3KcKrVdgWD8WhSkxPe0/ZaTpuq5YuSiR+oRF4s+o/LNC78PkA=="},{"h":"5129d0e519868659dc69efa8f1711676","d":"i6rHid7Ryp9P0L/f5jDfMQkUr6nm6Ims6yAHNo/nuMFJ69vTW36337AjG25GyaiTAVxS75ILNyZ9bQy35vpVddK+kJzTwt77JL/Qs8EypEN+cs/CmomLgIhIa1Xu9a/aUevd2Vsv"},{"h":"1f979fc9eee40662c0edd2e9c6f9c7b3","d":"NwLOgK3g6qZm3mW/UcDVPjwe/l96g2Hm2SIiKZZmxtIsXXFYB5u3Vi/WEYmLoX0VQwrGeLfaHjE9joM6vp+DjXQXk5al8OreD79M0yrAtEZDeJ0tEcwRmbdFQzWRas3SJl1xCQ=="},{"h":"caab214cd580463c12fa5e3ef0bce661","d":"Re5x5wvP9LyYRrSOqG+xq+lj5VIzT9Ai1GIw9OmqxJAykL22MAlVo+SjQ2X3WQEjaRnm+ukEoB1M6jcUjwxeexyqPf8Rze7Q8yTA7ecAysaKbPwgOEzHL99iYQ=="},{"h":"11f8a49ee7743dec9608fa4fdb9560a4","d":"ZG51G9NXnAli7eu+bdwUXgJnSNUxnOLAjmuGAy54YbD4Qk3nBKyF0KQWZeUqbvwc8jhF3rz+SVYJcfKylRcrlyl4IgrLW55/TYGF3xalBDFhCyb/W/ODrIx69A01fWDd9h8="},{"h":"e02ac9e2d02bca62040774f8cde0f4d2","d":"yZqZmoOm7i8HvmsSISubeSLW1JZ93utBL8Ky6Tw25jBmJXRwYFDP7CbiXMQMEgr2hp7HBVXH0U3tkex9UM+EGdSazZibsf9ZYsoGXVNQ+BRDx8KLdt7hLCGf"},{"h":"f8127ca83794fa589e72cf1219db03a8","d":"15xLYjOieNOB5J8lD1sP/wxpN47vsKZZexeL2juYB/tw/0JABnHIENU2ObDI++jaQCwiL+VLsg0jtKj4307KRMWcH2Ars2u2+pjoNHE8cZFvQVHxlbLRLRxj6rYQ6Hz7Av9GQABwwBW4OGQ="},{"h":"71d888256f530e2fa184f5304197f7a4","d":"5/VTaVFGEjwjBdeUBXyXmzoyJ1d1N/xfKV6D858KPa86S2sQCNdJdJSsmP6h7KGZStdQPyT2RNVJoKD0T+6Ks76xH3FLRARKQHenvn1m5/gwM09XezfjWTM965yfBQ=="},{"h":"cbfbb9a50d0cc7b86e11e90c398b8295","d":"2rwmtbR0JNOiwQY2E3qRpc/t4L35BVGR6mTLT6eT8rhnvW6JM1Jz7pTUvpiRSglUDfehEnj/LUu2TVzT/GvpDZu+aqa9YzO0wLtwXHp6/oKhk4/Rj3I8nYgU5SPZ/J7ZdqtzgjNYHuDJ"},{"h":"05d61b1cf34f25a3b471c5713e97110c","d":"YhHrBTjtby1d5SgS85DLk5b2Ou9+CAWhGmyGnqeAImovyFuyRl6rpFaqYc6K38gwlDAxXfbyBT3sOz0cvlBPhS8BtAUu7W8fKo1Yf+b4oPHim3WODHpusx53iJLE6E1qIA=="},{"h":"03783117ab75a6d745087d890995eba9","d":"UmB5up2cioiX2rKYgUos5m8qI9ZiM8fwK1KfbUWYwPxeU6vY1nOrUL0g5qx3OfKCOUdi8mpuyUiG3yto9EVpfhh3Ja+SjZHk8rfA7qJIV5QYTE+9HlLF3Uwx8g5W6MH6UV2htdgu"},{"h":"ea70cb0174d76ea32a4a0d4c4a49b3ec","d":"0RcFlQWr9WPTdoiktHKz9BRX/STR2y7OK162tP1UW7YZTQT8z5tFSSKR4LEoU8B+uGrt+lTBKDijecIKK2VNxZoGSZsfqbEUpQP426Ad3pl3dpY+o7Y8zVlctafgOVXr"},{"h":"3c786980dd285007bf5bad3a4517ac22","d":"Frbtvqgt42eULtMDOM1WQPydt2YiBghndAPAui/71Jt+02x7OzUT3itoTEag0G0Xm2IKfJmj3CKZ3rlz5FMU8lmmtqynL+0S+h2jcDiiID2f/95kB3FzCXYF0aoy8NCTE90x"},{"h":"5f79bc984723e88d63378d4af0972f16","d":"GO/2hAlbxltKdwFDdBrDhejCAJ6KQw09Lga+lBpIgeADI/pcqm/91gQDJPkmHrrvRRT462XULsQb+Lz5KSjy1FL+rZ4RV8QsXiBJCnZ+kcmnikeLiC5MbQ52rr40bKuNDX4="},{"h":"41a8505af436d8ae732842e51989d59b","d":"vOeOgzMsbyRds7ERcTn1Qvcp+ovEmKdpWO0epUp/NVnxbrBraqkDQFJE24WOAJALo6wCjWRit5wPd6fWsIwqW/710IMlLG8XLMfQaggolC+ORLXnt+3XY0mfGqZZfjRZoA=="},{"h":"bc37c46bb088e2772e17ab5f8b0a1de4","d":"RVPxNDbkpbH1KrReKJleFy5tWyImSjyXW3gbCkdmJh2ogsvja23E4HKA6yFnAqZX1qfZY68xLxHXvD4dc+yBCQ9CqC879LPSo3PmCSDYCxdcPxphZh5/2D0nQltvFlQFi7HujmUw"},{"h":"370470c3b3db5611bad2e0fe4c555d28","d":"UVAHMPx+9rxC6RZWd3FONxz3rl037z8E9Nt0Qge1nYVan0UOon+ejgFCNStM8gvTQOghxiXCjNPmtHO6tFBbWQpQUCr/aOXTEadfGDZ+DS1/uvcOerF2BtGRKxFWjaa2NZVlJIx/zw=="},{"h":"ceb4875111e5cde4f1b7967b39bb724f","d":"UeYSGojIxyA7awAxgzqytSmBujNvgD5E4/TYPV1KBzILLbIC5G+2QrrlNbZU1sJ6r1dXENWiJ+YfKpSSbJ9YHhvxShqeyMcQWB1lQfov09hF75AxGelRR/b0ty1TQhEyWg=="},{"h":"4eab6e271c60c80b6fcccf4028a97907","d":"lwxobmKCq/wVdXgzLgqYyfnV7lB1BszQ6s3JyJ582sEnU4QupM7NabsfuiZQX9LHORemu3zhjwcluSFySmGDWdseNHRpgKWKVmE9aH0I75+pi6cedkvWuqeNbBeeZPr6Gj6Kcw=="},{"h":"c8b592ac3f5ffd4b9a9f2765d2608b4b","d":"FW1j1Db7+MOie+NrtkNX2MOjUwT7Jcb9q9f7RydEOecfAKTduyT9Pr4/N4dLfp6H2VDG0MfU1AG8zYceHF3srExjLdRq+eC1wRGUCMlDOPas2D1vmiPV/KzF7EknFQ=="},{"h":"7faf47c352852743ed57f5f324a5afb8","d":"CmhniyZxSEyroB6uh96kW+Yf4f+70GAd9v9QvYPPmAF5+PJHaloegjSyK9uEaqNXGRzXhmX4SMumFeC1dGbpd0tqK5gvZVki19Rp3+ixpn6MZI2RwKticpeJd9rrtvRgZOPuTW5Sc4xp"},{"h":"b578e63c01b47a1672ccae761c91f7fe","d":"xrdTSFgNGRvrQUJNK8p9/utJTt8V7icl/mU7YKkzoH+8k//cKi93DnrsMYA2Yb2qS6eabQ7A9UpDhmX4YJPW/p+vHUhTGQp0mzo3P1qnE4jESy2+eZlHTpEKOUzKW8wc3ZrowCEtcmN0sQ=="},{"h":"467c073b1de892d0eb9366f94b03ab82","d":"mFIKg3CdQdAmyuEy1XL/c4BPgdOgbZhIreWTLugsDY8eliE218d9EcbEl/oFNCZuQjGUWSkhMeSJm1hHlHuHscFKRINyjlKydpK9cYMzs2HHVfKQ+z3PAf+o3EKzdUqiJ+QsEfrmXBGX"},{"h":"f214d32e35a39ff7e353e185233fb246","d":"Z7b9e8ywqTFUCD1V0rUiaO3WcGNFdYOGZzyPe8hmq5/0uRA6xx6gXZrOVLPATjp8x9PrNMHuz8gvw2sCy8HMlj6loG7CobtULGZdNrHzQwCYrmceLxbw4URX+3upZqmC97IfP6oQ/Q=="},{"h":"e2a0d179e280ffe9ebde66657f73a42e","d":"LMuNQ+RmWb90W7LI1Nl9N7HiyeX8i5Jbp6Yw77oDXAwjhCExFr2MFL79/9rsQqu+gDuI/5V26FyupiwNmAtB9HXFw0O4ZEHGFyLAyqi4HBDSkqie/PuBRqyiOIK0Xg=="},{"h":"04583635272c8d5fe80deb551e7c0252","d":"UcOfSyKneAfjmrODQXq/KmN6A+u47dTMKbs8BfAcXUxS+P96n5y4+fMRNoTnQ1r3jjpow6JDIbG1lDODgGSY6hLXyUs0p3g4gO7SgTgf1EoGeCiIxIOzrTiwNgv0FjBCDw=="},{"h":"97a8931321e74251f93b139b0df0a81f","d":"peOz4e7Hv+dHFR3JLy+v2dJ6pb8iQhjZT1C6axj+ysy/cMl2MZgomM9r5/Ymm9KAPFmZRSGy+AS1PPV6d1J3cu3j8eP2gb+EJmdl2ExRxrrueNXQRU9oz0FEsmt18Jc="},{"h":"935ca858a5c15e69eb7d68e3c8712b75","d":"WX4eILosmHLkIDD6tkwC7Pyx5FmFAVUg9NhRkeK4Tjq1NRAp7L9Ju2OINUWEmQjBZdg6FtTv+dgzvKA4C0hjwg58UmSiNpoJhl9Al7YtJYeW0IhZ9QFPIPDSPJ+/"},{"h":"217eaaffa38c0e4cefde3bc7145fe76d","d":"vli+e4uW475EHdaCWocjsJxt9joWNrekzWylWxGhup+UayV+UoXCbLSspccWz29//69Oa+J5/9IkkiGNv1Ehtf1N4G6AjuPLMXXi4UDqQMXtAZM6eBDP27kGxE8CoLGbnGUlLw=="},{"h":"8ab054ea4327474fb723cb2152b1003a","d":"sFZen2BKUbC3Rx9k60ijqBzrfTpBwfoG4KS2NCu0B21PDDwssWX6vkh/y8gFhV5209cJOAxz/0/L30Nzb3uVHPhGAY9tUkvLzi1vQ+kxy8N+nRFXQafUaZvW3S5FtwN2SgFXVNADx+kX"},{"h":"911dfd92bc1a4ff12d7311307f837afc","d":"uIXw8l3lHLQ4/8vblZ0tJlQglFS3xiAmA8q/jIQQwmwY2ae0kDEQSrMhlvObORUPpeL/F4Y3ZOt0Rsokfm7aJvKWvPxH51jPV5W7rYb3VEc4DPdO1qgkPBDLuZ+Bfcwx"},{"h":"33982698808c6d9ea06adc2a65c742c4","d":"x2dcPsXdcEmwWiaNtZ5udTAUzpUIoKNI+0gTp8WKJpFiEwRGm/Gpr51spN6J0F6ZF/KyMqdSrndIV3tryudrz4V8Az7T3XB2xypU7q3+ABYwdej5ZsjISItIE6bNgUufPw=="},{"h":"4e6e6f56a3c3d7e1e35a9edddc099903","d":"GPBLBK2jC60Kdu2mdw8zM81dBZBWt14HEq0bGf1EnhAREJnYtoQgZOE2wLQdeSZs4+1on66whX8gIP5ariOsF1DnEBSgshvVZwaOjhQVQkSzPHf5Vt9+YGStfALoR4QbFRj01us="},{"h":"000f21289036d412304c943153172c91","d":"KrcmrwN6mns85l/xByVPSn/CzbOLPSIsqKNA8+arKZg1XQd/osQL3Ns/QohqU8+DqfF1/E7uJGrjXYqf5k190HOkeL0Lao4RQYYynWkMPlAerLXM5lJDLpTJM4GIryDqPV4EYs/KVg=="}];
+    const ESTUDIANTES = [{"ru": "200075472", "ci": "13828562", "nombre": "FLORES AMILCAR JHONATAN", "final": "63", "observacion": "APROBADO"}, {"ru": "200064965", "ci": "9027422", "nombre": "ABENDAÑO CALLISAYA ERIKA BRISA", "final": "59", "observacion": "APROBADO"}, {"ru": "200089610", "ci": "14479852", "nombre": "ACHU QUISPE JOSE ARMANDO", "final": "59", "observacion": "APROBADO"}, {"ru": "200079567", "ci": "E-17389815", "nombre": "AGUILAR ESTAÑA YELKA ESMERALDA", "final": "78", "observacion": "APROBADO"}, {"ru": "200077333", "ci": "10084711", "nombre": "AJPE VASQUEZ WILLIAM SIMON", "final": "77", "observacion": "APROBADO"}, {"ru": "200052685", "ci": "10913541", "nombre": "ALA PAHE KAREN EVELYN", "final": "71", "observacion": "APROBADO"}, {"ru": "200088634", "ci": "13969870", "nombre": "ALANOCA CHOQUETARQUI ARIADNE", "final": "80", "observacion": "APROBADO"}, {"ru": "200088277", "ci": "9161248", "nombre": "ALANOCA HUALLPARA RODRIGO", "final": "76", "observacion": "APROBADO"}, {"ru": "200075510", "ci": "10093553", "nombre": "ALANOCA CALLA MARLENE", "final": "71", "observacion": "APROBADO"}, {"ru": "200075319", "ci": "13676358", "nombre": "ALANOCA COCHE TATIANA AOREA", "final": "65", "observacion": "APROBADO"}, {"ru": "200077047", "ci": "14021507", "nombre": "ALANOCA QUISPE JHONATAN ISRAEL", "final": "74", "observacion": "APROBADO"}, {"ru": "200089546", "ci": "13796763", "nombre": "ALANOCA QUISPE LEYZA IBETH", "final": "66", "observacion": "APROBADO"}, {"ru": "200088233", "ci": "9955052", "nombre": "ALARCON CADENA ROSALIA", "final": "83", "observacion": "APROBADO"}, {"ru": "200088473", "ci": "12831208", "nombre": "ALBERTO QUISPE JOSE DAVID", "final": "68", "observacion": "APROBADO"}, {"ru": "200088372", "ci": "14157290", "nombre": "ALCON QUISPE YACSON CRISTOBAL", "final": "71", "observacion": "APROBADO"}, {"ru": "200088664", "ci": "10025627", "nombre": "ALEJO GUTIERREZ JHON AMERICO", "final": "77", "observacion": "APROBADO"}, {"ru": "200088737", "ci": "13314561", "nombre": "ALEJO LIMACHI BERTHA ARACELY", "final": "77", "observacion": "APROBADO"}, {"ru": "200075242", "ci": "12391890", "nombre": "ALVAREZ SINCHE DORIS ESTHER", "final": "83", "observacion": "APROBADO"}, {"ru": "200088686", "ci": "9257169", "nombre": "ALVAREZ QUISBERT ABEL", "final": "81", "observacion": "APROBADO"}, {"ru": "200076165", "ci": "9915461", "nombre": "ANCASI KILLA MARIA ELIZABETH", "final": "76", "observacion": "APROBADO"}, {"ru": "200075473", "ci": "9192785", "nombre": "APAZA CONDORI MARIELA BLANCA", "final": "78", "observacion": "APROBADO"}, {"ru": "200088661", "ci": "13626392", "nombre": "APAZA LLANQUE NIRZA", "final": "80", "observacion": "APROBADO"}, {"ru": "200064741", "ci": "7003691", "nombre": "APAZA QUISPE ALISON DANIELA", "final": "64", "observacion": "APROBADO"}, {"ru": "200076113", "ci": "9162633", "nombre": "APAZA TORREZ LICETH ERIKA", "final": "81", "observacion": "APROBADO"}, {"ru": "200088605", "ci": "9189888", "nombre": "APAZA CALCINA CAROLINA", "final": "69", "observacion": "APROBADO"}, {"ru": "15000676", "ci": "9885258", "nombre": "APAZA CALCINA JUAN CARLOS", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200088912", "ci": "12860524", "nombre": "APAZA CORONEL JORGE LUIS", "final": "76", "observacion": "APROBADO"}, {"ru": "200076049", "ci": "13815204", "nombre": "APAZA HUASCO MERY YULIANA", "final": "76", "observacion": "APROBADO"}, {"ru": "200076230", "ci": "11089560", "nombre": "APAZA MAYTA YASID ABIGAIL", "final": "78", "observacion": "APROBADO"}, {"ru": "200076071", "ci": "10033176", "nombre": "APAZA QUISPE GLADYS", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200075282", "ci": "9976203", "nombre": "APAZA YANA IVAN DEYVID", "final": "78", "observacion": "APROBADO"}, {"ru": "200089609", "ci": "10080222", "nombre": "APAZA YUJRA KENNET FREDDY", "final": "80", "observacion": "APROBADO"}, {"ru": "200088627", "ci": "13371697", "nombre": "ARAOZ COAQUIRA HASLY MELANY", "final": "73", "observacion": "APROBADO"}, {"ru": "200042675", "ci": "9927606", "nombre": "ARNAO QUISPE RODRIGO", "final": "71", "observacion": "APROBADO"}, {"ru": "200088874", "ci": "9068546", "nombre": "ARO MAMANI CELIA", "final": "73", "observacion": "APROBADO"}, {"ru": "200088362", "ci": "14020835", "nombre": "AROATA PLATA MELANI", "final": "76", "observacion": "APROBADO"}, {"ru": "200088638", "ci": "9168161", "nombre": "ARUQUIPA LIMACHI ORLANDO", "final": "70", "observacion": "APROBADO"}, {"ru": "200088344", "ci": "9169071", "nombre": "ARUQUIPA CONDORI JHOSSELYN", "final": "75", "observacion": "APROBADO"}, {"ru": "200088655", "ci": "13276496", "nombre": "AVENDAÑO PEREZ MARY HELEN", "final": "78", "observacion": "APROBADO"}, {"ru": "200088819", "ci": "14677065", "nombre": "BARRETO SANTOS ISRAEL", "final": "70", "observacion": "APROBADO"}, {"ru": "200092252", "ci": "9135268", "nombre": "BAUTISTA CONDE ANTONY SERGIO", "final": "27", "observacion": "INHABILITADO"}, {"ru": "200065378", "ci": "10033994", "nombre": "BAUTISTA HUANQUIRI ELIZABETH", "final": "75", "observacion": "APROBADO"}, {"ru": "200055361", "ci": "12991140", "nombre": "BLANCO CRUZ CAMILA  ARIANA", "final": "72", "observacion": "APROBADO"}, {"ru": "200064789", "ci": "12927884", "nombre": "BLANCO CRUZ JAIRO ARON", "final": "64", "observacion": "APROBADO"}, {"ru": "200076152", "ci": "9193856", "nombre": "BONIFACIO COCHI SANDY YASMIN", "final": "77", "observacion": "APROBADO"}, {"ru": "200088938", "ci": "15092049", "nombre": "CABEZAS MAMANI YOBANI", "final": "81", "observacion": "APROBADO"}, {"ru": "200075317", "ci": "13025018", "nombre": "CACHI COLQUE JHOSELIN", "final": "80", "observacion": "APROBADO"}, {"ru": "200088666", "ci": "12928230", "nombre": "CAHUANA LOPEZ CONNY ROMINA", "final": "76", "observacion": "APROBADO"}, {"ru": "200076136", "ci": "12990205", "nombre": "CALCINA CONDORI RONALD", "final": "72", "observacion": "APROBADO"}, {"ru": "200088596", "ci": "14484758", "nombre": "CALDERON CHIPANA DILAN JULIO", "final": "87", "observacion": "APROBADO"}, {"ru": "200087917", "ci": "13630607", "nombre": "CALIZAYA BARRA KEVIN JHONNATAN", "final": "70", "observacion": "APROBADO"}, {"ru": "200075365", "ci": "9247123", "nombre": "CALLA NINACONDE MASHIEL", "final": "64", "observacion": "APROBADO"}, {"ru": "200087915", "ci": "14629596", "nombre": "CALLE BENITO GABRIELA ALEJANDRA", "final": "65", "observacion": "APROBADO"}, {"ru": "200066503", "ci": "13992699", "nombre": "CALLE COARITE MARIELA", "final": "79", "observacion": "APROBADO"}, {"ru": "200088595", "ci": "13317762", "nombre": "CALLISAYA CONDORI RONALD", "final": "83", "observacion": "APROBADO"}, {"ru": "200088241", "ci": "14400392", "nombre": "CALLISAYA ACERO EDDY IVAN", "final": "81", "observacion": "APROBADO"}, {"ru": "200088164", "ci": "10071921", "nombre": "CALLISAYA VARGAS NAYDE", "final": "77", "observacion": "APROBADO"}, {"ru": "200076866", "ci": "12957048", "nombre": "CAMA CEREZO YUDITH VANESA", "final": "76", "observacion": "APROBADO"}, {"ru": "200095163", "ci": "E-17698374", "nombre": "CAMA MAMANI YENIFER MIRIAM", "final": "61", "observacion": "APROBADO"}, {"ru": "200088071", "ci": "13796826", "nombre": "CANAVIRI KALAMANI WILDER  JHOEL", "final": "78", "observacion": "APROBADO"}, {"ru": "200075381", "ci": "13630068", "nombre": "CANAZA YUJRA MELANY ARACELY", "final": "70", "observacion": "APROBADO"}, {"ru": "200088376", "ci": "9133311", "nombre": "CANAZA MAMANI ROBERT LUIGUI", "final": "79", "observacion": "APROBADO"}, {"ru": "200088847", "ci": "E-17587521", "nombre": "CAÑAZACA CAÑAZACA MIJAEL SALVADOR", "final": "84", "observacion": "APROBADO"}, {"ru": "200076070", "ci": "6765824", "nombre": "CARLO OCHOA NATALY", "final": "77", "observacion": "APROBADO"}, {"ru": "200092367", "ci": "7097600", "nombre": "CARRASCO CABALLERO MAYRA GUELY", "final": "77", "observacion": "APROBADO"}, {"ru": "200088660", "ci": "12422661", "nombre": "CASAS MOYA ANA LIZETH", "final": "74", "observacion": "APROBADO"}, {"ru": "200088478", "ci": "10920382", "nombre": "CAYLLAGUA ARENAS CIELO SILVIA", "final": "64", "observacion": "APROBADO"}, {"ru": "200064695", "ci": "10076723", "nombre": "CHACON CALLISAYA LELANY", "final": "75", "observacion": "APROBADO"}, {"ru": "200077102", "ci": "E-11653531", "nombre": "CHALCO QUISPE CRISTIAN FERNANDO", "final": "78", "observacion": "APROBADO"}, {"ru": "12002730", "ci": "9987334", "nombre": "CHALLCO QUISPE VALERIANA", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200075271", "ci": "10070335", "nombre": "CHAMBI CHAVEZ JOEL EDSON", "final": "72", "observacion": "APROBADO"}, {"ru": "200088677", "ci": "12892563", "nombre": "CHAMPANI CONDORI JHOJAN IVER", "final": "79", "observacion": "APROBADO"}, {"ru": "200088433", "ci": "13732479", "nombre": "CHARCA VALENCIA ALISON CELENY", "final": "72", "observacion": "APROBADO"}, {"ru": "200088650", "ci": "12768707", "nombre": "CHICHINCA CONDORI CRISTIAN", "final": "81", "observacion": "APROBADO"}, {"ru": "200088015", "ci": "9223581", "nombre": "CHOQUE ARENA ESTRELLA GRECIA", "final": "70", "observacion": "APROBADO"}, {"ru": "200088301", "ci": "10028884", "nombre": "CHOQUE BARRA HERNAN", "final": "67", "observacion": "APROBADO"}, {"ru": "200075970", "ci": "14451564", "nombre": "CHOQUE CALLISAYA JHANETT WENDY", "final": "76", "observacion": "APROBADO"}, {"ru": "200043245", "ci": "9118020", "nombre": "CHOQUE CALLE VIRGINIA SHARLIN", "final": "67", "observacion": "APROBADO"}, {"ru": "200075386", "ci": "10062100", "nombre": "CHOQUE CUSIQUISPE RODRIGO", "final": "82", "observacion": "APROBADO"}, {"ru": "200075387", "ci": "12703266", "nombre": "CHOQUE CUSIQUISPE ROYER", "final": "68", "observacion": "APROBADO"}, {"ru": "200076503", "ci": "7893049", "nombre": "CHOQUE FLORES MAYRA VANESSA", "final": "74", "observacion": "APROBADO"}, {"ru": "200076172", "ci": "10080333", "nombre": "CHOQUEHUANCA LIZARAZU ROY ABEL", "final": "76", "observacion": "APROBADO"}, {"ru": "200088218", "ci": "13734224", "nombre": "CHOQUEHUANCA MAMANI SARAI", "final": "68", "observacion": "APROBADO"}, {"ru": "200064924", "ci": "8330874", "nombre": "CHOQUEHUANCA SAIRE DENILSON FACUNDO", "final": "78", "observacion": "APROBADO"}, {"ru": "200088789", "ci": "9131470", "nombre": "CHOQUETARQUI MAMANI LUIS JOSE", "final": "72", "observacion": "APROBADO"}, {"ru": "200088740", "ci": "15940426", "nombre": "CHOQUETARQUI GOMEZ DIEGO", "final": "78", "observacion": "APROBADO"}, {"ru": "5727", "ci": "6746649", "nombre": "CHUQUIMIA APAZA ZULEMA MARIOLA", "final": "75", "observacion": "APROBADO"}, {"ru": "200077642", "ci": "10906894", "nombre": "CHUQUIMIA CANAZA JOSE MIGUEL", "final": "77", "observacion": "APROBADO"}, {"ru": "200092250", "ci": "9101130", "nombre": "CHUQUIMIA LIMACHI GABRIELA ISBIETA", "final": "75", "observacion": "APROBADO"}, {"ru": "200077507", "ci": "9168482", "nombre": "CHUQUIMIA CALLISAYA DARLYN MARIANA", "final": "83", "observacion": "APROBADO"}, {"ru": "200076204", "ci": "13570948", "nombre": "CHURATA ALIAGA YESSICA", "final": "71", "observacion": "APROBADO"}, {"ru": "200088905", "ci": "E-17511570", "nombre": "COILA HUARICALLO DAYHAN KINVERLY", "final": "75", "observacion": "APROBADO"}, {"ru": "200075243", "ci": "10096451", "nombre": "COLOMA GUTIERREZ NOEMI STEFANY", "final": "68", "observacion": "APROBADO"}, {"ru": "200089155", "ci": "12797877", "nombre": "COLQUE ESPEJO JHOEL EDDY", "final": "78", "observacion": "APROBADO"}, {"ru": "200075259", "ci": "9957157", "nombre": "COLQUE RAMIREZ JUDITH ANAHI", "final": "74", "observacion": "APROBADO"}, {"ru": "200064707", "ci": "10075541", "nombre": "COLQUE CHAMBI ELMER", "final": "61", "observacion": "APROBADO"}, {"ru": "200088630", "ci": "13149664", "nombre": "COLQUE COLQUE JHOEL", "final": "95", "observacion": "APROBADO"}, {"ru": "200075731", "ci": "13961034", "nombre": "CONDE LAURA YESSICA", "final": "86", "observacion": "APROBADO"}, {"ru": "200088181", "ci": "13872692", "nombre": "CONDE MAMANI VILMA RUFINA", "final": "86", "observacion": "APROBADO"}, {"ru": "200065325", "ci": "10032283", "nombre": "CONDORI CALLE AYLIN", "final": "77", "observacion": "APROBADO"}, {"ru": "200075315", "ci": "13021929", "nombre": "CONDORI CONDORI DAYANA", "final": "84", "observacion": "APROBADO"}, {"ru": "200044829", "ci": "10026598", "nombre": "CONDORI CONDORI WILMER", "final": "70", "observacion": "APROBADO"}, {"ru": "200075289", "ci": "9929545", "nombre": "CONDORI HUAYCHO NATHALY KEILA", "final": "72", "observacion": "APROBADO"}, {"ru": "200088472", "ci": "9100439", "nombre": "CONDORI JURADO KAREN VANESSA", "final": "78", "observacion": "APROBADO"}, {"ru": "200079437", "ci": "14124436", "nombre": "CONDORI MAMANI ANA ALEJANDRA", "final": "80", "observacion": "APROBADO"}, {"ru": "200088308", "ci": "9950340", "nombre": "CONDORI MAMANI ELVIRA", "final": "75", "observacion": "APROBADO"}, {"ru": "200075283", "ci": "7015967", "nombre": "CONDORI MAMANI HENRY BRAYAN", "final": "69", "observacion": "APROBADO"}, {"ru": "200077106", "ci": "10022719", "nombre": "CONDORI RAMOS MARITZA", "final": "71", "observacion": "APROBADO"}, {"ru": "200068727", "ci": "13409168", "nombre": "CONDORI TICONA OLIVER MAURICIO", "final": "57", "observacion": "APROBADO"}, {"ru": "200088671", "ci": "14358579", "nombre": "CONDORI TORREZ EZEQUIEL", "final": "81", "observacion": "APROBADO"}, {"ru": "200087913", "ci": "14155479", "nombre": "CONDORI APAZA RODRIGO GERMAN", "final": "84", "observacion": "APROBADO"}, {"ru": "200075346", "ci": "14155327", "nombre": "CONDORI BAUTISTA ROCIO", "final": "81", "observacion": "APROBADO"}, {"ru": "200088626", "ci": "13797451", "nombre": "CONDORI CHAVEZ RUTH FIMA", "final": "67", "observacion": "APROBADO"}, {"ru": "200076107", "ci": "12636042", "nombre": "CONDORI CHOQUE CRISTIAN", "final": "77", "observacion": "APROBADO"}, {"ru": "200029719", "ci": "10063218", "nombre": "CONDORI CONDORI ROSALINDA MELIZA", "final": "63", "observacion": "APROBADO"}, {"ru": "200088945", "ci": "6993182", "nombre": "CONDORI MAMANI JOSE LUIS", "final": "78", "observacion": "APROBADO"}, {"ru": "200075358", "ci": "14185798", "nombre": "CONDORI MAYTA DANER", "final": "80", "observacion": "APROBADO"}, {"ru": "200088901", "ci": "E-17589523", "nombre": "CONDORI OCHOA PILAR GABRIELA", "final": "88", "observacion": "APROBADO"}, {"ru": "200089492", "ci": "12641366", "nombre": "CONDORI TITO ADALID STANLEY", "final": "85", "observacion": "APROBADO"}, {"ru": "200065323", "ci": "9247016", "nombre": "CONDORI YUJRA FIDELIA", "final": "76", "observacion": "APROBADO"}, {"ru": "200064700", "ci": "14449059", "nombre": "CONDORI YUJRA GLORIA", "final": "80", "observacion": "APROBADO"}, {"ru": "200075529", "ci": "10098555", "nombre": "CONTRERAS MACHACA EDITH", "final": "68", "observacion": "APROBADO"}, {"ru": "200086291", "ci": "13848610", "nombre": "COPA CHOQUE JHESSICA", "final": "71", "observacion": "APROBADO"}, {"ru": "200088717", "ci": "7013052", "nombre": "CORO CASSAS JASON ISRAEL", "final": "64", "observacion": "APROBADO"}, {"ru": "200075976", "ci": "13734613", "nombre": "CRUZ ALBIS MAYLI", "final": "78", "observacion": "APROBADO"}, {"ru": "200093651", "ci": "13992385", "nombre": "CRUZ FLORES ALEXANDER", "final": "66", "observacion": "APROBADO"}, {"ru": "200088978", "ci": "13499839", "nombre": "CRUZ QUISPE IVAN", "final": "67", "observacion": "APROBADO"}, {"ru": "200089424", "ci": "11097965", "nombre": "CUBA LLUSCO DANIEL", "final": "68", "observacion": "APROBADO"}, {"ru": "200088625", "ci": "8677630", "nombre": "CUEVAS PEREZ ARIEL", "final": "76", "observacion": "APROBADO"}, {"ru": "200075547", "ci": "14068150", "nombre": "CUTILI MAMANI EDGAR FELIPE", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200075309", "ci": "10030193", "nombre": "DAZA POMA FLOR KAREN", "final": "68", "observacion": "APROBADO"}, {"ru": "200088917", "ci": "6857179", "nombre": "ERGUETA CANO JHAMIL", "final": "76", "observacion": "APROBADO"}, {"ru": "200088953", "ci": "10069169", "nombre": "ESCOBAR ICHUTA MIGUEL FRANCO", "final": "69", "observacion": "APROBADO"}, {"ru": "200010728", "ci": "8337331", "nombre": "ESPEJO TORREZ EDITH CYNTHIA", "final": "70", "observacion": "APROBADO"}, {"ru": "200088754", "ci": "9908734", "nombre": "ESPINOZA RIVAS MANFRED ROBERTO", "final": "78", "observacion": "APROBADO"}, {"ru": "200075298", "ci": "13813505", "nombre": "ESPINOZA ARGOLLO VANESSA", "final": "9", "observacion": "INHABILITADO"}, {"ru": "200076114", "ci": "13873316", "nombre": "ESPINOZA COLQUE HELEN", "final": "79", "observacion": "APROBADO"}, {"ru": "200088072", "ci": "9219798", "nombre": "FACIO JIMENEZ DEYMAR RONALD", "final": "82", "observacion": "APROBADO"}, {"ru": "200088175", "ci": "14939861", "nombre": "FERNANDEZ PACSI NEIDA", "final": "80", "observacion": "APROBADO"}, {"ru": "200038693", "ci": "9242333", "nombre": "FERNANDEZ CACHI JENNY MARLENY", "final": "72", "observacion": "APROBADO"}, {"ru": "200076047", "ci": "12734283", "nombre": "FLORES CHOQUE FABIOLA CLAUDIA", "final": "81", "observacion": "APROBADO"}, {"ru": "200075973", "ci": "12956148", "nombre": "FLORES MAMANI LIZETH", "final": "64", "observacion": "APROBADO"}, {"ru": "200092167", "ci": "14792977", "nombre": "FLORES PUCHO FABIANA PAOLA", "final": "75", "observacion": "APROBADO"}, {"ru": "200088402", "ci": "14020821", "nombre": "FLORES QUISPE LUZ HELEN", "final": "72", "observacion": "APROBADO"}, {"ru": "200088105", "ci": "9953238", "nombre": "FLORES VEGA ROLY AUSBERTO", "final": "63", "observacion": "APROBADO"}, {"ru": "200088326", "ci": "9873955", "nombre": "FLORES CHALLCO KELIN VALENTINA", "final": "74", "observacion": "APROBADO"}, {"ru": "200089788", "ci": "10922221", "nombre": "FLORES CHOQUEHUANCA WARA MAYERLIN", "final": "74", "observacion": "APROBADO"}, {"ru": "200070325", "ci": "14154717", "nombre": "FLORES CONDORI RODRIGO JAVIER", "final": "76", "observacion": "APROBADO"}, {"ru": "200088692", "ci": "11070724", "nombre": "FLORES COPA ARACELY", "final": "86", "observacion": "APROBADO"}, {"ru": "200092459", "ci": "10905327", "nombre": "FLORES QUISPE MARGOT MONICA", "final": "83", "observacion": "APROBADO"}, {"ru": "200088958", "ci": "12637466", "nombre": "FLORES QUISPE WARA  ANAHI", "final": "82", "observacion": "APROBADO"}, {"ru": "200088658", "ci": "12830252", "nombre": "GOMEZ QUEQUEJANA ESTHER", "final": "79", "observacion": "APROBADO"}, {"ru": "10034998", "ci": "4298081", "nombre": "GONZA QUISPE JULIO CESAR", "final": "7", "observacion": "INHABILITADO"}, {"ru": "200076076", "ci": "9124550", "nombre": "GUERRA TAQUICHIRI BRISSA NATALY", "final": "68", "observacion": "APROBADO"}, {"ru": "200065517", "ci": "10076970", "nombre": "GUTIERREZ PAREDES ESTEFANNY", "final": "71", "observacion": "APROBADO"}, {"ru": "200064767", "ci": "9163319", "nombre": "GUTIERREZ QUISPE JHENRY", "final": "72", "observacion": "APROBADO"}, {"ru": "200088624", "ci": "12831901", "nombre": "GUTIERREZ VELASQUEZ LUIS ALFREDO", "final": "76", "observacion": "APROBADO"}, {"ru": "200088845", "ci": "e-17599662", "nombre": "GUZMAN MAMANI LEONEL VIDAL", "final": "83", "observacion": "APROBADO"}, {"ru": "200088745", "ci": "9997566", "nombre": "GUZMAN QUESO XIMENA", "final": "70", "observacion": "APROBADO"}, {"ru": "200075313", "ci": "14417071", "nombre": "HIDALGO MAMANI IVAN GONZALO", "final": "63", "observacion": "APROBADO"}, {"ru": "200064998", "ci": "8302167", "nombre": "HUANACO FLORES JUAN CARLOS", "final": "3", "observacion": "INHABILITADO"}, {"ru": "200075237", "ci": "13150899", "nombre": "HUANCA AJNO WARA", "final": "80", "observacion": "APROBADO"}, {"ru": "200088747", "ci": "13851187", "nombre": "HUANCA HUANACO DAMARIS RAQUEL", "final": "63", "observacion": "APROBADO"}, {"ru": "200088603", "ci": "10071259", "nombre": "HUANCA QUISPE ALAN DANIEL", "final": "70", "observacion": "APROBADO"}, {"ru": "200088635", "ci": "12365066", "nombre": "HUANCA SARCO YANELI SILVANA", "final": "74", "observacion": "APROBADO"}, {"ru": "200076153", "ci": "10092611", "nombre": "HUANCA BAPTISTA ALDAIR YASMANY", "final": "81", "observacion": "APROBADO"}, {"ru": "200064906", "ci": "9109730", "nombre": "HUANCA HUANCA RUBEN", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200079539", "ci": "E-11653122", "nombre": "HUARACHA CCALLO EDU JAERSINHO", "final": "74", "observacion": "APROBADO"}, {"ru": "200088067", "ci": "12637406", "nombre": "HUAYHUA MAMANI MIRIAM", "final": "78", "observacion": "APROBADO"}, {"ru": "200088325", "ci": "14782591", "nombre": "HUITO CRUZ BELINDA", "final": "81", "observacion": "APROBADO"}, {"ru": "200087715", "ci": "13790877", "nombre": "JULIAN PAYE PAOLA", "final": "74", "observacion": "APROBADO"}, {"ru": "200019455", "ci": "9931536", "nombre": "JULIAN CHURATA PEDRO RONALD", "final": "72", "observacion": "APROBADO"}, {"ru": "200088734", "ci": "9916059", "nombre": "LAMPA LAURA NOEMI", "final": "78", "observacion": "APROBADO"}, {"ru": "200088767", "ci": "12959031", "nombre": "LARUTA ARUQUIPA GROVER", "final": "79", "observacion": "APROBADO"}, {"ru": "200088941", "ci": "14738341", "nombre": "LECOÑA YUJRA JHON AMILKAR", "final": "77", "observacion": "APROBADO"}, {"ru": "200088653", "ci": "14483024", "nombre": "LIMACHI CHOQUE DIEGO", "final": "79", "observacion": "APROBADO"}, {"ru": "200075506", "ci": "12926170", "nombre": "LIMACHI CALLISAYA JASMIN REYNA", "final": "75", "observacion": "APROBADO"}, {"ru": "200077465", "ci": "15437174", "nombre": "LIMACHI LAURA ANABELY", "final": "75", "observacion": "APROBADO"}, {"ru": "200052640", "ci": "8426924", "nombre": "LIMACHI NINA KAROLAEN", "final": "66", "observacion": "APROBADO"}, {"ru": "200067926", "ci": "12577097", "nombre": "LIMACHI QUENALLATA DANY VEIMAR", "final": "71", "observacion": "APROBADO"}, {"ru": "200088117", "ci": "14822405", "nombre": "LIMACHI VELASCO JASMIN CRISTAL", "final": "71", "observacion": "APROBADO"}, {"ru": "200087573", "ci": "10096482", "nombre": "LINARES CORDERO ADRIANA", "final": "85", "observacion": "APROBADO"}, {"ru": "200088875", "ci": "E-17592388", "nombre": "LIPA MIRANDA JEHAMPIER JOHACIM", "final": "78", "observacion": "APROBADO"}, {"ru": "200075515", "ci": "9977757", "nombre": "LIPE CALLISAYA RUTH", "final": "86", "observacion": "APROBADO"}, {"ru": "200064772", "ci": "10070520", "nombre": "LIPE RAMOS MARIA BELEN", "final": "81", "observacion": "APROBADO"}, {"ru": "200092208", "ci": "13626610", "nombre": "LLUYTO TARQUI ELIN JESSICA", "final": "73", "observacion": "APROBADO"}, {"ru": "200088695", "ci": "13248022", "nombre": "LOZA DAZA ANGELA ARACELY", "final": "77", "observacion": "APROBADO"}, {"ru": "200088316", "ci": "15151933", "nombre": "LOZA CONDORI MELANY", "final": "80", "observacion": "APROBADO"}, {"ru": "200064694", "ci": "10630117", "nombre": "LOZA ISIDRO NAYRA CELESTE", "final": "82", "observacion": "APROBADO"}, {"ru": "200088783", "ci": "13439785", "nombre": "LUIN LUCANA VIANNY", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200092228", "ci": "13249364", "nombre": "LUNA ESPINOZA JUAN DAVID", "final": "71", "observacion": "APROBADO"}, {"ru": "200088877", "ci": "7074564", "nombre": "LUQUE ESPINAL ANAHI", "final": "75", "observacion": "APROBADO"}, {"ru": "200087902", "ci": "8376856", "nombre": "LUQUE TANCARA ÁLVARO WILLY", "final": "81", "observacion": "APROBADO"}, {"ru": "200088871", "ci": "E-17593888", "nombre": "MACHACA APAZA JOSE CARLOS", "final": "66", "observacion": "APROBADO"}, {"ru": "200075600", "ci": "6187722", "nombre": "MÁLAGA SOSA SHAIEL LINDSAY VIANNEY", "final": "63", "observacion": "APROBADO"}, {"ru": "200088393", "ci": "13696698", "nombre": "MAMANI ALARCON CRISTHIAN ALVARO", "final": "80", "observacion": "APROBADO"}, {"ru": "200088621", "ci": "12924636", "nombre": "MAMANI APAZA ESMERALDA", "final": "80", "observacion": "APROBADO"}, {"ru": "200076126", "ci": "13755160", "nombre": "MAMANI ARANA MASSIEL AKEMI", "final": "79", "observacion": "APROBADO"}, {"ru": "200088343", "ci": "15107236", "nombre": "MAMANI CAPO ANGELES", "final": "83", "observacion": "APROBADO"}, {"ru": "200076033", "ci": "15220463", "nombre": "MAMANI HUANCA DANIEL OLIVERTH", "final": "67", "observacion": "APROBADO"}, {"ru": "200088646", "ci": "11070192", "nombre": "MAMANI MAMANI JUAN JOSE", "final": "78", "observacion": "APROBADO"}, {"ru": "200088395", "ci": "13381822", "nombre": "MAMANI MANUEL MARCO ANTONIO", "final": "78", "observacion": "APROBADO"}, {"ru": "200088066", "ci": "13644487", "nombre": "MAMANI MEDRANO KAREN", "final": "79", "observacion": "APROBADO"}, {"ru": "200001269", "ci": "12511223", "nombre": "MAMANI MENDOZA ERICK MOISES", "final": "70", "observacion": "APROBADO"}, {"ru": "200076064", "ci": "8404415", "nombre": "MAMANI RAMOS HENRY", "final": "73", "observacion": "APROBADO"}, {"ru": "200076108", "ci": "11079166", "nombre": "MAMANI TONCONI ELIAZER ALEXIS", "final": "70", "observacion": "APROBADO"}, {"ru": "200094079", "ci": "E-11643740", "nombre": "MAMANI APAZA JOHN STEVEN", "final": "76", "observacion": "APROBADO"}, {"ru": "200064651", "ci": "8651511", "nombre": "MAMANI BARRIENTOS JHOSELYN DARLA", "final": "86", "observacion": "APROBADO"}, {"ru": "200088725", "ci": "9205047", "nombre": "MAMANI CALANI LUZ DANIELA", "final": "64", "observacion": "APROBADO"}, {"ru": "200075286", "ci": "13212302", "nombre": "MAMANI CONDORI XIMENA", "final": "86", "observacion": "APROBADO"}, {"ru": "200088600", "ci": "16495500", "nombre": "MAMANI LAURA MIGUEL", "final": "79", "observacion": "APROBADO"}, {"ru": "200088080", "ci": "9244859", "nombre": "MAMANI LLIFUTA IVAN", "final": "85", "observacion": "APROBADO"}, {"ru": "200053883", "ci": "10078283", "nombre": "MAMANI MAMANI ANA LIZBETH", "final": "80", "observacion": "APROBADO"}, {"ru": "200077137", "ci": "13828296", "nombre": "MAMANI MAMANI DEYVIS JUAN", "final": "71", "observacion": "APROBADO"}, {"ru": "200052696", "ci": "12635845", "nombre": "MAMANI MAYTA RAY ALFREDO", "final": "46", "observacion": "2º TURNO"}, {"ru": "200088601", "ci": "6977278", "nombre": "MAMANI QUENALLATA ADALIT", "final": "70", "observacion": "APROBADO"}, {"ru": "200076117", "ci": "14423791", "nombre": "MAMANI QUISPE KAMILA KELLY", "final": "69", "observacion": "APROBADO"}, {"ru": "200075272", "ci": "12957488", "nombre": "MAMANI SAMO XIMENA", "final": "68", "observacion": "APROBADO"}, {"ru": "200088208", "ci": "12544258", "nombre": "MAMANI TINTAYA BERNABE JUNIOR", "final": "83", "observacion": "APROBADO"}, {"ru": "200092253", "ci": "12891524", "nombre": "MAMANI YANA RACIEL ORIANA", "final": "79", "observacion": "APROBADO"}, {"ru": "200078522", "ci": "10077872", "nombre": "MAQUERA OVIEDO JONATHAN SAUL", "final": "71", "observacion": "APROBADO"}, {"ru": "200088103", "ci": "6802841", "nombre": "MAQUERA TICONA MARLENY", "final": "74", "observacion": "APROBADO"}, {"ru": "200087757", "ci": "14529841", "nombre": "MARCA ZARATE YAMILEE ROSSIO", "final": "71", "observacion": "APROBADO"}, {"ru": "200092687", "ci": "7333941", "nombre": "MARTINEZ VEGA CLAUDIA ANDREA", "final": "82", "observacion": "APROBADO"}, {"ru": "200088999", "ci": "12896501", "nombre": "MASCO ARUQUIPA MAGDIEL NELSON", "final": "64", "observacion": "APROBADO"}, {"ru": "200088248", "ci": "13696615", "nombre": "MAYTA ZAPANA YOJHAN REINER", "final": "77", "observacion": "APROBADO"}, {"ru": "200052689", "ci": "13308327", "nombre": "MAYTA MAMANI EVER", "final": "69", "observacion": "APROBADO"}, {"ru": "200088731", "ci": "7056231", "nombre": "MEJIA GOMEZ ORLANDO APOLO", "final": "72", "observacion": "APROBADO"}, {"ru": "200090123", "ci": "8444918", "nombre": "MENDOZA PERALTA YULIANA CIELO", "final": "80", "observacion": "APROBADO"}, {"ru": "200064808", "ci": "6887248", "nombre": "MOLINA FLORES MAGDALENA", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200028555", "ci": "6062604", "nombre": "MOLLERICONA LAURA YARMILA LISSETH", "final": "68", "observacion": "APROBADO"}, {"ru": "8002436", "ci": "2410748", "nombre": "MOLLO MARTINEZ VICTORIA", "final": "55", "observacion": "APROBADO"}, {"ru": "200088440", "ci": "14416897", "nombre": "MOLLO CHAVEZ JOSUE IGNACIO", "final": "71", "observacion": "APROBADO"}, {"ru": "200087587", "ci": "12865170", "nombre": "MONTIEL CONDORI VANESSA", "final": "69", "observacion": "APROBADO"}, {"ru": "200087659", "ci": "12511359", "nombre": "MULLISACA MAMANI MARCO ANTONIO", "final": "65", "observacion": "APROBADO"}, {"ru": "200057862", "ci": "9177808", "nombre": "NATTE OYE JULIA", "final": "67", "observacion": "APROBADO"}, {"ru": "200076111", "ci": "14180391", "nombre": "NINA LECOÑA DAMARIS BELEN", "final": "61", "observacion": "APROBADO"}, {"ru": "200054212", "ci": "9911136", "nombre": "NINA APAZA MICHEL ASLIN", "final": "5", "observacion": "INHABILITADO"}, {"ru": "200010479", "ci": "11545635", "nombre": "NINACHOQUE QUISPE RODRIGO", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200076467", "ci": "10087657", "nombre": "NINAJA LUQUE PAMELA", "final": "68", "observacion": "APROBADO"}, {"ru": "200088852", "ci": "14124153", "nombre": "NOGUERA MACHACA KEVIN  SAUL", "final": "76", "observacion": "APROBADO"}, {"ru": "200065316", "ci": "12571680", "nombre": "OJEDA MAMANI DAYANA JHESICA", "final": "0", "observacion": "INHABILITADO"}, {"ru": "200075345", "ci": "9946702", "nombre": "OSKO MAMANI NAYLA GABRIELA", "final": "82", "observacion": "APROBADO"}, {"ru": "200065302", "ci": "9968530", "nombre": "PACHECO CALLE NILDA ROXANA", "final": "82", "observacion": "APROBADO"}, {"ru": "200075537", "ci": "11060458", "nombre": "PACO MAMANI ALEX JONATAN", "final": "74", "observacion": "APROBADO"}, {"ru": "200089643", "ci": "9918129", "nombre": "PACO AVENDAÑO JOSE ALEJANDRO", "final": "69", "observacion": "APROBADO"}, {"ru": "200075281", "ci": "13212587", "nombre": "PACO TARQUI SILVIA", "final": "82", "observacion": "APROBADO"}, {"ru": "200087944", "ci": "12424668", "nombre": "PAILLO QUISPE JOSEPH ARIEL", "final": "75", "observacion": "APROBADO"}, {"ru": "200088763", "ci": "9960079", "nombre": "PAJSI CALLISAYA YESELY", "final": "78", "observacion": "APROBADO"}, {"ru": "200076624", "ci": "10928758", "nombre": "PALOMINO ALVAREZ KEVIN ANDRE", "final": "80", "observacion": "APROBADO"}, {"ru": "200092689", "ci": "13603992", "nombre": "PAREDES COILLO ELMER", "final": "73", "observacion": "APROBADO"}, {"ru": "200064775", "ci": "8435938", "nombre": "PARRAGA LOPEZ GABRIELA", "final": "76", "observacion": "APROBADO"}, {"ru": "200087571", "ci": "10066604", "nombre": "PATTY CALLISAYA JHEANETH MARIBEL", "final": "70", "observacion": "APROBADO"}, {"ru": "200088631", "ci": "14738917", "nombre": "PATZI GUARACHI ALIZON CADIA", "final": "75", "observacion": "APROBADO"}, {"ru": "200076074", "ci": "9223012", "nombre": "PATZI LINO NICOL VANIA", "final": "77", "observacion": "APROBADO"}, {"ru": "200064781", "ci": "13147684", "nombre": "PAYLLO CALLE STEVEN MISAEL", "final": "81", "observacion": "APROBADO"}, {"ru": "200075333", "ci": "16288389", "nombre": "PERALES MOLLERICONA MARISOL", "final": "73", "observacion": "APROBADO"}, {"ru": "200076031", "ci": "9920128", "nombre": "POLO MARUPA ISRAEL OSVALDO", "final": "68", "observacion": "APROBADO"}, {"ru": "200000462", "ci": "10934586", "nombre": "POMA MAMANI LUIS", "final": "74", "observacion": "APROBADO"}, {"ru": "200088823", "ci": "12701318", "nombre": "POMA RODRIGUEZ JHON DANIEL", "final": "67", "observacion": "APROBADO"}, {"ru": "200088730", "ci": "11083127", "nombre": "QUENTA SUNTURA JUAN JOSE", "final": "77", "observacion": "APROBADO"}, {"ru": "200089001", "ci": "9938191", "nombre": "QUINO MAIDANA ANGELES ROXANA", "final": "79", "observacion": "APROBADO"}, {"ru": "200087918", "ci": "10099078", "nombre": "QUIÑONES COA ALBA LIGIA", "final": "79", "observacion": "APROBADO"}, {"ru": "200088657", "ci": "13084875", "nombre": "QUIRHUA QUISBERT MARILUZ", "final": "76", "observacion": "APROBADO"}, {"ru": "200065297", "ci": "12542612", "nombre": "QUISBERT ARCE ODALIS BELEN", "final": "67", "observacion": "APROBADO"}, {"ru": "200088682", "ci": "10086435", "nombre": "QUISPE AJATA GISELA", "final": "77", "observacion": "APROBADO"}, {"ru": "200088304", "ci": "13435607", "nombre": "QUISPE ALANOCA ALAN MAYCOL", "final": "70", "observacion": "APROBADO"}, {"ru": "200051993", "ci": "12988532", "nombre": "QUISPE COLQUEHUANCA MARCIA", "final": "76", "observacion": "APROBADO"}, {"ru": "200076301", "ci": "9996794", "nombre": "QUISPE CONDORI DIRZA", "final": "75", "observacion": "APROBADO"}, {"ru": "200076179", "ci": "14555597", "nombre": "QUISPE CORNEJO GUADALUPE NIROSLAVA", "final": "72", "observacion": "APROBADO"}, {"ru": "200088762", "ci": "10091424", "nombre": "QUISPE FLORES JUDITH FRANCINIA", "final": "77", "observacion": "APROBADO"}, {"ru": "200088081", "ci": "11090507", "nombre": "QUISPE MACHACA VICTOR ALVARO", "final": "72", "observacion": "APROBADO"}, {"ru": "200088374", "ci": "10072234", "nombre": "QUISPE MAMANI JESSICA NATALY", "final": "78", "observacion": "APROBADO"}, {"ru": "200076103", "ci": "11060536", "nombre": "QUISPE MORAN MASHIEL", "final": "68", "observacion": "APROBADO"}, {"ru": "200088608", "ci": "13631566", "nombre": "QUISPE QUISPE RUBEN", "final": "78", "observacion": "APROBADO"}, {"ru": "200088768", "ci": "13797101", "nombre": "QUISPE VARGAS WILDER", "final": "65", "observacion": "APROBADO"}, {"ru": "200065584", "ci": "12638371", "nombre": "QUISPE ALANOCA BARBARA JASIEL", "final": "76", "observacion": "APROBADO"}, {"ru": "200076051", "ci": "9102116", "nombre": "QUISPE CALLISAYA SILVIA", "final": "73", "observacion": "APROBADO"}, {"ru": "200088735", "ci": "12539952", "nombre": "QUISPE CONDORI MARLENE", "final": "84", "observacion": "APROBADO"}, {"ru": "200088811", "ci": "14042125", "nombre": "QUISPE ILLANES OLIVER RIMER", "final": "77", "observacion": "APROBADO"}, {"ru": "200065593", "ci": "13741003", "nombre": "QUISPE LIMACHI JUAN RODRIGO", "final": "69", "observacion": "APROBADO"}, {"ru": "200087661", "ci": "10033682", "nombre": "QUISPE MAMANI CRISTHIAN", "final": "86", "observacion": "APROBADO"}, {"ru": "200093836", "ci": "E-17643216", "nombre": "QUISPE QUISPE OMAR ESTEBAN", "final": "86", "observacion": "APROBADO"}, {"ru": "200040729", "ci": "13605721", "nombre": "QUISPE TOLA JUDITH", "final": "4", "observacion": "INHABILITADO"}, {"ru": "200088078", "ci": "9218629", "nombre": "QUISPE VARGAS THAIS", "final": "79", "observacion": "APROBADO"}, {"ru": "200076157", "ci": "9886940", "nombre": "QUISPE YUJRA JHONZMAR", "final": "80", "observacion": "APROBADO"}, {"ru": "200087590", "ci": "9998175", "nombre": "QUISPE YUJRA YOHEL", "final": "82", "observacion": "APROBADO"}, {"ru": "200088109", "ci": "11079703", "nombre": "RAMOS MAMANI NATHALY DAYANA", "final": "76", "observacion": "APROBADO"}, {"ru": "200064886", "ci": "9154635", "nombre": "RODRIGUEZ CHUQUIMIA WENDY MARCELA", "final": "70", "observacion": "APROBADO"}, {"ru": "200086771", "ci": "10032286", "nombre": "RODRIGUEZ FLORES JHEFERSON PIERO", "final": "77", "observacion": "APROBADO"}, {"ru": "200077007", "ci": "12988655", "nombre": "RODRIGUEZ ALANES JOSTEIN WILLIAM", "final": "64", "observacion": "APROBADO"}, {"ru": "200076226", "ci": "11097349", "nombre": "ROMERO GUTIERREZ CENIA", "final": "62", "observacion": "APROBADO"}, {"ru": "200088640", "ci": "12894481", "nombre": "ROMERO CANAZA CRISTIAN", "final": "73", "observacion": "APROBADO"}, {"ru": "200052725", "ci": "11088229", "nombre": "SAAVEDRA LLANQUI NOEMI RAQUEL", "final": "64", "observacion": "APROBADO"}, {"ru": "200088623", "ci": "13493961", "nombre": "SALGADO CACHI SARA ELIZABETH", "final": "80", "observacion": "APROBADO"}, {"ru": "200077996", "ci": "9062484", "nombre": "SANGA ALANOCA ALVARO", "final": "71", "observacion": "APROBADO"}, {"ru": "200088619", "ci": "13083525", "nombre": "SEA ALVARADO NEYLA ABIGAIL", "final": "77", "observacion": "APROBADO"}, {"ru": "200076002", "ci": "15065381", "nombre": "SILVA PARI ROSYMAR", "final": "81", "observacion": "APROBADO"}, {"ru": "200088691", "ci": "14617473", "nombre": "SIRPA MENDOZA CARLOS FERNANDO", "final": "72", "observacion": "APROBADO"}, {"ru": "200064664", "ci": "9981476", "nombre": "SORIA CHOQUE MICHEL ANGEL", "final": "7", "observacion": "INHABILITADO"}, {"ru": "200088057", "ci": "13342635", "nombre": "SUAREZ ACUÑA MIGUEL ANGEL", "final": "79", "observacion": "APROBADO"}, {"ru": "10035042", "ci": "6898255", "nombre": "SURCO GUACHALLA ROSMERY", "final": "8", "observacion": "INHABILITADO"}, {"ru": "200075322", "ci": "9086280", "nombre": "SURCO VELA MELANY NORKA", "final": "62", "observacion": "APROBADO"}, {"ru": "200076088", "ci": "8218004", "nombre": "SURCO HUALLPA DANIELA ANAHI", "final": "82", "observacion": "APROBADO"}, {"ru": "200075947", "ci": "11060591", "nombre": "SUXO MAYTA JHOEL JHAMIL", "final": "64", "observacion": "APROBADO"}, {"ru": "200089211", "ci": "10098486", "nombre": "TANCARA CHIPANA KAREN MICHELLE", "final": "74", "observacion": "APROBADO"}, {"ru": "200037900", "ci": "9972931", "nombre": "TAPIA CONDE LUIS ALBERTO", "final": "79", "observacion": "APROBADO"}, {"ru": "200076231", "ci": "12450479", "nombre": "TARQUI MAMANI YOLA TANIA", "final": "67", "observacion": "APROBADO"}, {"ru": "200065509", "ci": "12575014", "nombre": "TARQUI ROJAS LIZBETH", "final": "76", "observacion": "APROBADO"}, {"ru": "200088817", "ci": "12734170", "nombre": "TARQUINO PACO LIMBERT RICARDO", "final": "66", "observacion": "APROBADO"}, {"ru": "200088866", "ci": "6977360", "nombre": "TICONA ARUQUIPA CARLA BETZABE", "final": "75", "observacion": "APROBADO"}, {"ru": "200010022", "ci": "9873420", "nombre": "TICONA CONDORI RENE LUCIANO", "final": "71", "observacion": "APROBADO"}, {"ru": "200088930", "ci": "9169072", "nombre": "TINTA MAMANI DAVID", "final": "88", "observacion": "APROBADO"}, {"ru": "200088617", "ci": "13116493", "nombre": "TINTAYA MOLLEHUANCA AYDE", "final": "80", "observacion": "APROBADO"}, {"ru": "200064979", "ci": "10099135", "nombre": "TITO PACO ADRIAN", "final": "73", "observacion": "APROBADO"}, {"ru": "200087758", "ci": "11140618", "nombre": "TOLA FERNANDEZ ALEXANDRA PATRICIA", "final": "68", "observacion": "APROBADO"}, {"ru": "200075323", "ci": "8358462", "nombre": "TORREZ PACO ALISON", "final": "4", "observacion": "INHABILITADO"}, {"ru": "200088358", "ci": "13753055", "nombre": "TROCHE MALDONADO BRANDON ADRIAN", "final": "73", "observacion": "APROBADO"}, {"ru": "200077101", "ci": "E-17355621", "nombre": "TURPO PINTO CHRISTIAN", "final": "62", "observacion": "APROBADO"}, {"ru": "200072181", "ci": "15275199", "nombre": "UGARTE ARUQUIPA BEYMAR SIMON", "final": "79", "observacion": "APROBADO"}, {"ru": "200079518", "ci": "11542503", "nombre": "ULURI MAMANI ROSS MARY", "final": "64", "observacion": "APROBADO"}, {"ru": "200076441", "ci": "11542505", "nombre": "ULURI MAMANI JUAN GABRIEL", "final": "70", "observacion": "APROBADO"}, {"ru": "200088001", "ci": "11071358", "nombre": "URURI SANCHEZ WARA BELEN", "final": "79", "observacion": "APROBADO"}, {"ru": "200040776", "ci": "9099900", "nombre": "USNAYO CAYO NIURKA KAREN", "final": "61", "observacion": "APROBADO"}, {"ru": "200088815", "ci": "13797046", "nombre": "UTURUNCO PERALTA DEYSI  WARA", "final": "73", "observacion": "APROBADO"}, {"ru": "200088846", "ci": "9896192", "nombre": "VALENCIA CONDORI JHESSYKA HANA", "final": "77", "observacion": "APROBADO"}, {"ru": "200088615", "ci": "9889156", "nombre": "VALERO CALLE LIMBER ROLY", "final": "65", "observacion": "APROBADO"}, {"ru": "200076676", "ci": "9070281", "nombre": "VARGAS CARRILLO JORGE LUIS", "final": "47", "observacion": "2º TURNO"}, {"ru": "200088732", "ci": "7037743", "nombre": "VARGAS MAMANI VANESSA", "final": "80", "observacion": "APROBADO"}, {"ru": "200076028", "ci": "13438986", "nombre": "VELASCO CHALLCO CATHERYN MISHEL", "final": "84", "observacion": "APROBADO"}, {"ru": "200075228", "ci": "14199793", "nombre": "VILLASANTI YANARICO CARLA YESICA", "final": "67", "observacion": "APROBADO"}, {"ru": "200088139", "ci": "8314940", "nombre": "VILLAZANTE SALGUERO NAYELI BELEN", "final": "77", "observacion": "APROBADO"}, {"ru": "200064941", "ci": "13741031", "nombre": "VILLCA CRUZ JHOSELIN CAROLINA", "final": "77", "observacion": "APROBADO"}, {"ru": "200087778", "ci": "10074998", "nombre": "YANA PACHAJAYA ARIEL", "final": "73", "observacion": "APROBADO"}, {"ru": "200087893", "ci": "13790868", "nombre": "YANA AVILE DAFNE AYELEN", "final": "83", "observacion": "APROBADO"}, {"ru": "200088766", "ci": "15180533", "nombre": "YAPO ARIAS JOEL DAVID", "final": "71", "observacion": "APROBADO"}, {"ru": "200088702", "ci": "13847423", "nombre": "YUJRA CHIPANA RUBEN", "final": "75", "observacion": "APROBADO"}, {"ru": "200076166", "ci": "9870718", "nombre": "YUJRA MAMANI LIZETH DANIELA", "final": "80", "observacion": "APROBADO"}, {"ru": "200088102", "ci": "13212788", "nombre": "YUJRA CHIPANA DAMARIS KEYLA", "final": "27", "observacion": "INHABILITADO"}, {"ru": "200086854", "ci": "11074811", "nombre": "YUJRA HUANCA ALEJANDRA", "final": "73", "observacion": "APROBADO"}, {"ru": "200076185", "ci": "12605991", "nombre": "YUJRA ULO CINTHIA ROCIO", "final": "85", "observacion": "APROBADO"}, {"ru": "200088668", "ci": "13552712", "nombre": "ZAPANA QUISPE JOEL EZEQUIEL", "final": "77", "observacion": "APROBADO"}, {"ru": "200077054", "ci": "10020608", "nombre": "ZEBALLOS ALANOCA SHIRLEY GABY", "final": "91", "observacion": "APROBADO"}];
 
-    async function sha256Hex(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+    function normalizar(valor) {
+      return String(valor || "").trim().toUpperCase().replace(/\s+/g, "");
     }
 
-    async function sha512Bytes(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest("SHA-512", msgBuffer);
-      return new Uint8Array(hashBuffer);
-    }
+    function buscarNota(event) {
+      event.preventDefault();
 
-    function base64ToBytes(base64) {
-      const binaryString = atob(base64);
-      const bytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      return bytes;
-    }
+      const ruInput = normalizar(document.getElementById("matricula").value);
+      const ciInput = normalizar(document.getElementById("ci").value);
 
-    async function decodeRecord(cipherB64, keyStr) {
-      const keyBytes = await sha512Bytes("FSP_2026_SALT_" + keyStr);
-      const cipherBytes = base64ToBytes(cipherB64);
-      const plainBytes = new Uint8Array(cipherBytes.length);
-      for (let i = 0; i < cipherBytes.length; i++) {
-        plainBytes[i] = cipherBytes[i] ^ keyBytes[i % keyBytes.length];
-      }
-      const jsonText = new TextDecoder("utf-8").decode(plainBytes);
-      return JSON.parse(jsonText);
-    }
+      const errorBox = document.getElementById("errorBox");
+      const resultCard = document.getElementById("resultCard");
 
-    function normalizeCI(val) {
-      return val.trim().toUpperCase().replace(/[\s-]+/g, "");
-    }
-
-    function normalizeRU(val) {
-      return val.trim().replace(/\s+/g, "");
-    }
-
-    const form = document.getElementById("queryForm");
-    const matInput = document.getElementById("matricula");
-    const ciInput = document.getElementById("ci");
-    const errorAlert = document.getElementById("errorAlert");
-    const resultCard = document.getElementById("resultCard");
-    const clearBtn = document.getElementById("clearBtn");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errorAlert.style.display = "none";
+      errorBox.style.display = "none";
       resultCard.style.display = "none";
 
-      const ru = normalizeRU(matInput.value);
-      const ciNorm = normalizeCI(ciInput.value);
+      const estudiante = ESTUDIANTES.find(e =>
+        normalizar(e.ru) === ruInput && normalizar(e.ci) === ciInput
+      );
 
-      if (!ru || !ciNorm) {
-        errorAlert.textContent = "Por favor, complete tanto su Matrícula (R.U.) como su Carnet de Identidad (C.I.).";
-        errorAlert.style.display = "block";
+      if (!estudiante) {
+        errorBox.style.display = "block";
         return;
       }
 
-      const keyStr = ru + "|" + ciNorm;
-      const fullHash = await sha256Hex(keyStr);
-      const shortHash = fullHash.slice(0, 32);
+      document.getElementById("resNombre").textContent = estudiante.nombre;
+      document.getElementById("resIds").textContent = `R.U.: ${estudiante.ru}  |  C.I.: ${estudiante.ci}`;
+      document.getElementById("resFinal").textContent = estudiante.final;
 
-      const match = RECORDS.find((item) => item.h === shortHash);
+      const badge = document.getElementById("resObsBadge");
+      const obsUpper = estudiante.observacion.toUpperCase();
+      badge.textContent = estudiante.observacion;
+      badge.className = "badge";
 
-      if (!match) {
-        errorAlert.innerHTML =
-          "<strong>No se encontraron registros.</strong> Verifique que la Matrícula (R.U.) y el Carnet de Identidad (C.I.) sean correctos y correspondan al mismo estudiante.";
-        errorAlert.style.display = "block";
-        return;
+      if (obsUpper.includes("APROBADO")) {
+        badge.classList.add("badge-aprobado");
+      } else if (obsUpper.includes("TURNO")) {
+        badge.classList.add("badge-turno");
+      } else {
+        badge.classList.add("badge-inhabilitado");
       }
 
-      try {
-        const data = await decodeRecord(match.d, keyStr);
-        document.getElementById("resName").textContent = data.n;
-        document.getElementById("resIds").textContent = "R.U.: " + data.ru + "  |  C.I.: " + data.ci;
-        document.getElementById("resFinal").textContent = data.f;
+      resultCard.style.display = "block";
+    }
 
-        const obsEl = document.getElementById("resObs");
-        obsEl.textContent = data.o;
-        obsEl.className = "obs-badge";
-
-        const obsUpper = data.o.toUpperCase();
-        if (obsUpper.includes("APROBADO")) {
-          obsEl.classList.add("obs-aprobado");
-        } else if (obsUpper.includes("TURNO")) {
-          obsEl.classList.add("obs-segundo-turno");
-        } else {
-          obsEl.classList.add("obs-inhabilitado");
-        }
-
-        resultCard.style.display = "block";
-      } catch (err) {
-        errorAlert.textContent = "Ocurrió un error al procesar los datos. Intente nuevamente.";
-        errorAlert.style.display = "block";
-      }
-    });
-
-    clearBtn.addEventListener("click", () => {
-      form.reset();
-      errorAlert.style.display = "none";
-      resultCard.style.display = "none";
-      matInput.focus();
-    });
+    function nuevaConsulta() {
+      document.getElementById("consultaForm").reset();
+      document.getElementById("resultCard").style.display = "none";
+      document.getElementById("errorBox").style.display = "none";
+      document.getElementById("matricula").focus();
+    }
   </script>
 </body>
 </html>
